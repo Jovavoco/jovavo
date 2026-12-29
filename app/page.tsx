@@ -21,9 +21,9 @@ import {
 import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "Websites & Digital Advertising",
+  title: "Affordable Web Design & Digital Marketing",
   description:
-    "Jovavo creates custom websites and manages Google and Meta advertising for businesses looking to grow online, generate leads, and convert more customers.",
+    "Jovavo creates affordable custom websites, online stores, and manages Google and Meta advertising for small and growing businesses. Explore transparent starting prices and request a quote.",
 };
 
 const featurePanels = [
@@ -137,122 +137,477 @@ const processSteps = [
   },
 ];
 
+// REVIEW BEFORE PUBLISHING: These are proposed prices and inclusions.
+// Update this single list to change the pricing cards and hero starting price.
+const plans = [
+  {
+    name: "Starter",
+    price: "$499",
+    description: "A professional first website for a small or local business.",
+    features: [
+      "Up to 3 website pages",
+      "Custom design for your business",
+      "Mobile-responsive layout",
+      "Contact form",
+      "Basic SEO setup",
+    ],
+    featured: false,
+    href: "/consultation?project=website",
+  },
+  {
+    name: "Business",
+    price: "$999",
+    description: "A more complete website for an established or growing business.",
+    features: [
+      "Up to 7 website pages",
+      "Custom responsive design",
+      "Lead generation forms",
+      "On-page SEO setup",
+      "Analytics setup",
+    ],
+    featured: true,
+    href: "/consultation?project=website",
+  },
+  {
+    name: "E-commerce",
+    price: "$1,499",
+    description: "An online store designed to make selling and shopping simple.",
+    features: [
+      "Custom storefront",
+      "Product and collection pages",
+      "Shopping cart and checkout",
+      "Payment integration",
+      "Shipping configuration",
+    ],
+    featured: false,
+    href: "/consultation?project=website",
+  },
+];
+
+const projects = [
+  {
+    name: "Apexx Biolabs",
+    category: "Web design · Development · E-commerce",
+    image: "/images/work/apexx-biolabs.png",
+    href: "/work/apexx-biolabs",
+    background: "bg-[#e9e6e7]",
+  },
+  {
+    name: "Willow & Tallow",
+    category: "E-commerce · Branding · Web design",
+    image: "/images/work/willow-tallow.png",
+    href: "/work/willow-and-tallow",
+    background: "bg-[#f0eeeb]",
+  },
+];
+
+const services = [
+  {
+    icon: MonitorSmartphone,
+    title: "Website design",
+    description:
+      "A professional website that represents your business, works on every screen, and makes it easy for customers to reach you.",
+    href: "/services#website-design",
+    linkText: "Explore web design",
+  },
+  {
+    icon: ShoppingBag,
+    title: "E-commerce",
+    description:
+      "An online store that makes browsing, buying, and managing your products straightforward.",
+    href: "/services#web-development",
+    linkText: "Explore online stores",
+  },
+  {
+    icon: Code2,
+    title: "Web development",
+    description:
+      "Custom features, integrations, and functionality built around the way your business works.",
+    href: "/services#web-development",
+    linkText: "Explore development",
+  },
+  {
+    icon: BarChart3,
+    title: "Digital marketing",
+    description:
+      "Reach the right customers through Google Ads, Meta Ads, search visibility, and analytics.",
+    href: "/services#digital-growth",
+    linkText: "Explore marketing",
+  },
+];
+
+const advantages = [
+  {
+    icon: LayoutTemplate,
+    title: "Designed for your business",
+    description:
+      "Your website is built around your brand, goals, and customers — not a template you have to figure out yourself.",
+  },
+  {
+    icon: Code2,
+    title: "We handle the technical work",
+    description:
+      "From design and development to integrations and launch, we take care of the details so you can run your business.",
+  },
+  {
+    icon: Headphones,
+    title: "Work directly with us",
+    description:
+      "Get clear communication throughout your project and discuss ongoing support when your website goes live.",
+  },
+];
+
+const faqs = [
+  {
+    question: "How much does a website cost?",
+    answer:
+      `Our starter websites begin at ${plans[0].price}, business websites at ${plans[1].price}, and online stores at ${plans[2].price}. Your final quote depends on the number of pages, functionality, and other project requirements. We agree on pricing before work begins.`,
+  },
+  {
+    question: "Are the listed prices monthly or one-time?",
+    answer:
+      "The listed starting prices are one-time design and development fees. Domain registration, hosting, paid integrations, advertising budgets, and ongoing maintenance may involve separate costs. We clarify these when preparing your quote.",
+  },
+  {
+    question: "Why hire Jovavo instead of building my own website?",
+    answer:
+      "DIY website builders can be a great option if you have the time and want to manage everything yourself. Jovavo is for businesses that prefer someone to handle the design, development, setup, and launch for them.",
+  },
+  {
+    question: "How long does it take to build a website?",
+    answer:
+      "Many standard website projects can move from kickoff to launch in around two weeks. The timeline depends on the project scope, content availability, feedback, and any additional functionality.",
+  },
+  {
+    question: "Can you work on my existing website?",
+    answer:
+      "Yes. Tell us about your current website, what platform it uses, and what you would like to improve. We can help determine whether a redesign, targeted updates, or a new website makes the most sense.",
+  },
+  {
+    question: "Can I get help after my website launches?",
+    answer:
+      "Yes. We can discuss ongoing website updates, maintenance, and digital marketing support based on your needs. Any ongoing service costs will be outlined separately.",
+  },
+];
+
+const container = "mx-auto w-full max-w-[1320px] px-6 sm:px-10 lg:px-14";
+const sectionTitle =
+  "text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.045em] sm:text-[3rem] lg:text-[3.5rem]";
+const primaryButton =
+  "group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-lg bg-[#191b20] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#3b4048] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#191b20]";
+const secondaryButton =
+  "group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-lg border border-[#cfd2d8] bg-white px-6 py-3.5 text-sm font-semibold text-[#191b20] transition-colors hover:border-[#191b20] hover:bg-[#f7f7f8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#191b20]";
+
+function Arrow() {
+  return (
+    <ArrowUpRight
+      aria-hidden="true"
+      size={17}
+      strokeWidth={1.8}
+      className="shrink-0 transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+    />
+  );
+}
+
+function Check() {
+  return (
+    <span
+      aria-hidden="true"
+      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#f5e4e4] text-[12px] font-bold text-[#913f3c]"
+    >
+      ✓
+    </span>
+  );
+}
+
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#f8f5ef] text-[#1b1713]">
-{/* =========================================================
-    HERO
-========================================================= */}
+    <main className="min-h-screen overflow-x-hidden bg-white font-sans text-[#17191d] antialiased">
+      {/* HERO — inspired by the approved light, digital design concept */}
+      <section
+        className="relative isolate overflow-hidden border-b border-[#e9dfe0] pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36"
+        style={{
+          background:
+            "linear-gradient(115deg, #ffffff 0%, #faf7f7 42%, #f0e6e7 100%)",
+        }}
+      >
+        <div className={container}>
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.07fr] lg:gap-10 xl:gap-16">
+            {/* LEFT — clear offer, pricing and calls to action */}
+            <Reveal>
+              <div className="relative z-10 max-w-[650px]">
+                <p className="mb-6 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.13em] text-[#55545a] sm:text-sm">
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full bg-[#a94d48]"
+                    aria-hidden="true"
+                  />
+                  Web design · Development · Marketing
+                </p>
+                <h1 className="text-[2.8rem] font-semibold leading-[1.03] tracking-[-0.055em] text-[#17191d] sm:text-[4rem] xl:text-[4.45rem]">
+                  Professional
+                  <br className="hidden sm:block" />
+                  {" "}websites.
+                  <span className="mt-1 block">Affordable prices.</span>
+                </h1>
 
-<section
-  className="relative min-h-[100svh] overflow-hidden bg-cover bg-center px-4 sm:px-6"
-  style={{
-    backgroundImage: "url('/images/jovavo-hero-bg.png')",
-    WebkitMaskImage:
-      "linear-gradient(to bottom, black 0%, black 94%, transparent 100%)",
-    maskImage:
-      "linear-gradient(to bottom, black 0%, black 94%, transparent 100%)",
-  }}
->
-  {/* =====================================================
-      OVERLAYS
-  ===================================================== */}
+                <div className="mt-7 inline-flex flex-wrap items-baseline gap-x-2.5 rounded-lg bg-[#a94d48] px-4 py-2.5 text-white shadow-sm sm:px-5 sm:py-3">
+                  <span className="text-base font-medium sm:text-lg">Starting at</span>
+                  <strong className="text-[2rem] font-semibold leading-none tracking-[-0.045em] sm:text-[2.4rem]">
+                    {plans[0].price}
+                  </strong>
+                </div>
+                <p className="mt-3 text-sm text-[#5e5355]">
+                  One-time website build fee.
+                </p>
 
-  <div className="absolute inset-0 bg-[#17130f]/48" />
+                <p className="mt-6 max-w-[510px] text-base leading-[1.7] text-[#53535b] sm:text-lg">
+                  Custom websites, online stores, and digital marketing for small
+                  and growing businesses. Designed, built, and launched for you.
+                </p>
 
-  <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/5 to-[#17130f]/20" />
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link href="#pricing" className={primaryButton}>
+                    View pricing <Arrow />
+                  </Link>
+                  <Link href="/work" className={secondaryButton}>
+                    Our work <Arrow />
+                  </Link>
+                </div>
+                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm text-[#53535b]">
+                  {["Custom design", "Mobile friendly", "Real support"].map((item) => (
+                    <li key={item} className="flex items-center gap-1.5">
+                      <Check /> {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
 
-  {/* subtle center glow */}
-  <div
-    className="pointer-events-none absolute inset-0 opacity-60"
-    style={{
-      background:
-        "radial-gradient(circle at 50% 47%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.025) 28%, transparent 58%)",
-    }}
-  />
+            {/* RIGHT — actual project + illustrative digital design previews */}
+            <Reveal>
+              <div className="relative isolate mx-auto aspect-[1.06/1] w-full max-w-[650px] sm:aspect-[1.16/1] lg:aspect-[1.05/1]">
+                {/* Fine design-grid pattern */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-[5%] inset-y-[4%] opacity-55"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, #dac5c7 1px, transparent 1px), linear-gradient(to bottom, #dac5c7 1px, transparent 1px)",
+                    backgroundSize: "27px 27px",
+                    maskImage:
+                      "radial-gradient(ellipse at center, black 25%, transparent 78%)",
+                  }}
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute left-[12%] top-[9%] h-[80%] w-[80%] rounded-full bg-[#e7c9cc]/60 blur-[65px]"
+                />
 
-  {/* =====================================================
-      HERO CONTENT
-  ===================================================== */}
+                {/* Desktop browser: a real Jovavo portfolio project */}
+                <Link
+                  href={projects[0].href}
+                  aria-label="View the Apexx Biolabs website project"
+                  className="group absolute left-[9%] top-[8%] z-10 w-[83%] overflow-hidden rounded-[13px] border border-[#d6d0d1] bg-white shadow-[0_24px_64px_rgba(38,28,32,0.20)] transition-transform duration-300 motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a94d48]"
+                >
+                  <div className="flex items-center gap-2 border-b border-[#e6e2e3] px-3 py-2.5 sm:px-4 sm:py-3">
+                    <div className="flex shrink-0 gap-1" aria-hidden="true">
+                      {["bg-[#c47b76]", "bg-[#c9c4c5]", "bg-[#c9c4c5]"].map((color, index) => (
+                        <span key={index} className={`h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2 ${color}`} />
+                      ))}
+                    </div>
+                    <span className="mx-auto min-w-0 truncate rounded-md bg-[#f4f2f3] px-3 py-1 text-[9px] font-medium text-[#5b575c] sm:px-5 sm:text-xs">
+                      Apexx Biolabs
+                    </span>
+                    <ArrowUpRight size={15} aria-hidden="true" className="shrink-0 text-[#777078]" />
+                  </div>
+                  <img
+                    src={projects[0].image}
+                    alt="Apexx Biolabs custom website designed and developed by Jovavo"
+                    className="aspect-[1.55/1] w-full object-cover object-top"
+                    fetchPriority="high"
+                  />
+                </Link>
 
-  <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col items-center justify-center pb-20 pt-40 text-center text-white sm:pt-36 md:min-h-screen md:pb-10 md:pt-28">
-   <Reveal>
-  <p className="mb-5 px-2 text-[9px] font-medium uppercase tracking-[0.22em] text-white/65 sm:text-[10px] md:mb-6">
-    Web Design · E-Commerce · Digital Growth
-  </p>
+                {/* A small example of a website design workspace; not client analytics */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[7%] left-[1%] z-20 w-[55%] overflow-hidden rounded-[12px] border border-[#ddd6d7] bg-white shadow-[0_18px_45px_rgba(38,28,32,0.20)]"
+                >
+                  <div className="flex items-center justify-between border-b border-[#e9e5e6] px-3 py-2.5 sm:px-4">
+                    <span className="flex min-w-0 items-center gap-1.5 truncate text-[9px] font-semibold text-[#29252a] sm:text-xs">
+                      <LayoutTemplate size={14} className="shrink-0 text-[#a94d48]" />
+                      Website design
+                    </span>
+                    <Code2 size={14} className="shrink-0 text-[#8d8387]" />
+                  </div>
+                  <div className="grid grid-cols-[0.7fr_1.3fr] gap-2 p-2.5 sm:gap-3 sm:p-3">
+                    <div className="space-y-2 rounded-md bg-[#f6f4f4] p-2">
+                      {["Pages", "Layout", "Styles"].map((label, index) => (
+                        <div key={label} className={`rounded px-1.5 py-1 text-[8px] font-medium leading-tight sm:text-[10px] ${index === 1 ? "bg-[#f0dddd] text-[#8d3935]" : "text-[#686167]"}`}>
+                          {label}
+                        </div>
+                      ))}
+                    </div>
+                    <div className="overflow-hidden rounded-md border border-[#e6e1e2] bg-white">
+                      <div className="flex items-center justify-between border-b border-[#e6e1e2] p-1.5">
+                        <span className="h-1.5 w-5 rounded-sm bg-[#333036]" />
+                        <span className="h-1 w-4 rounded-sm bg-[#d4cbd0]" />
+                      </div>
+                      <div className="grid grid-cols-2 gap-1.5 bg-[#f1e4e5] p-2">
+                        <div className="space-y-1">
+                          <div className="h-1.5 rounded-sm bg-[#51484d]" />
+                          <div className="h-1.5 w-4/5 rounded-sm bg-[#51484d]" />
+                          <div className="h-1 w-5 rounded-sm bg-[#c1aaae]" />
+                          <div className="mt-2 h-2.5 w-6 rounded-sm bg-[#a94d48]" />
+                        </div>
+                        <div className="rounded border border-[#cbb6b9] bg-[#e7ced1]" />
+                      </div>
+                      <div className="grid grid-cols-3 gap-1 p-1.5">
+                        {[0, 1, 2].map((item) => (
+                          <div key={item} className="h-4 rounded-sm bg-[#eee9ea] sm:h-6" />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 border-t border-[#e9e5e6] px-3 py-2 text-[8px] font-medium text-[#686167] sm:text-[10px]">
+                    <MonitorSmartphone size={12} className="text-[#a94d48]" />
+                    Responsive layout
+                  </div>
+                </div>
 
-  <h1 className="mx-auto max-w-4xl font-serif text-[2.35rem] font-light leading-[1.02] tracking-[-0.03em] antialiased sm:text-[3rem] md:text-[3.65rem] lg:text-[4.15rem]">
-    Digital experiences
-    <br />
-    built around
-    <br />
-    <span className="italic font-light text-white/70">
-      your business.
-    </span>
-  </h1>
+                {/* Mobile design example — illustrative, not a client screenshot */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-[3%] right-[1%] z-30 w-[28%] rounded-[20px] border border-[#27262a] bg-[#25252a] p-[4px] shadow-[0_18px_42px_rgba(38,28,32,0.25)] sm:rounded-[25px] sm:p-[5px]"
+                >
+                  <div className="relative aspect-[0.52/1] overflow-hidden rounded-[15px] bg-white sm:rounded-[20px]">
+                    <div className="absolute left-1/2 top-1 z-10 h-1.5 w-[28%] -translate-x-1/2 rounded-full bg-[#25252a]" />
+                    <div className="flex items-center justify-between border-b border-[#e7e3e4] px-2 pb-2 pt-4 sm:px-3 sm:pt-5">
+                      <span className="text-[8px] font-bold tracking-[-0.035em] sm:text-[10px]">STUDIO.</span>
+                      <span className="flex flex-col gap-[3px]"><span className="h-px w-2 bg-[#2c292c]" /><span className="h-px w-2 bg-[#2c292c]" /></span>
+                    </div>
+                    <div className="bg-[#f3e8e9] px-2 py-3 sm:px-3 sm:py-4">
+                      <p className="text-[clamp(0.58rem,1vw,0.85rem)] font-bold leading-[1.13] tracking-[-0.04em]">
+                        Grow your business online.
+                      </p>
+                      <div className="mt-2 h-1 w-full rounded-full bg-[#d2bfc3]" />
+                      <div className="mt-1 h-1 w-[70%] rounded-full bg-[#d2bfc3]" />
+                      <span className="mt-2 inline-block rounded-sm bg-[#a94d48] px-1.5 py-1 text-[6px] font-medium text-white sm:text-[8px]">Get started</span>
+                    </div>
+                    <div className="px-2 py-2.5 sm:px-3">
+                      <div className="mb-1.5 h-1.5 w-1/2 rounded-full bg-[#4d4549]" />
+                      <div className="rounded-md border border-[#e9e0e2] bg-[#f7f4f5] p-2">
+                        <div className="h-1 w-3/5 rounded-full bg-[#b7a1a6]" />
+                        <div className="mt-1.5 h-1 w-4/5 rounded-full bg-[#ded1d4]" />
+                        <div className="mt-1 h-1 w-1/2 rounded-full bg-[#ded1d4]" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-  <div className="mx-auto mt-6 h-px w-12 bg-white/35 sm:mt-7 sm:w-14" />
+                <p className="sr-only">Desktop portfolio example, with illustrative design editor and mobile layout.</p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
-  <p className="mx-auto mt-5 max-w-xl px-3 text-[13px] font-normal leading-[1.7] tracking-[0.005em] text-white/70 sm:text-[14px] md:mt-6 md:px-0">
-    Jovavo designs and develops custom websites and e-commerce
-    experiences, then helps businesses grow through digital
-    advertising, search visibility, analytics, and strategy.
-  </p>
+      {/* SERVICE SUMMARY — directly beneath the hero */}
+      <section aria-label="Our services" className="border-b border-[#e9e6e7] bg-white py-10 sm:py-12">
+        <div className={container}>
+          <h2 className="text-center text-[1.65rem] font-semibold tracking-[-0.04em] sm:text-[2rem]">
+            Website design for every business.
+          </h2>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-4">
+            {services
+              .filter((service) => service.title !== "Web development")
+              .map((service) => {
+                const Icon = service.icon;
+                return (
+                  <Link
+                    key={service.title}
+                    href={service.href}
+                    className="group flex min-h-[80px] items-center justify-between gap-3 rounded-xl border border-[#e6e0e2] bg-white p-4 transition-colors hover:border-[#c78481] hover:bg-[#fbf7f7] sm:p-5"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Icon size={24} strokeWidth={1.7} aria-hidden="true" className="shrink-0 text-[#a94d48]" />
+                      <span className="text-sm font-semibold sm:text-base">{service.title}</span>
+                    </div>
+                    <Arrow />
+                  </Link>
+                );
+              })}
+          </div>
+        </div>
+      </section>
 
-  <div className="mx-auto mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-2.5 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center">
-    <Link
-      href="/consultation"
-      className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-white px-6 py-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#1b1713] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f8f5ef] sm:w-auto"
-    >
-      Book a Consultation
-
-      <ArrowUpRight
-        size={13}
-        strokeWidth={1.6}
-        className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      />
-    </Link>
-
-    <Link
-      href="/work"
-      className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-white/40 px-6 py-3 text-[10px] font-medium uppercase tracking-[0.14em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-[#1b1713] sm:w-auto"
-    >
-      View Our Work
-
-      <ArrowUpRight
-        size={13}
-        strokeWidth={1.6}
-        className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-      />
-    </Link>
-  </div>
-</Reveal>
-
-    {/* =====================================================
-        SCROLL INDICATOR
-    ===================================================== */}
-
-    <div className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex">
-      <span className="text-[8px] font-medium uppercase tracking-[0.28em] text-white/40">
-        Scroll
-      </span>
-
-      <div className="relative h-10 w-px overflow-hidden bg-white/20">
-        <div className="absolute left-0 top-0 h-4 w-px animate-pulse bg-white/70" />
-      </div>
-    </div>
-  </div>
-</section>
+      {/* TRANSPARENT PRICING */}
+      <section id="pricing" className="scroll-mt-28 bg-[#f7f7f8] py-20 lg:py-28">
+        <div className={container}>
+          <Reveal>
+            <div className="mx-auto max-w-3xl text-center">
+              <p className="mb-4 text-sm font-semibold text-[#626977]">Simple, transparent pricing</p>
+              <h2 className={sectionTitle}>A website that fits your budget.</h2>
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#535963] sm:text-lg">
+                Know your starting price before reaching out. Choose the type of website
+                that fits your business, and we will build a quote around your needs.
+              </p>
+            </div>
+          </Reveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-3 lg:mt-14 lg:gap-6">
+            {plans.map((plan) => (
+              <article
+                key={plan.name}
+                className={`flex h-full flex-col rounded-[24px] border p-6 sm:p-8 ${plan.featured ? "border-[#24272e] bg-[#24272e] text-white shadow-lg" : "border-[#dde0e5] bg-white"}`}
+              >
+                <h3 className="text-xl font-semibold tracking-tight">{plan.name}</h3>
+                <p className={`mt-3 min-h-[72px] text-sm leading-relaxed ${plan.featured ? "text-[#d6d8de]" : "text-[#535963]"}`}>
+                  {plan.description}
+                </p>
+                <p className={`mt-5 text-sm font-medium ${plan.featured ? "text-[#d6d8de]" : "text-[#626977]"}`}>Starting at</p>
+                <p className="mt-1 text-[3.1rem] font-semibold leading-none tracking-[-0.06em]">{plan.price}</p>
+                <p className={`mt-2 text-sm ${plan.featured ? "text-[#d6d8de]" : "text-[#626977]"}`}>One-time build fee</p>
+                <ul className={`mb-8 mt-7 flex flex-1 flex-col gap-4 border-t pt-7 text-sm ${plan.featured ? "border-white/20 text-[#eef0f3]" : "border-[#e9e6e7] text-[#343940]"}`}>
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5">
+                      <Check /> <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={plan.href}
+                  className={plan.featured ? "group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-[#a94d48] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#8d3935] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" : secondaryButton}
+                >
+                  Get a free quote <Arrow />
+                </Link>
+              </article>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-col gap-5 rounded-2xl border border-[#dde0e5] bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+            <div>
+              <h3 className="font-semibold">Need something different?</h3>
+              <p className="mt-1 text-sm leading-relaxed text-[#535963]">
+                Website redesigns, custom functionality, marketing, and ongoing support are quoted around your requirements.
+              </p>
+            </div>
+            <Link href="/consultation" className={secondaryButton}>Request a custom quote <Arrow /></Link>
+          </div>
+          <p className="mx-auto mt-5 max-w-4xl text-center text-xs leading-relaxed text-[#535963] sm:text-sm">
+            Starting prices apply to the scope shown. Final pricing is agreed before work begins.
+            Hosting, domains, paid integrations, advertising, and ongoing services may cost extra.
+          </p>
+        </div>
+      </section>
 
 {/* =========================================================
     SELECTED WORK
 ========================================================= */}
 
-<section className="bg-[#f8f5ef] px-5 py-16 sm:px-8 md:px-12 md:py-20 lg:px-16">
+<section id="work" className="scroll-mt-28 bg-[#ffffff] px-5 py-16 sm:px-8 md:px-12 md:py-20 lg:px-16">
   <div className="mx-auto max-w-[1440px]">
 
     {/* TOP RULE */}
-    <div className="mb-10 h-px w-full bg-[#1b1713]/10 md:mb-12" />
+    <div className="mb-10 h-px w-full bg-[#17191d]/10 md:mb-12" />
 
     <div className="grid gap-10 lg:grid-cols-[0.58fr_2.42fr] lg:gap-14">
 
@@ -264,20 +619,20 @@ export default function HomePage() {
         <div className="flex h-full flex-col justify-between py-1">
           <div>
             <div className="flex items-center gap-3">
-              <p className="text-[8px] font-medium uppercase tracking-[0.28em] text-[#1b1713]/45">
+              <p className="text-[8px] font-medium uppercase tracking-[0.28em] text-[#17191d]/70">
                 Selected Work
               </p>
 
-              <span className="h-px w-8 bg-[#1b1713]/20" />
+              <span className="h-px w-8 bg-[#17191d]/20" />
             </div>
 
-            <h2 className="mt-5 max-w-[260px] font-serif text-[2.35rem] font-light leading-[0.98] tracking-[-0.035em] text-[#1b1713] sm:text-[2.65rem] lg:text-[2.9rem]">
+            <h2 className="mt-5 max-w-[260px] font-sans text-[2.35rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#17191d] sm:text-[2.65rem] lg:text-[2.9rem]">
               Real brands.
               <br />
               Real results.
             </h2>
 
-            <p className="mt-5 max-w-[245px] text-[12px] font-light leading-[1.7] text-[#1b1713]/55">
+            <p className="mt-5 max-w-[245px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
               Selected businesses we&apos;ve partnered with to design,
               develop, and strengthen their online presence.
             </p>
@@ -285,9 +640,9 @@ export default function HomePage() {
 
           <Link
             href="/work"
-            className="group mt-8 inline-flex w-fit items-center gap-2.5 text-[8px] font-medium uppercase tracking-[0.22em] text-[#1b1713]/70 transition-colors duration-300 hover:text-[#1b1713]"
+            className="group mt-8 inline-flex w-fit items-center gap-2.5 text-[8px] font-medium uppercase tracking-[0.22em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d]"
           >
-            <span className="border-b border-[#1b1713]/25 pb-1.5 transition-colors duration-300 group-hover:border-[#1b1713]">
+            <span className="border-b border-[#17191d]/25 pb-1.5 transition-colors duration-300 group-hover:border-[#17191d]">
               View All Work
             </span>
 
@@ -317,7 +672,7 @@ export default function HomePage() {
           >
             {/* IMAGE */}
 
-            <div className="relative aspect-[1.5/1] overflow-hidden bg-[#e9e3da]">
+            <div className="relative aspect-[1.5/1] overflow-hidden bg-[#efedef]">
               <img
                 src="/images/work/willow-tallow.png"
                 alt="Willow & Tallow website designed by Jovavo"
@@ -325,23 +680,23 @@ export default function HomePage() {
               />
 
               {/* SUBTLE HOVER OVERLAY */}
-              <div className="absolute inset-0 bg-[#1b1713]/0 transition-colors duration-500 group-hover:bg-[#1b1713]/[0.025]" />
+              <div className="absolute inset-0 bg-[#17191d]/0 transition-colors duration-500 group-hover:bg-[#17191d]/[0.025]" />
             </div>
 
             {/* INFO */}
 
             <div className="flex items-start justify-between gap-5 pt-4">
               <div>
-                <h3 className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#1b1713]">
+                <h3 className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#17191d]">
                   Willow &amp; Tallow
                 </h3>
 
-                <p className="mt-1.5 text-[8px] uppercase tracking-[0.16em] text-[#1b1713]/40">
+                <p className="mt-1.5 text-[8px] uppercase tracking-[0.16em] text-[#17191d]/70">
                   E-Commerce · Branding · Web Design
                 </p>
               </div>
 
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#1b1713]/20 text-[#1b1713]/65 transition-all duration-300 group-hover:border-[#1b1713] group-hover:bg-[#1b1713] group-hover:text-white">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#17191d]/20 text-[#17191d]/65 transition-all duration-300 group-hover:border-[#17191d] group-hover:bg-[#17191d] group-hover:text-white">
                 <ArrowUpRight
                   size={10}
                   strokeWidth={1.4}
@@ -363,7 +718,7 @@ export default function HomePage() {
           >
             {/* IMAGE */}
 
-            <div className="relative aspect-[1.5/1] overflow-hidden bg-[#171411]">
+            <div className="relative aspect-[1.5/1] overflow-hidden bg-[#17191d]">
               <img
                 src="/images/work/apexx-biolabs.png"
                 alt="Apexx Biolabs website designed and developed by Jovavo"
@@ -371,23 +726,23 @@ export default function HomePage() {
               />
 
               {/* SUBTLE HOVER OVERLAY */}
-              <div className="absolute inset-0 bg-[#1b1713]/0 transition-colors duration-500 group-hover:bg-[#1b1713]/[0.025]" />
+              <div className="absolute inset-0 bg-[#17191d]/0 transition-colors duration-500 group-hover:bg-[#17191d]/[0.025]" />
             </div>
 
             {/* INFO */}
 
             <div className="flex items-start justify-between gap-5 pt-4">
               <div>
-                <h3 className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#1b1713]">
+                <h3 className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#17191d]">
                   Apexx Biolabs
                 </h3>
 
-                <p className="mt-1.5 text-[8px] uppercase tracking-[0.16em] text-[#1b1713]/40">
+                <p className="mt-1.5 text-[8px] uppercase tracking-[0.16em] text-[#17191d]/70">
                   Web Design · Development · E-Commerce
                 </p>
               </div>
 
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#1b1713]/20 text-[#1b1713]/65 transition-all duration-300 group-hover:border-[#1b1713] group-hover:bg-[#1b1713] group-hover:text-white">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#17191d]/20 text-[#17191d]/65 transition-all duration-300 group-hover:border-[#17191d] group-hover:bg-[#17191d] group-hover:text-white">
                 <ArrowUpRight
                   size={10}
                   strokeWidth={1.4}
@@ -406,7 +761,7 @@ export default function HomePage() {
     WHAT WE DO
 ========================================================= */}
 
-<section className="bg-[#f8f5ef] px-5 pb-20 pt-6 sm:px-8 md:px-12 md:pb-24 lg:px-16">
+<section id="services" className="scroll-mt-28 bg-[#ffffff] px-5 pb-20 pt-6 sm:px-8 md:px-12 md:pb-24 lg:px-16">
   <div className="mx-auto max-w-[1440px]">
 
     {/* =====================================================
@@ -414,16 +769,16 @@ export default function HomePage() {
     ===================================================== */}
 
     <Reveal>
-      <div className="flex items-center gap-5 border-t border-[#1b1713]/10 pt-7">
-        <p className="shrink-0 text-[8px] font-medium uppercase tracking-[0.3em] text-[#1b1713]/40">
+      <div className="flex items-center gap-5 border-t border-[#17191d]/10 pt-7">
+        <p className="shrink-0 text-[8px] font-medium uppercase tracking-[0.3em] text-[#17191d]/70">
           What We Do
         </p>
 
-        <div className="h-px flex-1 bg-[#1b1713]/10" />
+        <div className="h-px flex-1 bg-[#17191d]/10" />
 
         <Link
           href="/services"
-          className="group hidden shrink-0 items-center gap-2 text-[8px] font-medium uppercase tracking-[0.22em] text-[#1b1713]/45 transition-colors duration-300 hover:text-[#1b1713] sm:flex"
+          className="group hidden shrink-0 items-center gap-2 text-[8px] font-medium uppercase tracking-[0.22em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d] sm:flex"
         >
           Explore Services
 
@@ -443,7 +798,7 @@ export default function HomePage() {
     <Reveal>
       <div className="mt-10 grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-end">
         <div>
-          <h2 className="max-w-[570px] font-serif text-[2.4rem] font-light leading-[0.98] tracking-[-0.04em] text-[#1b1713] sm:text-[2.75rem] md:text-[3.05rem]">
+          <h2 className="max-w-[570px] font-sans text-[2.4rem] font-semibold leading-[1.08] tracking-[-0.04em] text-[#17191d] sm:text-[2.75rem] md:text-[3.05rem]">
             Built for the way
             <br />
             business moves today.
@@ -451,7 +806,7 @@ export default function HomePage() {
         </div>
 
         <div className="md:flex md:justify-end">
-          <p className="max-w-[430px] text-[11.5px] font-light leading-[1.75] text-[#1b1713]/50">
+          <p className="max-w-[430px] text-[13px] font-normal leading-[1.75] text-[#17191d]/70">
             Design, technology, and digital strategy brought together
             to create a stronger, smarter online presence.
           </p>
@@ -472,16 +827,16 @@ export default function HomePage() {
       <Reveal>
         <Link
           href="/services#website-design"
-          className="group block border-b border-[#1b1713]/10 py-9 md:border-b-0 md:border-r md:px-5 md:first:pl-0 lg:py-0"
+          className="group block border-b border-[#17191d]/10 py-9 md:border-b-0 md:border-r md:px-5 md:first:pl-0 lg:py-0"
         >
           {/* COPY */}
 
-          <div className="h-[125px]">
-            <h3 className="font-serif text-[1.75rem] font-light leading-none tracking-[-0.035em] text-[#1b1713] transition-transform duration-500 ease-out group-hover:translate-x-1">
+          <div className="min-h-[140px]">
+            <h3 className="font-sans text-[1.75rem] font-semibold leading-none tracking-[-0.035em] text-[#17191d] transition-transform duration-500 ease-out group-hover:translate-x-1">
               Web Design
             </h3>
 
-            <p className="mt-4 max-w-[230px] text-[10.5px] font-light leading-[1.7] text-[#1b1713]/50">
+            <p className="mt-4 max-w-[230px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
               Distinctive websites built to make your business feel
               polished, memorable, and easy to trust.
             </p>
@@ -489,7 +844,7 @@ export default function HomePage() {
 
           {/* IMAGE */}
 
-          <div className="relative mt-6 h-[330px] overflow-hidden rounded-t-[999px] bg-[#e9e3da] lg:h-[350px] xl:h-[370px]">
+          <div className="relative mt-6 h-[330px] overflow-hidden rounded-[18px] bg-[#efedef] lg:h-[350px] xl:h-[370px]">
             <img
               src="/images/services/web-design.jpg"
               alt="Custom web design by Jovavo"
@@ -520,14 +875,14 @@ export default function HomePage() {
           {/* LABEL */}
 
           <div className="mt-4 flex items-center justify-between gap-4">
-            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#1b1713]/30">
+            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#17191d]/70">
               Design · UX · Mobile
             </p>
 
             <ArrowUpRight
               size={10}
               strokeWidth={1.2}
-              className="shrink-0 translate-y-1 text-[#1b1713]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#1b1713]/45"
+              className="shrink-0 translate-y-1 text-[#17191d]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#17191d]/70"
             />
           </div>
         </Link>
@@ -540,16 +895,16 @@ export default function HomePage() {
       <Reveal>
         <Link
           href="/services#web-development"
-          className="group block border-b border-[#1b1713]/10 py-9 md:border-b-0 md:px-5 lg:border-r lg:py-0"
+          className="group block border-b border-[#17191d]/10 py-9 md:border-b-0 md:px-5 lg:border-r lg:py-0"
         >
           {/* COPY */}
 
-          <div className="h-[125px]">
-            <h3 className="font-serif text-[1.75rem] font-light leading-none tracking-[-0.035em] text-[#1b1713] transition-transform duration-500 ease-out group-hover:translate-x-1">
+          <div className="min-h-[140px]">
+            <h3 className="font-sans text-[1.75rem] font-semibold leading-none tracking-[-0.035em] text-[#17191d] transition-transform duration-500 ease-out group-hover:translate-x-1">
               E-Commerce
             </h3>
 
-            <p className="mt-4 max-w-[230px] text-[10.5px] font-light leading-[1.7] text-[#1b1713]/50">
+            <p className="mt-4 max-w-[230px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
               Refined online stores designed to make shopping effortless
               and give your business room to grow.
             </p>
@@ -557,7 +912,7 @@ export default function HomePage() {
 
           {/* IMAGE */}
 
-          <div className="relative mt-6 h-[330px] overflow-hidden rounded-t-[999px] bg-[#e9e3da] lg:h-[350px] xl:h-[370px]">
+          <div className="relative mt-6 h-[330px] overflow-hidden rounded-[18px] bg-[#efedef] lg:h-[350px] xl:h-[370px]">
             <img
               src="/images/services/ecommerce.jpg"
               alt="E-commerce website design by Jovavo"
@@ -588,14 +943,14 @@ export default function HomePage() {
           {/* LABEL */}
 
           <div className="mt-4 flex items-center justify-between gap-4">
-            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#1b1713]/30">
+            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#17191d]/70">
               Storefront · Checkout · Commerce
             </p>
 
             <ArrowUpRight
               size={10}
               strokeWidth={1.2}
-              className="shrink-0 translate-y-1 text-[#1b1713]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#1b1713]/45"
+              className="shrink-0 translate-y-1 text-[#17191d]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#17191d]/70"
             />
           </div>
         </Link>
@@ -608,16 +963,16 @@ export default function HomePage() {
       <Reveal>
         <Link
           href="/services#web-development"
-          className="group block border-b border-[#1b1713]/10 py-9 md:border-b-0 md:border-r md:px-5 lg:py-0"
+          className="group block border-b border-[#17191d]/10 py-9 md:border-b-0 md:border-r md:px-5 lg:py-0"
         >
           {/* COPY */}
 
-          <div className="h-[125px]">
-            <h3 className="font-serif text-[1.75rem] font-light leading-none tracking-[-0.035em] text-[#1b1713] transition-transform duration-500 ease-out group-hover:translate-x-1">
+          <div className="min-h-[140px]">
+            <h3 className="font-sans text-[1.75rem] font-semibold leading-none tracking-[-0.035em] text-[#17191d] transition-transform duration-500 ease-out group-hover:translate-x-1">
               Development
             </h3>
 
-            <p className="mt-4 max-w-[230px] text-[10.5px] font-light leading-[1.7] text-[#1b1713]/50">
+            <p className="mt-4 max-w-[230px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
               Custom systems and functionality built around the way
               your business actually operates.
             </p>
@@ -625,7 +980,7 @@ export default function HomePage() {
 
           {/* IMAGE */}
 
-          <div className="relative mt-6 h-[330px] overflow-hidden rounded-t-[999px] bg-[#e9e3da] lg:h-[350px] xl:h-[370px]">
+          <div className="relative mt-6 h-[330px] overflow-hidden rounded-[18px] bg-[#efedef] lg:h-[350px] xl:h-[370px]">
             <img
               src="/images/services/development.jpg"
               alt="Custom web development by Jovavo"
@@ -656,14 +1011,14 @@ export default function HomePage() {
           {/* LABEL */}
 
           <div className="mt-4 flex items-center justify-between gap-4">
-            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#1b1713]/30">
+            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#17191d]/70">
               Systems · Automation · Integrations
             </p>
 
             <ArrowUpRight
               size={10}
               strokeWidth={1.2}
-              className="shrink-0 translate-y-1 text-[#1b1713]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#1b1713]/45"
+              className="shrink-0 translate-y-1 text-[#17191d]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#17191d]/70"
             />
           </div>
         </Link>
@@ -680,12 +1035,12 @@ export default function HomePage() {
         >
           {/* COPY */}
 
-          <div className="h-[125px]">
-            <h3 className="font-serif text-[1.75rem] font-light leading-none tracking-[-0.035em] text-[#1b1713] transition-transform duration-500 ease-out group-hover:translate-x-1">
+          <div className="min-h-[140px]">
+            <h3 className="font-sans text-[1.75rem] font-semibold leading-none tracking-[-0.035em] text-[#17191d] transition-transform duration-500 ease-out group-hover:translate-x-1">
               Digital Growth
             </h3>
 
-            <p className="mt-4 max-w-[230px] text-[10.5px] font-light leading-[1.7] text-[#1b1713]/50">
+            <p className="mt-4 max-w-[230px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
               Search and advertising strategies built to turn visibility
               into measurable business growth.
             </p>
@@ -693,7 +1048,7 @@ export default function HomePage() {
 
           {/* IMAGE */}
 
-          <div className="relative mt-6 h-[330px] overflow-hidden rounded-t-[999px] bg-[#e9e3da] lg:h-[350px] xl:h-[370px]">
+          <div className="relative mt-6 h-[330px] overflow-hidden rounded-[18px] bg-[#efedef] lg:h-[350px] xl:h-[370px]">
             <img
               src="/images/services/digital-growth.jpg"
               alt="Digital marketing and growth by Jovavo"
@@ -724,14 +1079,14 @@ export default function HomePage() {
           {/* LABEL */}
 
           <div className="mt-4 flex items-center justify-between gap-4">
-            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#1b1713]/30">
+            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#17191d]/70">
               SEO · Google Ads · Meta Ads
             </p>
 
             <ArrowUpRight
               size={10}
               strokeWidth={1.2}
-              className="shrink-0 translate-y-1 text-[#1b1713]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#1b1713]/45"
+              className="shrink-0 translate-y-1 text-[#17191d]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#17191d]/70"
             />
           </div>
         </Link>
@@ -745,7 +1100,7 @@ export default function HomePage() {
     <div className="mt-8 sm:hidden">
       <Link
         href="/services"
-        className="group inline-flex items-center gap-2 text-[8px] font-medium uppercase tracking-[0.22em] text-[#1b1713]/55 transition-colors duration-300 hover:text-[#1b1713]"
+        className="group inline-flex items-center gap-2 text-[8px] font-medium uppercase tracking-[0.22em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d]"
       >
         Explore Services
 
@@ -760,11 +1115,72 @@ export default function HomePage() {
   </div>
 </section>
 
+      {/* WHY JOVAVO / DONE FOR YOU */}
+      <section id="why-jovavo" className="scroll-mt-28 py-20 lg:py-28">
+        <div className={container}>
+          <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <Reveal>
+              <div>
+                <p className="mb-4 text-sm font-semibold text-[#626977]">Why Jovavo?</p>
+                <h2 className={sectionTitle}>You run your business. We build your website.</h2>
+                <p className="mt-5 text-base leading-relaxed text-[#535963] sm:text-lg">
+                  Website builders are useful if you want to do everything yourself.
+                  But you should not have to become a designer or developer just to
+                  get your business online.
+                </p>
+                <Link href="/consultation" className={`${primaryButton} mt-7`}>Talk about your website <Arrow /></Link>
+              </div>
+            </Reveal>
+            <div className="divide-y divide-[#e6e8eb] rounded-[24px] border border-[#e0e2e6] bg-[#f8f9fa] px-6 sm:px-8">
+              {advantages.map((advantage) => {
+                const Icon = advantage.icon;
+                return (
+                  <div key={advantage.title} className="flex items-start gap-4 py-7">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f5e4e4] text-[#913f3c]"><Icon size={23} strokeWidth={1.7} aria-hidden="true" /></div>
+                    <div>
+                      <h3 className="text-lg font-semibold tracking-tight">{advantage.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#535963]">{advantage.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-12 overflow-hidden rounded-[22px] border border-[#e0e2e6]">
+            <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
+              <caption className="p-5 text-left text-lg font-semibold sm:px-7">Build it yourself or have it built for you?</caption>
+              <thead className="border-y border-[#e0e2e6] bg-[#f7f7f8]">
+                <tr>
+                  <th scope="col" className="w-[34%] p-3 font-semibold sm:p-5">What you get</th>
+                  <th scope="col" className="p-3 font-semibold sm:p-5">DIY website builder</th>
+                  <th scope="col" className="bg-[#f5e4e4] p-3 font-semibold sm:p-5">Jovavo</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#e9e6e7]">
+                {[
+                  ["Design", "Customize it yourself", "Designed for your business"],
+                  ["Development & setup", "You configure it", "We handle the build"],
+                  ["Time commitment", "Your time and effort", "We do the technical work"],
+                  ["Launch", "You test and publish", "We help you go live"],
+                ].map(([feature, diy, jovavo]) => (
+                  <tr key={feature}>
+                    <th scope="row" className="p-3 font-medium sm:p-5">{feature}</th>
+                    <td className="p-3 text-[#535963] sm:p-5">{diy}</td>
+                    <td className="bg-[#fdf7f7] p-3 font-medium sm:p-5">{jovavo}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
 {/* =========================================================
     OUR PROCESS
 ========================================================= */}
 
-<section className="relative overflow-hidden bg-[#f8f5ef] px-5 pb-20 sm:px-8 md:px-12 lg:px-16">
+<section className="relative overflow-hidden bg-[#ffffff] px-5 pb-20 sm:px-8 md:px-12 lg:px-16">
   <div className="mx-auto max-w-[1440px]">
 
     {/* =====================================================
@@ -772,16 +1188,16 @@ export default function HomePage() {
     ===================================================== */}
 
     <Reveal>
-      <div className="flex items-center gap-5 border-t border-[#1b1713]/10 pt-7">
-        <p className="shrink-0 text-[8px] font-medium uppercase tracking-[0.32em] text-[#1b1713]/55">
+      <div className="flex items-center gap-5 border-t border-[#17191d]/10 pt-7">
+        <p className="shrink-0 text-[8px] font-medium uppercase tracking-[0.32em] text-[#17191d]/70">
           Our Process
         </p>
 
-        <div className="h-px flex-1 bg-[#1b1713]/10" />
+        <div className="h-px flex-1 bg-[#17191d]/10" />
 
         <Link
           href="/process"
-          className="group hidden shrink-0 items-center gap-3 text-[8px] font-medium uppercase tracking-[0.28em] text-[#1b1713]/55 transition-colors duration-300 hover:text-[#1b1713] sm:flex"
+          className="group hidden shrink-0 items-center gap-3 text-[8px] font-medium uppercase tracking-[0.28em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d] sm:flex"
         >
           About Our Process
 
@@ -807,7 +1223,7 @@ export default function HomePage() {
       <Reveal>
         <div className="absolute left-0 top-[175px] z-10 w-[42%]">
 
-          <h2 className="max-w-[520px] font-serif text-[5rem] font-light leading-[0.88] tracking-[-0.055em] text-[#1b1713] xl:text-[5.8rem] 2xl:text-[6.15rem]">
+          <h2 className="max-w-[520px] font-sans text-[3.8rem] font-semibold leading-[1.02] tracking-[-0.055em] text-[#17191d] xl:text-[4.4rem] 2xl:text-[4.7rem]">
             From idea
             <br />
 
@@ -816,9 +1232,9 @@ export default function HomePage() {
             </span>
           </h2>
 
-          <div className="mt-14 h-px w-[58px] bg-[#1b1713]/50" />
+          <div className="mt-14 h-px w-[58px] bg-[#17191d]/50" />
 
-          <p className="mt-7 max-w-[390px] text-[13px] font-light leading-[1.8] text-[#1b1713]/55 xl:text-[14px]">
+          <p className="mt-7 max-w-[390px] text-[13px] font-normal leading-[1.8] text-[#17191d]/70 xl:text-[14px]">
             A clear process built around
             <br />
             your business — from understanding
@@ -900,7 +1316,7 @@ export default function HomePage() {
                 475 675
             "
             fill="none"
-            stroke="rgba(27,23,19,0.27)"
+            stroke="rgba(23,25,29,0.27)"
             strokeWidth="1"
             vectorEffect="non-scaling-stroke"
           />
@@ -923,8 +1339,8 @@ export default function HomePage() {
                 cx={cx}
                 cy={cy}
                 r="13"
-                fill="#f8f5ef"
-                stroke="rgba(27,23,19,0.08)"
+                fill="#ffffff"
+                stroke="rgba(23,25,29,0.08)"
                 strokeWidth="1"
               />
 
@@ -932,8 +1348,8 @@ export default function HomePage() {
                 cx={cx}
                 cy={cy}
                 r="8"
-                fill="#f8f5ef"
-                stroke="rgba(27,23,19,0.25)"
+                fill="#ffffff"
+                stroke="rgba(23,25,29,0.25)"
                 strokeWidth="1"
               />
 
@@ -941,7 +1357,7 @@ export default function HomePage() {
                 cx={cx}
                 cy={cy}
                 r="4.5"
-                fill="#1b1713"
+                fill="#17191d"
               />
 
             </g>
@@ -955,20 +1371,20 @@ export default function HomePage() {
         <Reveal>
           <div className="group absolute left-[5%] top-[12px]">
 
-            <span className="block font-serif text-[6.8rem] font-light leading-none tracking-[-0.07em] text-[#cfc7ba]/75 transition-colors duration-500 group-hover:text-[#bcb2a3]">
+            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
               01
             </span>
 
             <div className="absolute left-[178px] top-[45px] flex items-start">
 
-              <div className="mt-[7px] h-px w-[62px] bg-[#1b1713]/35" />
+              <div className="mt-[7px] h-px w-[62px] bg-[#17191d]/35" />
 
               <div className="ml-4 w-[190px]">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#1b1713]">
+                <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
                   Discover
                 </p>
 
-                <p className="mt-3 text-[11px] font-light leading-[1.65] text-[#1b1713]/55">
+                <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
                   Understand the business,
                   <br />
                   goals, and audience.
@@ -986,17 +1402,17 @@ export default function HomePage() {
         <Reveal>
           <div className="group absolute left-[48%] top-[145px]">
 
-            <span className="block font-serif text-[6.8rem] font-light leading-none tracking-[-0.07em] text-[#cfc7ba]/75 transition-colors duration-500 group-hover:text-[#bcb2a3]">
+            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
               02
             </span>
 
             <div className="absolute left-[176px] top-[44px] w-[210px]">
 
-              <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#1b1713]">
+              <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
                 Structure
               </p>
 
-              <p className="mt-3 text-[11px] font-light leading-[1.65] text-[#1b1713]/55">
+              <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
                 Define the pages, content,
                 <br />
                 and customer journey.
@@ -1013,20 +1429,20 @@ export default function HomePage() {
         <Reveal>
           <div className="group absolute left-[5%] top-[265px]">
 
-            <span className="block font-serif text-[6.8rem] font-light leading-none tracking-[-0.07em] text-[#cfc7ba]/75 transition-colors duration-500 group-hover:text-[#bcb2a3]">
+            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
               03
             </span>
 
             <div className="absolute left-[178px] top-[45px] flex items-start">
 
-              <div className="mt-[7px] h-px w-[62px] bg-[#1b1713]/35" />
+              <div className="mt-[7px] h-px w-[62px] bg-[#17191d]/35" />
 
               <div className="ml-4 w-[190px]">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#1b1713]">
+                <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
                   Design
                 </p>
 
-                <p className="mt-3 text-[11px] font-light leading-[1.65] text-[#1b1713]/55">
+                <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
                   Create the visual direction
                   <br />
                   and user experience.
@@ -1044,17 +1460,17 @@ export default function HomePage() {
         <Reveal>
           <div className="group absolute left-[49%] top-[385px]">
 
-            <span className="block font-serif text-[6.8rem] font-light leading-none tracking-[-0.07em] text-[#cfc7ba]/75 transition-colors duration-500 group-hover:text-[#bcb2a3]">
+            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
               04
             </span>
 
             <div className="absolute left-[176px] top-[44px] w-[210px]">
 
-              <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#1b1713]">
+              <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
                 Develop
               </p>
 
-              <p className="mt-3 text-[11px] font-light leading-[1.65] text-[#1b1713]/55">
+              <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
                 Build the website and
                 <br />
                 custom functionality.
@@ -1071,20 +1487,20 @@ export default function HomePage() {
         <Reveal>
           <div className="group absolute left-[5%] top-[495px]">
 
-            <span className="block font-serif text-[6.8rem] font-light leading-none tracking-[-0.07em] text-[#cfc7ba]/75 transition-colors duration-500 group-hover:text-[#bcb2a3]">
+            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
               05
             </span>
 
             <div className="absolute left-[178px] top-[45px] flex items-start">
 
-              <div className="mt-[7px] h-px w-[62px] bg-[#1b1713]/35" />
+              <div className="mt-[7px] h-px w-[62px] bg-[#17191d]/35" />
 
               <div className="ml-4 w-[180px]">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#1b1713]">
+                <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
                   Launch
                 </p>
 
-                <p className="mt-3 text-[11px] font-light leading-[1.65] text-[#1b1713]/55">
+                <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
                   Test, refine, optimize,
                   <br />
                   and go live.
@@ -1102,17 +1518,17 @@ export default function HomePage() {
         <Reveal>
           <div className="group absolute left-[58%] top-[610px]">
 
-            <span className="block font-serif text-[6.8rem] font-light leading-none tracking-[-0.07em] text-[#cfc7ba]/75 transition-colors duration-500 group-hover:text-[#bcb2a3]">
+            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
               06
             </span>
 
             <div className="absolute left-[176px] top-[43px] w-[205px]">
 
-              <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#1b1713]">
+              <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
                 Support
               </p>
 
-              <p className="mt-3 text-[11px] font-light leading-[1.65] text-[#1b1713]/55">
+              <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
                 Improve and evolve
                 <br />
                 as your business grows.
@@ -1136,7 +1552,7 @@ export default function HomePage() {
       <Reveal>
         <div>
 
-          <h2 className="font-serif text-[3.25rem] font-light leading-[0.9] tracking-[-0.05em] text-[#1b1713] sm:text-[4.2rem]">
+          <h2 className="font-sans text-[3.25rem] font-semibold leading-[1.06] tracking-[-0.05em] text-[#17191d] sm:text-[4.2rem]">
             From idea
             <br />
 
@@ -1145,9 +1561,9 @@ export default function HomePage() {
             </span>
           </h2>
 
-          <div className="mt-9 h-px w-12 bg-[#1b1713]/45" />
+          <div className="mt-9 h-px w-12 bg-[#17191d]/45" />
 
-          <p className="mt-6 max-w-[390px] text-[11.5px] font-light leading-[1.75] text-[#1b1713]/55">
+          <p className="mt-6 max-w-[390px] text-[11.5px] font-normal leading-[1.75] text-[#17191d]/70">
             A clear process built around your business — from understanding
             the goal to launching the final product.
           </p>
@@ -1180,7 +1596,7 @@ export default function HomePage() {
               C 4 625, 4 675, 27 720
             "
             fill="none"
-            stroke="rgba(27,23,19,0.18)"
+            stroke="rgba(23,25,29,0.18)"
             strokeWidth="1"
             vectorEffect="non-scaling-stroke"
           />
@@ -1232,9 +1648,9 @@ export default function HomePage() {
 
               <div className="relative z-10 flex w-[55px] shrink-0 justify-center">
 
-                <span className="flex h-[19px] w-[19px] items-center justify-center rounded-full border border-[#1b1713]/20 bg-[#f8f5ef] shadow-[0_0_0_5px_rgba(27,23,19,0.025)]">
+                <span className="flex h-[19px] w-[19px] items-center justify-center rounded-full border border-[#17191d]/20 bg-[#ffffff] shadow-[0_0_0_5px_rgba(23,25,29,0.025)]">
 
-                  <span className="h-[6px] w-[6px] rounded-full bg-[#1b1713] transition-transform duration-500 group-hover:scale-[1.4]" />
+                  <span className="h-[6px] w-[6px] rounded-full bg-[#17191d] transition-transform duration-500 group-hover:scale-[1.4]" />
 
                 </span>
 
@@ -1242,19 +1658,19 @@ export default function HomePage() {
 
               {/* NUMBER */}
 
-              <span className="w-[90px] shrink-0 font-serif text-[4.3rem] font-light leading-none tracking-[-0.06em] text-[#cfc7ba]/70 sm:w-[115px] sm:text-[5rem]">
+              <span className="w-[90px] shrink-0 font-sans text-[4.3rem] font-normal leading-none tracking-[-0.06em] text-[#d6bfc1]/70 sm:w-[115px] sm:text-[5rem]">
                 {step.number}
               </span>
 
               {/* TEXT */}
 
-              <div className="border-l border-[#1b1713]/10 pl-5 sm:pl-7">
+              <div className="border-l border-[#17191d]/10 pl-5 sm:pl-7">
 
-                <p className="text-[7.5px] font-semibold uppercase tracking-[0.32em] text-[#1b1713]">
+                <p className="text-[7.5px] font-semibold uppercase tracking-[0.32em] text-[#17191d]">
                   {step.title}
                 </p>
 
-                <p className="mt-2 max-w-[230px] text-[10.5px] font-light leading-[1.65] text-[#1b1713]/55">
+                <p className="mt-2 max-w-[230px] text-[10.5px] font-normal leading-[1.65] text-[#17191d]/70">
                   {step.description}
                 </p>
 
@@ -1272,7 +1688,7 @@ export default function HomePage() {
       <Reveal>
         <Link
           href="/process"
-          className="group mt-8 inline-flex items-center gap-3 text-[8px] font-medium uppercase tracking-[0.25em] text-[#1b1713]/55 transition-colors duration-300 hover:text-[#1b1713]"
+          className="group mt-8 inline-flex items-center gap-3 text-[8px] font-medium uppercase tracking-[0.25em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d]"
         >
           About Our Process
 
@@ -1293,7 +1709,7 @@ export default function HomePage() {
     LEAD GENERATION — START HERE
 ========================================================= */}
 
-<section className="bg-[#f8f5ef] px-5 pb-20 sm:px-8 md:px-12 md:pb-24 lg:px-16">
+<section className="bg-[#ffffff] px-5 pb-20 sm:px-8 md:px-12 md:pb-24 lg:px-16">
   <div className="mx-auto max-w-[1440px]">
 
     {/* =====================================================
@@ -1301,19 +1717,19 @@ export default function HomePage() {
     ===================================================== */}
 
     <Reveal>
-      <div className="grid gap-8 border-t border-[#1b1713]/10 pt-9 md:grid-cols-[1.05fr_0.95fr] md:items-end md:gap-16">
+      <div className="grid gap-8 border-t border-[#17191d]/10 pt-9 md:grid-cols-[1.05fr_0.95fr] md:items-end md:gap-16">
 
         {/* LEFT */}
         <div>
           <div className="flex items-center gap-5">
-            <p className="shrink-0 text-[8px] font-medium uppercase tracking-[0.28em] text-[#1b1713]/45">
+            <p className="shrink-0 text-[8px] font-medium uppercase tracking-[0.28em] text-[#17191d]/70">
               Start Here
             </p>
 
-            <div className="h-px w-[120px] bg-[#1b1713]/10" />
+            <div className="h-px w-[120px] bg-[#17191d]/10" />
           </div>
 
-          <h2 className="mt-6 max-w-[560px] font-serif text-[2.75rem] font-light leading-[0.96] tracking-[-0.045em] text-[#1b1713] sm:text-[3.25rem] md:text-[3.7rem] lg:text-[4rem]">
+          <h2 className="mt-6 max-w-[560px] font-sans text-[2.75rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#17191d] sm:text-[3.25rem] md:text-[3rem] lg:text-[4rem]">
             Not sure what
             <br />
             you need yet?
@@ -1322,7 +1738,7 @@ export default function HomePage() {
 
         {/* RIGHT */}
         <div className="md:pb-3">
-          <p className="max-w-[500px] text-[12px] font-light leading-[1.8] text-[#1b1713]/55 sm:text-[13px]">
+          <p className="max-w-[500px] text-[13px] font-normal leading-[1.8] text-[#17191d]/70 sm:text-[13px]">
             You don&apos;t need to have everything figured out before
             reaching out. Tell us where your business is now, and
             we&apos;ll help you identify the right next step.
@@ -1345,7 +1761,7 @@ export default function HomePage() {
       <Reveal>
         <Link
           href="/consultation?project=website"
-          className="group flex h-full flex-col overflow-hidden rounded-[12px] bg-[#fbf9f5] shadow-[0_10px_30px_rgba(27,23,19,0.045)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(27,23,19,0.075)]"
+          className="group flex h-full flex-col overflow-hidden rounded-[12px] bg-[#faf8f8] shadow-[0_10px_30px_rgba(23,25,29,0.045)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(23,25,29,0.075)]"
         >
 
           {/* IMAGE */}
@@ -1360,20 +1776,20 @@ export default function HomePage() {
           {/* CONTENT */}
           <div className="flex min-h-[255px] flex-1 flex-col px-7 pb-7 pt-6 sm:px-8">
 
-            <span className="text-[8px] font-medium tracking-[0.2em] text-[#1b1713]/38">
+            <span className="text-[8px] font-medium tracking-[0.2em] text-[#17191d]/70">
               01
             </span>
 
-            <h3 className="mt-4 font-serif text-[1.8rem] font-light leading-[1.05] tracking-[-0.03em] text-[#1b1713] sm:text-[1.95rem]">
+            <h3 className="mt-4 font-sans text-[1.8rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#17191d] sm:text-[1.95rem]">
               I need a website.
             </h3>
 
-            <p className="mt-4 max-w-[320px] text-[11px] font-light leading-[1.7] text-[#1b1713]/50 sm:text-[11.5px]">
+            <p className="mt-4 max-w-[320px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
               Starting from scratch or ready to replace a site that
               no longer represents your business.
             </p>
 
-            <div className="mt-auto flex items-center gap-3 pt-8 text-[8px] font-medium uppercase tracking-[0.2em] text-[#1b1713]/65">
+            <div className="mt-auto flex items-center gap-3 pt-8 text-[8px] font-medium uppercase tracking-[0.2em] text-[#17191d]/65">
               Tell Us About It
 
               <ArrowUpRight
@@ -1394,7 +1810,7 @@ export default function HomePage() {
       <Reveal>
         <Link
           href="/consultation?project=redesign"
-          className="group flex h-full flex-col overflow-hidden rounded-[12px] bg-[#fbf9f5] shadow-[0_10px_30px_rgba(27,23,19,0.045)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(27,23,19,0.075)]"
+          className="group flex h-full flex-col overflow-hidden rounded-[12px] bg-[#faf8f8] shadow-[0_10px_30px_rgba(23,25,29,0.045)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(23,25,29,0.075)]"
         >
 
           {/* IMAGE */}
@@ -1409,20 +1825,20 @@ export default function HomePage() {
           {/* CONTENT */}
           <div className="flex min-h-[255px] flex-1 flex-col px-7 pb-7 pt-6 sm:px-8">
 
-            <span className="text-[8px] font-medium tracking-[0.2em] text-[#1b1713]/38">
+            <span className="text-[8px] font-medium tracking-[0.2em] text-[#17191d]/70">
               02
             </span>
 
-            <h3 className="mt-4 font-serif text-[1.8rem] font-light leading-[1.05] tracking-[-0.03em] text-[#1b1713] sm:text-[1.95rem]">
+            <h3 className="mt-4 font-sans text-[1.8rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#17191d] sm:text-[1.95rem]">
               My website needs work.
             </h3>
 
-            <p className="mt-4 max-w-[330px] text-[11px] font-light leading-[1.7] text-[#1b1713]/50 sm:text-[11.5px]">
+            <p className="mt-4 max-w-[330px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
               Improve the design, mobile experience, functionality,
               speed, or overall direction of your existing site.
             </p>
 
-            <div className="mt-auto flex items-center gap-3 pt-8 text-[8px] font-medium uppercase tracking-[0.2em] text-[#1b1713]/65">
+            <div className="mt-auto flex items-center gap-3 pt-8 text-[8px] font-medium uppercase tracking-[0.2em] text-[#17191d]/65">
               Explore a Redesign
 
               <ArrowUpRight
@@ -1443,7 +1859,7 @@ export default function HomePage() {
       <Reveal>
         <Link
           href="/consultation?project=growth"
-          className="group flex h-full flex-col overflow-hidden rounded-[12px] bg-[#fbf9f5] shadow-[0_10px_30px_rgba(27,23,19,0.045)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(27,23,19,0.075)]"
+          className="group flex h-full flex-col overflow-hidden rounded-[12px] bg-[#faf8f8] shadow-[0_10px_30px_rgba(23,25,29,0.045)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(23,25,29,0.075)]"
         >
 
           {/* IMAGE */}
@@ -1458,20 +1874,20 @@ export default function HomePage() {
           {/* CONTENT */}
           <div className="flex min-h-[255px] flex-1 flex-col px-7 pb-7 pt-6 sm:px-8">
 
-            <span className="text-[8px] font-medium tracking-[0.2em] text-[#1b1713]/38">
+            <span className="text-[8px] font-medium tracking-[0.2em] text-[#17191d]/70">
               03
             </span>
 
-            <h3 className="mt-4 font-serif text-[1.8rem] font-light leading-[1.05] tracking-[-0.03em] text-[#1b1713] sm:text-[1.95rem]">
+            <h3 className="mt-4 font-sans text-[1.8rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#17191d] sm:text-[1.95rem]">
               I want more customers.
             </h3>
 
-            <p className="mt-4 max-w-[330px] text-[11px] font-light leading-[1.7] text-[#1b1713]/50 sm:text-[11.5px]">
+            <p className="mt-4 max-w-[330px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
               Build visibility through search, Google Ads, Meta Ads,
               analytics, and a stronger digital strategy.
             </p>
 
-            <div className="mt-auto flex items-center gap-3 pt-8 text-[8px] font-medium uppercase tracking-[0.2em] text-[#1b1713]/65">
+            <div className="mt-auto flex items-center gap-3 pt-8 text-[8px] font-medium uppercase tracking-[0.2em] text-[#17191d]/65">
               Talk About Growth
 
               <ArrowUpRight
@@ -1491,16 +1907,16 @@ export default function HomePage() {
     ===================================================== */}
 
     <Reveal>
-      <div className="mt-9 flex flex-col gap-6 border-t border-[#1b1713]/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-9 flex flex-col gap-6 border-t border-[#17191d]/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
 
-        <p className="max-w-[520px] text-[11px] font-light leading-[1.7] text-[#1b1713]/45">
+        <p className="max-w-[520px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
           Still unsure? Send us your current website or tell us about
           your business and we&apos;ll point you in the right direction.
         </p>
 
         <Link
           href="/consultation"
-          className="group inline-flex w-fit shrink-0 items-center gap-5 rounded-full bg-[#1b1713] px-7 py-4 text-[8px] font-medium uppercase tracking-[0.2em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#302a24] sm:px-8"
+          className="group inline-flex w-fit shrink-0 items-center gap-5 rounded-full bg-[#17191d] px-7 py-4 text-[8px] font-medium uppercase tracking-[0.2em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#3b4048] sm:px-8"
         >
           Get a Free Recommendation
 
@@ -1519,7 +1935,7 @@ export default function HomePage() {
     WORKING WITH JOVAVO
 ========================================================= */}
 
-<section className="bg-[#f8f5ef] px-5 py-16 sm:px-8 md:px-12 md:py-20 lg:px-16">
+<section className="bg-[#ffffff] px-5 py-16 sm:px-8 md:px-12 md:py-20 lg:px-16">
   <div className="mx-auto max-w-[1440px]">
 
     {/* =====================================================
@@ -1527,15 +1943,15 @@ export default function HomePage() {
     ===================================================== */}
 
     <Reveal>
-      <div className="grid gap-8 border-t border-[#1b1713]/10 pt-8 lg:grid-cols-[0.94fr_1.06fr] lg:items-end lg:gap-14">
+      <div className="grid gap-8 border-t border-[#17191d]/10 pt-8 lg:grid-cols-[0.94fr_1.06fr] lg:items-end lg:gap-14">
 
         {/* LEFT — INTRO */}
         <div className="lg:pb-3">
-          <p className="text-[8px] font-medium uppercase tracking-[0.3em] text-[#1b1713]/42">
+          <p className="text-[8px] font-medium uppercase tracking-[0.3em] text-[#17191d]/70">
             Working With Jovavo
           </p>
 
-          <h2 className="mt-6 max-w-[540px] font-serif text-[3rem] font-light leading-[0.92] tracking-[-0.045em] text-[#1b1713] sm:text-[3.5rem] md:text-[4rem] lg:text-[4.25rem]">
+          <h2 className="mt-6 max-w-[540px] font-sans text-[3rem] font-semibold leading-[1.06] tracking-[-0.045em] text-[#17191d] sm:text-[3.5rem] md:text-[4rem] lg:text-[4.25rem]">
             Built efficiently.
             <br />
             Communicated
@@ -1544,7 +1960,7 @@ export default function HomePage() {
           </h2>
 
           {/* LARGER DESCRIPTION */}
-          <p className="mt-7 max-w-[560px] text-[13px] font-light leading-[1.75] text-[#1b1713]/55 sm:text-[14px]">
+          <p className="mt-7 max-w-[560px] text-[13px] font-normal leading-[1.75] text-[#17191d]/70 sm:text-[14px]">
             A straightforward process built around clear communication,
             thoughtful design, and getting your business online without
             unnecessary delays.
@@ -1570,14 +1986,14 @@ export default function HomePage() {
         FOUR COLUMN BENEFIT GRID
     ===================================================== */}
 
-    <div className="mt-8 grid border-y border-[#1b1713]/10 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mt-8 grid border-y border-[#17191d]/10 sm:grid-cols-2 lg:grid-cols-4">
 
       {/* ===================================================
           01 — COMMUNICATION
       =================================================== */}
 
       <Reveal>
-        <div className="flex h-full flex-col border-b border-[#1b1713]/10 py-6 sm:border-r lg:border-b-0 lg:pr-6">
+        <div className="flex h-full flex-col border-b border-[#17191d]/10 py-6 sm:border-r lg:border-b-0 lg:pr-6">
 
           {/* IMAGE */}
           <div className="relative aspect-[2.05/1] overflow-hidden rounded-[5px]">
@@ -1591,30 +2007,30 @@ export default function HomePage() {
           {/* CONTENT */}
           <div className="flex flex-1 flex-col px-1 pt-5">
 
-            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#1b1713]/45">
+            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#17191d]/70">
               Communication
             </p>
 
-            <h3 className="mt-4 font-serif text-[2.05rem] font-light leading-[0.98] tracking-[-0.035em] text-[#1b1713] sm:text-[2.15rem]">
+            <h3 className="mt-4 font-sans text-[2.05rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#17191d] sm:text-[2.15rem]">
               Same-day
-              <span className="block text-[#1b1713]/48">
+              <span className="block text-[#17191d]/70">
                 responses
               </span>
             </h3>
 
             {/* LARGER DESCRIPTION */}
-            <p className="mt-5 max-w-[270px] text-[12px] font-light leading-[1.7] text-[#1b1713]/55 sm:text-[13px]">
+            <p className="mt-5 max-w-[270px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
               Questions and project updates answered without leaving
               you waiting for days.
             </p>
 
             {/* NUMBER */}
             <div className="mt-auto flex items-center gap-5 pt-7">
-              <span className="text-[8px] text-[#1b1713]/35">
+              <span className="text-[8px] text-[#17191d]/70">
                 01
               </span>
 
-              <div className="h-px flex-1 bg-[#1b1713]/10" />
+              <div className="h-px flex-1 bg-[#17191d]/10" />
             </div>
 
           </div>
@@ -1627,7 +2043,7 @@ export default function HomePage() {
       =================================================== */}
 
       <Reveal>
-        <div className="flex h-full flex-col border-b border-[#1b1713]/10 py-6 sm:pl-6 lg:border-b-0 lg:border-r lg:pr-6">
+        <div className="flex h-full flex-col border-b border-[#17191d]/10 py-6 sm:pl-6 lg:border-b-0 lg:border-r lg:pr-6">
 
           {/* IMAGE */}
           <div className="relative aspect-[2.05/1] overflow-hidden rounded-[5px]">
@@ -1641,30 +2057,30 @@ export default function HomePage() {
           {/* CONTENT */}
           <div className="flex flex-1 flex-col px-1 pt-5">
 
-            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#1b1713]/45">
+            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#17191d]/70">
               Typical Timeline
             </p>
 
-            <h3 className="mt-4 font-serif text-[2.05rem] font-light leading-[0.98] tracking-[-0.035em] text-[#1b1713] sm:text-[2.15rem]">
+            <h3 className="mt-4 font-sans text-[2.05rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#17191d] sm:text-[2.15rem]">
               ~2 weeks
-              <span className="block text-[#1b1713]/48">
+              <span className="block text-[#17191d]/70">
                 average build
               </span>
             </h3>
 
             {/* LARGER DESCRIPTION */}
-            <p className="mt-5 max-w-[270px] text-[12px] font-light leading-[1.7] text-[#1b1713]/55 sm:text-[13px]">
+            <p className="mt-5 max-w-[270px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
               Many standard website projects move from kickoff to
               launch in around two weeks.
             </p>
 
             {/* NUMBER */}
             <div className="mt-auto flex items-center gap-5 pt-7">
-              <span className="text-[8px] text-[#1b1713]/35">
+              <span className="text-[8px] text-[#17191d]/70">
                 02
               </span>
 
-              <div className="h-px flex-1 bg-[#1b1713]/10" />
+              <div className="h-px flex-1 bg-[#17191d]/10" />
             </div>
 
           </div>
@@ -1677,7 +2093,7 @@ export default function HomePage() {
       =================================================== */}
 
       <Reveal>
-        <div className="flex h-full flex-col border-b border-[#1b1713]/10 py-6 sm:border-r sm:pr-6 lg:border-b-0 lg:pl-6">
+        <div className="flex h-full flex-col border-b border-[#17191d]/10 py-6 sm:border-r sm:pr-6 lg:border-b-0 lg:pl-6">
 
           {/* IMAGE */}
           <div className="relative aspect-[2.05/1] overflow-hidden rounded-[5px]">
@@ -1691,30 +2107,30 @@ export default function HomePage() {
           {/* CONTENT */}
           <div className="flex flex-1 flex-col px-1 pt-5">
 
-            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#1b1713]/45">
+            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#17191d]/70">
               Design
             </p>
 
-            <h3 className="mt-4 font-serif text-[2.05rem] font-light leading-[0.98] tracking-[-0.035em] text-[#1b1713] sm:text-[2.15rem]">
+            <h3 className="mt-4 font-sans text-[2.05rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#17191d] sm:text-[2.15rem]">
               100%
-              <span className="block text-[#1b1713]/48">
+              <span className="block text-[#17191d]/70">
                 custom
               </span>
             </h3>
 
             {/* LARGER DESCRIPTION */}
-            <p className="mt-5 max-w-[270px] text-[12px] font-light leading-[1.7] text-[#1b1713]/55 sm:text-[13px]">
+            <p className="mt-5 max-w-[270px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
               Designed around your brand and business instead of
               forcing you into a generic template.
             </p>
 
             {/* NUMBER */}
             <div className="mt-auto flex items-center gap-5 pt-7">
-              <span className="text-[8px] text-[#1b1713]/35">
+              <span className="text-[8px] text-[#17191d]/70">
                 03
               </span>
 
-              <div className="h-px flex-1 bg-[#1b1713]/10" />
+              <div className="h-px flex-1 bg-[#17191d]/10" />
             </div>
 
           </div>
@@ -1741,30 +2157,30 @@ export default function HomePage() {
           {/* CONTENT */}
           <div className="flex flex-1 flex-col px-1 pt-5">
 
-            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#1b1713]/45">
+            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#17191d]/70">
               After Launch
             </p>
 
-            <h3 className="mt-4 font-serif text-[2.05rem] font-light leading-[0.98] tracking-[-0.035em] text-[#1b1713] sm:text-[2.15rem]">
+            <h3 className="mt-4 font-sans text-[2.05rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#17191d] sm:text-[2.15rem]">
               Ongoing
-              <span className="block text-[#1b1713]/48">
+              <span className="block text-[#17191d]/70">
                 support
               </span>
             </h3>
 
             {/* LARGER DESCRIPTION */}
-            <p className="mt-5 max-w-[270px] text-[12px] font-light leading-[1.7] text-[#1b1713]/55 sm:text-[13px]">
+            <p className="mt-5 max-w-[270px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
               Your relationship with Jovavo doesn&apos;t have to end
               the moment your website goes live.
             </p>
 
             {/* NUMBER */}
             <div className="mt-auto flex items-center gap-5 pt-7">
-              <span className="text-[8px] text-[#1b1713]/35">
+              <span className="text-[8px] text-[#17191d]/70">
                 04
               </span>
 
-              <div className="h-px flex-1 bg-[#1b1713]/10" />
+              <div className="h-px flex-1 bg-[#17191d]/10" />
             </div>
 
           </div>
@@ -1781,13 +2197,13 @@ export default function HomePage() {
     <Reveal>
       <div className="flex flex-col gap-5 pt-6 sm:flex-row sm:items-center sm:justify-between">
 
-        <p className="text-[10px] font-light leading-[1.65] text-[#1b1713]/40 sm:text-[11px]">
+        <p className="text-[10px] font-normal leading-[1.65] text-[#17191d]/70 sm:text-[13px]">
           Timelines vary depending on project size, content, and functionality.
         </p>
 
         <Link
           href="/consultation"
-          className="group inline-flex w-fit items-center gap-4 text-[8px] font-medium uppercase tracking-[0.24em] text-[#1b1713]/55 transition-colors duration-300 hover:text-[#1b1713]"
+          className="group inline-flex w-fit items-center gap-4 text-[8px] font-medium uppercase tracking-[0.24em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d]"
         >
           Discuss Your Project
 
@@ -1808,15 +2224,41 @@ export default function HomePage() {
           CTA
       ========================================================= */}
 
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-28 border-t border-[#e6e8eb] bg-[#f7f7f8] py-20 lg:py-28">
+        <div className={container}>
+          <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+            <Reveal>
+              <div>
+                <h2 className={sectionTitle}>Frequently asked questions.</h2>
+                <p className="mt-5 text-base leading-relaxed text-[#535963]">Still have questions? We are happy to discuss your project.</p>
+                <Link href="/consultation" className={`${secondaryButton} mt-7`}>Get in touch <Arrow /></Link>
+              </div>
+            </Reveal>
+            <div className="divide-y divide-[#dfe1e6] rounded-[22px] border border-[#dfe1e6] bg-white px-5 sm:px-8">
+              {faqs.map((faq) => (
+                <details key={faq.question} className="group py-5 sm:py-6">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold [&::-webkit-details-marker]:hidden">
+                    {faq.question}
+                    <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e4e8] text-xl font-normal text-[#363b43] transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="mt-4 pr-5 text-sm leading-relaxed text-[#535963]">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
 {/* =========================================================
     HERO
 ========================================================= */}
 
-<section className="bg-[#f8f5ef] px-5 pb-16 pt-14 sm:px-8 sm:pt-16 md:px-12 md:pb-20 md:pt-20 lg:px-16">
+<section className="bg-[#ffffff] px-5 pb-16 pt-14 sm:px-8 sm:pt-16 md:px-12 md:pb-20 md:pt-20 lg:px-16">
   <div className="mx-auto max-w-[1440px]">
 
     <Reveal>
-      <div className="overflow-hidden rounded-[32px] border border-[#1b1713]/10 bg-[#fbfaf7]">
+      <div className="overflow-hidden rounded-[32px] border border-[#17191d]/10 bg-[#faf7f7]">
 
         <div className="grid lg:grid-cols-[1.08fr_0.92fr]">
 
@@ -1830,7 +2272,7 @@ export default function HomePage() {
 
             <div className="flex items-center gap-5">
 
-              <div className="flex h-[48px] w-[48px] items-center justify-center rounded-[15px] bg-[#f0ece4]">
+              <div className="flex h-[48px] w-[48px] items-center justify-center rounded-[15px] bg-[#f4e7e8]">
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -1866,11 +2308,11 @@ export default function HomePage() {
               </div>
 
               <div className="flex items-center gap-4">
-                <p className="text-[8px] font-medium uppercase tracking-[0.32em] text-[#1b1713]/55">
+                <p className="text-[8px] font-medium uppercase tracking-[0.32em] text-[#17191d]/70">
                   Start a Project
                 </p>
 
-                <div className="hidden h-px w-[55px] bg-[#1b1713]/35 sm:block" />
+                <div className="hidden h-px w-[55px] bg-[#17191d]/35 sm:block" />
               </div>
 
             </div>
@@ -1878,22 +2320,22 @@ export default function HomePage() {
 
             {/* HEADLINE */}
 
-            <h1 className="mt-10 max-w-[680px] font-serif text-[3.7rem] font-light leading-[0.9] tracking-[-0.055em] text-[#1b1713] sm:text-[4.6rem] md:text-[5.2rem] lg:text-[4.7rem] xl:text-[5.4rem] 2xl:text-[5.8rem]">
+            <h2 className="mt-10 max-w-[680px] font-sans text-[3rem] font-semibold leading-[1.06] tracking-[-0.055em] text-[#17191d] sm:text-[3.5rem] md:text-[3.8rem] lg:text-[3.7rem] xl:text-[4rem] 2xl:text-[4.4rem]">
               Your website
               <br />
               should do more
               <br />
               than{" "}
 
-              <span className="italic text-[#1b1713]/48">
+              <span className="italic text-[#17191d]/70">
                 look good.
               </span>
-            </h1>
+            </h2>
 
 
             {/* DESCRIPTION */}
 
-            <p className="mt-8 max-w-[570px] text-[12.5px] font-light leading-[1.75] text-[#1b1713]/55 sm:text-[13px] xl:text-[14px]">
+            <p className="mt-8 max-w-[570px] text-[13px] font-normal leading-[1.75] text-[#17191d]/70 sm:text-[13px] xl:text-[14px]">
               From custom websites and e-commerce to digital advertising,
               Jovavo creates thoughtful digital experiences built around
               your business and its growth.
@@ -1904,9 +2346,9 @@ export default function HomePage() {
 
             <Link
               href="/consultation"
-              className="group mt-8 inline-flex items-center gap-8 rounded-full bg-[#1b1713] px-7 py-[15px] text-[10px] font-medium text-[#f8f5ef] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#2a2520]"
+              className="group mt-8 inline-flex items-center gap-8 rounded-full bg-[#17191d] px-7 py-[15px] text-[10px] font-medium text-[#ffffff] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#a94d48]"
             >
-              Start a Project
+              Get a Free Quote
 
               <ArrowUpRight
                 size={13}
@@ -1922,7 +2364,7 @@ export default function HomePage() {
               RIGHT SIDE
           ================================================= */}
 
-          <div className="relative border-t border-[#1b1713]/10 px-7 py-4 sm:px-10 md:px-14 lg:border-l lg:border-t-0 lg:px-12 lg:py-16 xl:px-16 xl:py-20">
+          <div className="relative border-t border-[#17191d]/10 px-7 py-4 sm:px-10 md:px-14 lg:border-l lg:border-t-0 lg:px-12 lg:py-16 xl:px-16 xl:py-20">
 
             <div className="flex h-full flex-col justify-center">
 
@@ -1930,9 +2372,9 @@ export default function HomePage() {
                   DRIVE GROWTH
               ================================================= */}
 
-              <div className="group grid grid-cols-[58px_1fr] gap-5 border-b border-[#1b1713]/10 py-7 first:pt-3 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
+              <div className="group grid grid-cols-[58px_1fr] gap-5 border-b border-[#17191d]/10 py-7 first:pt-3 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
 
-                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f0ece4] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
+                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f4e7e8] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
 
                   <svg
                     viewBox="0 0 24 24"
@@ -1952,11 +2394,11 @@ export default function HomePage() {
 
                 <div className="pt-1">
 
-                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#1b1713] sm:text-[8.5px]">
+                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#17191d] sm:text-[8.5px]">
                     Drive Growth
                   </p>
 
-                  <p className="mt-3 max-w-[330px] text-[12px] font-light leading-[1.65] text-[#1b1713]/55 sm:text-[12.5px]">
+                  <p className="mt-3 max-w-[330px] text-[13px] font-normal leading-[1.65] text-[#17191d]/70 sm:text-[13px]">
                     Websites and advertising designed to bring in more
                     customers.
                   </p>
@@ -1970,9 +2412,9 @@ export default function HomePage() {
                   BUILT AROUND YOU
               ================================================= */}
 
-              <div className="group grid grid-cols-[58px_1fr] gap-5 border-b border-[#1b1713]/10 py-7 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
+              <div className="group grid grid-cols-[58px_1fr] gap-5 border-b border-[#17191d]/10 py-7 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
 
-                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f0ece4] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
+                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f4e7e8] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
 
                   <svg
                     viewBox="0 0 24 24"
@@ -2007,11 +2449,11 @@ export default function HomePage() {
 
                 <div className="pt-1">
 
-                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#1b1713] sm:text-[8.5px]">
+                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#17191d] sm:text-[8.5px]">
                     Built Around You
                   </p>
 
-                  <p className="mt-3 max-w-[330px] text-[12px] font-light leading-[1.65] text-[#1b1713]/55 sm:text-[12.5px]">
+                  <p className="mt-3 max-w-[330px] text-[13px] font-normal leading-[1.65] text-[#17191d]/70 sm:text-[13px]">
                     A tailored approach based on your goals, audience,
                     and industry.
                   </p>
@@ -2025,9 +2467,9 @@ export default function HomePage() {
                   THOUGHTFUL DESIGN
               ================================================= */}
 
-              <div className="group grid grid-cols-[58px_1fr] gap-5 border-b border-[#1b1713]/10 py-7 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
+              <div className="group grid grid-cols-[58px_1fr] gap-5 border-b border-[#17191d]/10 py-7 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
 
-                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f0ece4] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
+                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f4e7e8] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
 
                   <svg
                     viewBox="0 0 24 24"
@@ -2057,11 +2499,11 @@ export default function HomePage() {
 
                 <div className="pt-1">
 
-                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#1b1713] sm:text-[8.5px]">
+                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#17191d] sm:text-[8.5px]">
                     Thoughtful Design
                   </p>
 
-                  <p className="mt-3 max-w-[330px] text-[12px] font-light leading-[1.65] text-[#1b1713]/55 sm:text-[12.5px]">
+                  <p className="mt-3 max-w-[330px] text-[13px] font-normal leading-[1.65] text-[#17191d]/70 sm:text-[13px]">
                     Clean, modern, and strategic design that builds trust
                     and converts.
                   </p>
@@ -2077,7 +2519,7 @@ export default function HomePage() {
 
               <div className="group grid grid-cols-[58px_1fr] gap-5 py-7 last:pb-3 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
 
-                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f0ece4] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
+                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f4e7e8] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
 
                   <svg
                     viewBox="0 0 24 24"
@@ -2097,11 +2539,11 @@ export default function HomePage() {
 
                 <div className="pt-1">
 
-                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#1b1713] sm:text-[8.5px]">
+                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#17191d] sm:text-[8.5px]">
                     Real Support
                   </p>
 
-                  <p className="mt-3 max-w-[330px] text-[12px] font-light leading-[1.65] text-[#1b1713]/55 sm:text-[12.5px]">
+                  <p className="mt-3 max-w-[330px] text-[13px] font-normal leading-[1.65] text-[#17191d]/70 sm:text-[13px]">
                     A long-term partner invested in your success after
                     launch.
                   </p>
