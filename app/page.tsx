@@ -323,190 +323,82 @@ function Check() {
 export default function HomePage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-white font-sans text-[#17191d] antialiased">
-      {/* HERO — a focused, airy and visual first impression */}
-      <section className="relative isolate overflow-hidden bg-white pb-12 pt-28 sm:pb-16 sm:pt-32 lg:pb-20 lg:pt-36">
+      {/* HERO — compact offer and one cohesive web-design showcase */}
+      <section className="relative isolate overflow-hidden border-b border-[#eee9eb] bg-white pb-10 pt-28 sm:pb-14 sm:pt-32 lg:pb-16 lg:pt-32">
         <div className={container}>
-          <div className="grid items-center gap-12 lg:grid-cols-[0.93fr_1.07fr] lg:gap-8 xl:gap-14">
+          <div className="grid items-center gap-8 lg:grid-cols-[0.96fr_1.04fr] lg:gap-8 xl:gap-12">
 
-            {/* Main offer */}
             <Reveal>
-              <div className="relative z-10 max-w-[650px]">
-                <p className="mb-6 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#5c575a] sm:text-[13px]">
-                  <span className="h-1.5 w-6 shrink-0 rounded-full bg-[#a94d48]" aria-hidden="true" />
-                  Web design &amp; development
+              <div className="max-w-[650px]">
+                <p className="mb-5 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#5c575a] sm:text-[13px]">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#a94d48]" />
+                  Web design · Development · Marketing
                 </p>
 
-                <h1 className="text-[clamp(2.65rem,4.7vw,4.3rem)] font-semibold leading-[1.025] tracking-[-0.062em] text-[#17191d]">
-                  Professional
-                  <br />
-                  websites.
-                  <span className="mt-1 block text-[#a94d48]">
-                    Affordable prices.
-                  </span>
+                <h1 className="text-[clamp(2.35rem,3.45vw,3.65rem)] font-semibold leading-[1.08] tracking-[-0.05em] text-[#17191d]">
+                  <span className="block">Professional websites.</span>
+                  <span className="mt-1 block text-[#9c4945]">Affordable prices.</span>
                 </h1>
 
-                <p className="mt-6 max-w-[480px] text-[16px] leading-[1.65] text-[#56565e] sm:text-[18px]">
-                  A website that looks great, works beautifully, and fits your budget.
-                  We design, develop, and launch it for you.
+                <p className="mt-5 max-w-[510px] text-base leading-[1.65] text-[#56565e] sm:text-lg">
+                  We design, build, and launch websites that look great and work for
+                  your business — without the expensive agency price tag.
                 </p>
 
-                {/* The price is easy to find, without feeling like a sale banner */}
-                <div className="mt-7 flex w-fit items-center gap-4 rounded-[14px] border border-[#e7d8d9] bg-[#fdf9f9] p-3.5 pr-5 sm:gap-5 sm:p-4 sm:pr-6">
-                  <div className="flex flex-col">
-                    <span className="text-xs font-medium text-[#6b6468] sm:text-sm">
-                      Websites from
-                    </span>
-                    <strong className="mt-1 text-[2.7rem] font-semibold leading-none tracking-[-0.055em] text-[#17191d] sm:text-[3rem]">
-                      {plans[0].price}
-                    </strong>
-                  </div>
-                  <span className="h-12 w-px shrink-0 bg-[#e6d6d7]" aria-hidden="true" />
-                  <div className="space-y-1 text-xs leading-relaxed text-[#62595e] sm:text-sm">
-                    <p className="font-semibold text-[#913f3c]">One-time build fee</p>
-                    <p>Clear, upfront pricing</p>
-                  </div>
+                {/* Price is simple and immediate, rather than a separate sales card */}
+                <div className="mt-7 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="text-base font-medium text-[#5d565b]">Custom websites from</span>
+                  <strong className="text-[2.55rem] font-semibold leading-none tracking-[-0.055em] text-[#17191d] sm:text-[3rem]">
+                    {plans[0].price}
+                  </strong>
                 </div>
+                <p className="mt-2 text-sm text-[#686169]">
+                  One-time build fee. Transparent pricing.
+                </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <Link
+                    href="/estimate"
+                    className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#17191d] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#35353b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191d]"
+                  >
+                    Get my estimate <Arrow />
+                  </Link>
+                  <Link
                     href="#pricing"
-                    className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-[#17191d] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#35353b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191d] sm:px-7"
+                    className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#d9d5d7] bg-white px-6 py-3.5 text-sm font-semibold text-[#17191d] transition-colors hover:border-[#a94d48] hover:text-[#913f3c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a94d48]"
                   >
                     View pricing <Arrow />
                   </Link>
-                  <Link
-                    href="/work"
-                    className="group inline-flex min-h-[54px] items-center gap-2 rounded-full border border-[#d9d5d7] bg-white px-6 py-3.5 text-sm font-semibold text-[#17191d] transition-colors hover:border-[#a94d48] hover:text-[#913f3c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a94d48] sm:px-7"
-                  >
-                    See our work <Arrow />
-                  </Link>
                 </div>
 
-                <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[#5b5a61]">
-                  {["Custom design", "Mobile friendly", "Real support"].map((item) => (
-                    <li key={item} className="flex items-center gap-1.5">
-                      <span className="text-base font-semibold text-[#a94d48]" aria-hidden="true">✓</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-5 text-sm leading-relaxed text-[#656169]">
+                  No obligation. <Link href="/work" className="font-semibold text-[#17191d] underline decoration-[#d1c4c6] underline-offset-4 hover:text-[#a94d48]">Explore our actual client work.</Link>
+                </p>
               </div>
             </Reveal>
 
-            {/* Visual composition: a real project, plus a mobile design concept */}
+            {/* One dedicated, original image: no browser frame around a laptop image */}
             <Reveal>
-              <div className="relative mx-auto w-full max-w-[700px]">
-
-                {/* A generous visual field, distinct from the white content area */}
-                <div
-                  className="relative isolate aspect-[1.06/1] overflow-hidden rounded-[30px] border border-[#e8dfe0] sm:aspect-[1.13/1] sm:rounded-[38px] lg:aspect-[1.02/1]"
-                  style={{
-                    background: "radial-gradient(ellipse at 78% 12%, #efd7d9 0%, transparent 54%), linear-gradient(145deg, #faf7f7 0%, #eee1e3 100%)",
-                  }}
-                >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-45"
-                    style={{
-                      backgroundImage: "radial-gradient(#bda3a7 0.7px, transparent 0.7px)",
-                      backgroundSize: "20px 20px",
-                      maskImage: "linear-gradient(125deg, black, transparent 62%)",
-                    }}
+              <figure className="mx-auto w-full max-w-[740px]">
+                <div className="overflow-hidden rounded-[24px] border border-[#e6dfe1] bg-[#f4f0f1] sm:rounded-[30px]">
+                  <img
+                    src="/images/jovavo-hero-showcase.png"
+                    alt="Illustrative web design concepts showing a desktop business website, an online storefront, and a responsive mobile layout"
+                    className="block aspect-[3/2] h-auto w-full object-cover"
+                    width={1536}
+                    height={1024}
+                    fetchPriority="high"
                   />
-                  <div aria-hidden="true" className="pointer-events-none absolute -right-[30%] -top-[30%] aspect-square w-[110%] rounded-full border border-white/45" />
-                  <div aria-hidden="true" className="pointer-events-none absolute -right-[18%] -top-[18%] aspect-square w-[95%] rounded-full border border-white/60" />
-
-                  {/* Main portfolio image in a realistic browser frame */}
-                  <Link
-                    href={projects[0].href}
-                    aria-label="Explore the Apexx Biolabs website project"
-                    className="group absolute left-[5%] top-[12%] z-10 w-[87%] overflow-hidden rounded-[11px] border border-[#d8d3d5] bg-white shadow-[0_25px_65px_rgba(40,26,30,0.22)] transition-transform duration-500 motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a94d48] sm:rounded-[16px]"
-                  >
-                    <div className="flex items-center gap-2 border-b border-[#e9e6e7] bg-white px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
-                      <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#b6b2b5] sm:h-2 sm:w-2" />
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#d6d2d5] sm:h-2 sm:w-2" />
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#d6d2d5] sm:h-2 sm:w-2" />
-                      </div>
-                      <div className="mx-auto w-[58%] truncate rounded-md bg-[#f4f3f4] px-3 py-1 text-center text-[9px] font-medium text-[#656269] sm:text-[11px]">
-                        Apexx Biolabs
-                      </div>
-                      <ArrowUpRight size={15} className="shrink-0 text-[#66636a]" aria-hidden="true" />
-                    </div>
-                    <img
-                      src={projects[0].image}
-                      alt="Apexx Biolabs website designed and developed by Jovavo"
-                      className="aspect-[1.5/1] w-full object-cover object-center"
-                      fetchPriority="high"
-                    />
-                  </Link>
-
-                  {/* Small, genuinely useful design feature card */}
-                  <div className="pointer-events-none absolute bottom-[8%] left-[5%] z-20 flex max-w-[58%] items-center gap-2 rounded-[13px] border border-white/80 bg-white p-2.5 shadow-[0_10px_35px_rgba(58,42,46,0.13)] sm:gap-3 sm:p-3.5">
-                    <div className="rounded-lg bg-[#f5e7e8] p-2 text-[#a94d48] sm:p-3">
-                      <MonitorSmartphone size={22} strokeWidth={1.7} aria-hidden="true" />
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-semibold leading-tight text-[#17191d] sm:text-sm">
-                        Designed for every screen
-                      </p>
-                      <p className="mt-1 text-[9px] leading-tight text-[#6a666d] sm:text-xs">
-                        Desktop, tablet &amp; mobile
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Illustrative mobile design concept; no artificial analytics or results */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute bottom-[6%] right-[5%] z-30 w-[29%] rounded-[23px] border border-[#3a363c] bg-[#242328] p-[4px] shadow-[0_20px_48px_rgba(38,25,29,0.27)] sm:rounded-[28px] sm:p-[5px]"
-                  >
-                    <div className="relative aspect-[0.54/1] overflow-hidden rounded-[18px] bg-white sm:rounded-[22px]">
-                      <div className="absolute left-1/2 top-1.5 z-10 h-1.5 w-[29%] -translate-x-1/2 rounded-full bg-[#242328]" />
-                      <div className="flex items-center justify-between border-b border-[#e8e6e8] px-2 pb-2.5 pt-5 sm:px-3">
-                        <span className="text-[8px] font-bold tracking-[-0.04em] sm:text-[11px]">STUDIO.</span>
-                        <span className="flex flex-col gap-[3px]">
-                          <span className="h-px w-3 bg-[#242328]" />
-                          <span className="h-px w-2 bg-[#242328]" />
-                        </span>
-                      </div>
-
-                      <div className="relative isolate overflow-hidden bg-[#242328] px-2.5 py-4 text-white sm:px-3.5 sm:py-5">
-                        <div className="absolute -bottom-8 -right-8 -z-10 h-24 w-24 rounded-full border border-[#b77a7d]/60 sm:h-32 sm:w-32" />
-                        <div className="absolute -bottom-6 -right-6 -z-10 h-16 w-16 rounded-full border border-[#b77a7d]/40 sm:h-24 sm:w-24" />
-                        <p className="text-[clamp(0.7rem,1.35vw,1rem)] font-semibold leading-[1.1] tracking-[-0.04em]">
-                          Build something better.
-                        </p>
-                        <p className="mt-2 text-[7px] leading-tight text-white/75 sm:text-[9px]">
-                          Digital experiences built around your business.
-                        </p>
-                        <span className="mt-3 inline-flex rounded-full bg-[#eac8ca] px-2 py-1 text-[7px] font-semibold text-[#302629] sm:text-[9px]">
-                          Explore
-                        </span>
-                      </div>
-                      <div className="px-2.5 py-3 sm:px-3.5 sm:py-4">
-                        <p className="text-[9px] font-semibold sm:text-[12px]">What we do</p>
-                        <div className="mt-2 space-y-1.5">
-                          <div className="flex items-center gap-1.5 rounded-md border border-[#e9e3e5] bg-[#faf7f7] p-1.5 text-[7px] sm:p-2 sm:text-[9px]">
-                            <LayoutTemplate size={11} className="shrink-0 text-[#a94d48]" /> Web design
-                          </div>
-                          <div className="flex items-center gap-1.5 rounded-md border border-[#e9e3e5] bg-[#faf7f7] p-1.5 text-[7px] sm:p-2 sm:text-[9px]">
-                            <Code2 size={11} className="shrink-0 text-[#a94d48]" /> Development
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
-
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1">
-                  <p className="text-sm font-medium text-[#5c585e]">Apexx Biolabs · Selected work</p>
-                  <Link href={projects[0].href} className="group flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#17191d] hover:text-[#a94d48]">
-                    View project <Arrow />
+                <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1">
+                  <span className="text-xs text-[#726a70]">Illustrative web design concepts</span>
+                  <Link href="/work" className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#17191d] transition-colors hover:text-[#a94d48]">
+                    See our portfolio <Arrow />
                   </Link>
-                </div>
-              </div>
+                </figcaption>
+              </figure>
             </Reveal>
+
           </div>
         </div>
       </section>
@@ -589,7 +481,10 @@ export default function HomePage() {
                 Website redesigns, custom functionality, marketing, and ongoing support are quoted around your requirements.
               </p>
             </div>
-            <Link href="/consultation" className={secondaryButton}>Request a custom quote <Arrow /></Link>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/estimate" className={primaryButton}>Calculate my estimate <Arrow /></Link>
+              <Link href="/consultation" className={secondaryButton}>Request a custom quote <Arrow /></Link>
+            </div>
           </div>
           <p className="mx-auto mt-5 max-w-4xl text-center text-xs leading-relaxed text-[#535963] sm:text-sm">
             Starting prices apply to the scope shown. Final pricing is agreed before work begins.
