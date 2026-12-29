@@ -323,189 +323,188 @@ function Check() {
 export default function HomePage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-white font-sans text-[#17191d] antialiased">
-      {/* HERO — inspired by the approved light, digital design concept */}
-      <section
-        className="relative isolate overflow-hidden border-b border-[#e9dfe0] pb-16 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36"
-        style={{
-          background:
-            "linear-gradient(115deg, #ffffff 0%, #faf7f7 42%, #f0e6e7 100%)",
-        }}
-      >
+      {/* HERO — a focused, airy and visual first impression */}
+      <section className="relative isolate overflow-hidden bg-white pb-12 pt-28 sm:pb-16 sm:pt-32 lg:pb-20 lg:pt-36">
         <div className={container}>
-          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.07fr] lg:gap-10 xl:gap-16">
-            {/* LEFT — clear offer, pricing and calls to action */}
+          <div className="grid items-center gap-12 lg:grid-cols-[0.93fr_1.07fr] lg:gap-8 xl:gap-14">
+
+            {/* Main offer */}
             <Reveal>
               <div className="relative z-10 max-w-[650px]">
-                <p className="mb-6 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.13em] text-[#55545a] sm:text-sm">
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full bg-[#a94d48]"
-                    aria-hidden="true"
-                  />
-                  Web design · Development · Marketing
+                <p className="mb-6 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#5c575a] sm:text-[13px]">
+                  <span className="h-1.5 w-6 shrink-0 rounded-full bg-[#a94d48]" aria-hidden="true" />
+                  Web design &amp; development
                 </p>
-                <h1 className="text-[2.8rem] font-semibold leading-[1.03] tracking-[-0.055em] text-[#17191d] sm:text-[4rem] xl:text-[4.45rem]">
+
+                <h1 className="text-[clamp(2.65rem,4.7vw,4.3rem)] font-semibold leading-[1.025] tracking-[-0.062em] text-[#17191d]">
                   Professional
-                  <br className="hidden sm:block" />
-                  {" "}websites.
-                  <span className="mt-1 block">Affordable prices.</span>
+                  <br />
+                  websites.
+                  <span className="mt-1 block text-[#a94d48]">
+                    Affordable prices.
+                  </span>
                 </h1>
 
-                <div className="mt-7 inline-flex flex-wrap items-baseline gap-x-2.5 rounded-lg bg-[#a94d48] px-4 py-2.5 text-white shadow-sm sm:px-5 sm:py-3">
-                  <span className="text-base font-medium sm:text-lg">Starting at</span>
-                  <strong className="text-[2rem] font-semibold leading-none tracking-[-0.045em] sm:text-[2.4rem]">
-                    {plans[0].price}
-                  </strong>
+                <p className="mt-6 max-w-[480px] text-[16px] leading-[1.65] text-[#56565e] sm:text-[18px]">
+                  A website that looks great, works beautifully, and fits your budget.
+                  We design, develop, and launch it for you.
+                </p>
+
+                {/* The price is easy to find, without feeling like a sale banner */}
+                <div className="mt-7 flex w-fit items-center gap-4 rounded-[14px] border border-[#e7d8d9] bg-[#fdf9f9] p-3.5 pr-5 sm:gap-5 sm:p-4 sm:pr-6">
+                  <div className="flex flex-col">
+                    <span className="text-xs font-medium text-[#6b6468] sm:text-sm">
+                      Websites from
+                    </span>
+                    <strong className="mt-1 text-[2.7rem] font-semibold leading-none tracking-[-0.055em] text-[#17191d] sm:text-[3rem]">
+                      {plans[0].price}
+                    </strong>
+                  </div>
+                  <span className="h-12 w-px shrink-0 bg-[#e6d6d7]" aria-hidden="true" />
+                  <div className="space-y-1 text-xs leading-relaxed text-[#62595e] sm:text-sm">
+                    <p className="font-semibold text-[#913f3c]">One-time build fee</p>
+                    <p>Clear, upfront pricing</p>
+                  </div>
                 </div>
-                <p className="mt-3 text-sm text-[#5e5355]">
-                  One-time website build fee.
-                </p>
 
-                <p className="mt-6 max-w-[510px] text-base leading-[1.7] text-[#53535b] sm:text-lg">
-                  Custom websites, online stores, and digital marketing for small
-                  and growing businesses. Designed, built, and launched for you.
-                </p>
-
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <Link href="#pricing" className={primaryButton}>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="#pricing"
+                    className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-[#17191d] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#35353b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191d] sm:px-7"
+                  >
                     View pricing <Arrow />
                   </Link>
-                  <Link href="/work" className={secondaryButton}>
-                    Our work <Arrow />
+                  <Link
+                    href="/work"
+                    className="group inline-flex min-h-[54px] items-center gap-2 rounded-full border border-[#d9d5d7] bg-white px-6 py-3.5 text-sm font-semibold text-[#17191d] transition-colors hover:border-[#a94d48] hover:text-[#913f3c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a94d48] sm:px-7"
+                  >
+                    See our work <Arrow />
                   </Link>
                 </div>
-                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-3 text-sm text-[#53535b]">
+
+                <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-[#5b5a61]">
                   {["Custom design", "Mobile friendly", "Real support"].map((item) => (
                     <li key={item} className="flex items-center gap-1.5">
-                      <Check /> {item}
+                      <span className="text-base font-semibold text-[#a94d48]" aria-hidden="true">✓</span>
+                      {item}
                     </li>
                   ))}
                 </ul>
               </div>
             </Reveal>
 
-            {/* RIGHT — actual project + illustrative digital design previews */}
+            {/* Visual composition: a real project, plus a mobile design concept */}
             <Reveal>
-              <div className="relative isolate mx-auto aspect-[1.06/1] w-full max-w-[650px] sm:aspect-[1.16/1] lg:aspect-[1.05/1]">
-                {/* Fine design-grid pattern */}
+              <div className="relative mx-auto w-full max-w-[700px]">
+
+                {/* A generous visual field, distinct from the white content area */}
                 <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-[5%] inset-y-[4%] opacity-55"
+                  className="relative isolate aspect-[1.06/1] overflow-hidden rounded-[30px] border border-[#e8dfe0] sm:aspect-[1.13/1] sm:rounded-[38px] lg:aspect-[1.02/1]"
                   style={{
-                    backgroundImage:
-                      "linear-gradient(to right, #dac5c7 1px, transparent 1px), linear-gradient(to bottom, #dac5c7 1px, transparent 1px)",
-                    backgroundSize: "27px 27px",
-                    maskImage:
-                      "radial-gradient(ellipse at center, black 25%, transparent 78%)",
+                    background: "radial-gradient(ellipse at 78% 12%, #efd7d9 0%, transparent 54%), linear-gradient(145deg, #faf7f7 0%, #eee1e3 100%)",
                   }}
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute left-[12%] top-[9%] h-[80%] w-[80%] rounded-full bg-[#e7c9cc]/60 blur-[65px]"
-                />
-
-                {/* Desktop browser: a real Jovavo portfolio project */}
-                <Link
-                  href={projects[0].href}
-                  aria-label="View the Apexx Biolabs website project"
-                  className="group absolute left-[9%] top-[8%] z-10 w-[83%] overflow-hidden rounded-[13px] border border-[#d6d0d1] bg-white shadow-[0_24px_64px_rgba(38,28,32,0.20)] transition-transform duration-300 motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a94d48]"
                 >
-                  <div className="flex items-center gap-2 border-b border-[#e6e2e3] px-3 py-2.5 sm:px-4 sm:py-3">
-                    <div className="flex shrink-0 gap-1" aria-hidden="true">
-                      {["bg-[#c47b76]", "bg-[#c9c4c5]", "bg-[#c9c4c5]"].map((color, index) => (
-                        <span key={index} className={`h-1.5 w-1.5 rounded-full sm:h-2 sm:w-2 ${color}`} />
-                      ))}
-                    </div>
-                    <span className="mx-auto min-w-0 truncate rounded-md bg-[#f4f2f3] px-3 py-1 text-[9px] font-medium text-[#5b575c] sm:px-5 sm:text-xs">
-                      Apexx Biolabs
-                    </span>
-                    <ArrowUpRight size={15} aria-hidden="true" className="shrink-0 text-[#777078]" />
-                  </div>
-                  <img
-                    src={projects[0].image}
-                    alt="Apexx Biolabs custom website designed and developed by Jovavo"
-                    className="aspect-[1.55/1] w-full object-cover object-top"
-                    fetchPriority="high"
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-45"
+                    style={{
+                      backgroundImage: "radial-gradient(#bda3a7 0.7px, transparent 0.7px)",
+                      backgroundSize: "20px 20px",
+                      maskImage: "linear-gradient(125deg, black, transparent 62%)",
+                    }}
                   />
-                </Link>
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-[30%] -top-[30%] aspect-square w-[110%] rounded-full border border-white/45" />
+                  <div aria-hidden="true" className="pointer-events-none absolute -right-[18%] -top-[18%] aspect-square w-[95%] rounded-full border border-white/60" />
 
-                {/* A small example of a website design workspace; not client analytics */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-[7%] left-[1%] z-20 w-[55%] overflow-hidden rounded-[12px] border border-[#ddd6d7] bg-white shadow-[0_18px_45px_rgba(38,28,32,0.20)]"
-                >
-                  <div className="flex items-center justify-between border-b border-[#e9e5e6] px-3 py-2.5 sm:px-4">
-                    <span className="flex min-w-0 items-center gap-1.5 truncate text-[9px] font-semibold text-[#29252a] sm:text-xs">
-                      <LayoutTemplate size={14} className="shrink-0 text-[#a94d48]" />
-                      Website design
-                    </span>
-                    <Code2 size={14} className="shrink-0 text-[#8d8387]" />
-                  </div>
-                  <div className="grid grid-cols-[0.7fr_1.3fr] gap-2 p-2.5 sm:gap-3 sm:p-3">
-                    <div className="space-y-2 rounded-md bg-[#f6f4f4] p-2">
-                      {["Pages", "Layout", "Styles"].map((label, index) => (
-                        <div key={label} className={`rounded px-1.5 py-1 text-[8px] font-medium leading-tight sm:text-[10px] ${index === 1 ? "bg-[#f0dddd] text-[#8d3935]" : "text-[#686167]"}`}>
-                          {label}
-                        </div>
-                      ))}
+                  {/* Main portfolio image in a realistic browser frame */}
+                  <Link
+                    href={projects[0].href}
+                    aria-label="Explore the Apexx Biolabs website project"
+                    className="group absolute left-[5%] top-[12%] z-10 w-[87%] overflow-hidden rounded-[11px] border border-[#d8d3d5] bg-white shadow-[0_25px_65px_rgba(40,26,30,0.22)] transition-transform duration-500 motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a94d48] sm:rounded-[16px]"
+                  >
+                    <div className="flex items-center gap-2 border-b border-[#e9e6e7] bg-white px-3 py-2 sm:gap-3 sm:px-4 sm:py-3">
+                      <div className="flex shrink-0 items-center gap-1.5" aria-hidden="true">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#b6b2b5] sm:h-2 sm:w-2" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#d6d2d5] sm:h-2 sm:w-2" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#d6d2d5] sm:h-2 sm:w-2" />
+                      </div>
+                      <div className="mx-auto w-[58%] truncate rounded-md bg-[#f4f3f4] px-3 py-1 text-center text-[9px] font-medium text-[#656269] sm:text-[11px]">
+                        Apexx Biolabs
+                      </div>
+                      <ArrowUpRight size={15} className="shrink-0 text-[#66636a]" aria-hidden="true" />
                     </div>
-                    <div className="overflow-hidden rounded-md border border-[#e6e1e2] bg-white">
-                      <div className="flex items-center justify-between border-b border-[#e6e1e2] p-1.5">
-                        <span className="h-1.5 w-5 rounded-sm bg-[#333036]" />
-                        <span className="h-1 w-4 rounded-sm bg-[#d4cbd0]" />
-                      </div>
-                      <div className="grid grid-cols-2 gap-1.5 bg-[#f1e4e5] p-2">
-                        <div className="space-y-1">
-                          <div className="h-1.5 rounded-sm bg-[#51484d]" />
-                          <div className="h-1.5 w-4/5 rounded-sm bg-[#51484d]" />
-                          <div className="h-1 w-5 rounded-sm bg-[#c1aaae]" />
-                          <div className="mt-2 h-2.5 w-6 rounded-sm bg-[#a94d48]" />
-                        </div>
-                        <div className="rounded border border-[#cbb6b9] bg-[#e7ced1]" />
-                      </div>
-                      <div className="grid grid-cols-3 gap-1 p-1.5">
-                        {[0, 1, 2].map((item) => (
-                          <div key={item} className="h-4 rounded-sm bg-[#eee9ea] sm:h-6" />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-1.5 border-t border-[#e9e5e6] px-3 py-2 text-[8px] font-medium text-[#686167] sm:text-[10px]">
-                    <MonitorSmartphone size={12} className="text-[#a94d48]" />
-                    Responsive layout
-                  </div>
-                </div>
+                    <img
+                      src={projects[0].image}
+                      alt="Apexx Biolabs website designed and developed by Jovavo"
+                      className="aspect-[1.5/1] w-full object-cover object-center"
+                      fetchPriority="high"
+                    />
+                  </Link>
 
-                {/* Mobile design example — illustrative, not a client screenshot */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-[3%] right-[1%] z-30 w-[28%] rounded-[20px] border border-[#27262a] bg-[#25252a] p-[4px] shadow-[0_18px_42px_rgba(38,28,32,0.25)] sm:rounded-[25px] sm:p-[5px]"
-                >
-                  <div className="relative aspect-[0.52/1] overflow-hidden rounded-[15px] bg-white sm:rounded-[20px]">
-                    <div className="absolute left-1/2 top-1 z-10 h-1.5 w-[28%] -translate-x-1/2 rounded-full bg-[#25252a]" />
-                    <div className="flex items-center justify-between border-b border-[#e7e3e4] px-2 pb-2 pt-4 sm:px-3 sm:pt-5">
-                      <span className="text-[8px] font-bold tracking-[-0.035em] sm:text-[10px]">STUDIO.</span>
-                      <span className="flex flex-col gap-[3px]"><span className="h-px w-2 bg-[#2c292c]" /><span className="h-px w-2 bg-[#2c292c]" /></span>
+                  {/* Small, genuinely useful design feature card */}
+                  <div className="pointer-events-none absolute bottom-[8%] left-[5%] z-20 flex max-w-[58%] items-center gap-2 rounded-[13px] border border-white/80 bg-white p-2.5 shadow-[0_10px_35px_rgba(58,42,46,0.13)] sm:gap-3 sm:p-3.5">
+                    <div className="rounded-lg bg-[#f5e7e8] p-2 text-[#a94d48] sm:p-3">
+                      <MonitorSmartphone size={22} strokeWidth={1.7} aria-hidden="true" />
                     </div>
-                    <div className="bg-[#f3e8e9] px-2 py-3 sm:px-3 sm:py-4">
-                      <p className="text-[clamp(0.58rem,1vw,0.85rem)] font-bold leading-[1.13] tracking-[-0.04em]">
-                        Grow your business online.
+                    <div>
+                      <p className="text-[11px] font-semibold leading-tight text-[#17191d] sm:text-sm">
+                        Designed for every screen
                       </p>
-                      <div className="mt-2 h-1 w-full rounded-full bg-[#d2bfc3]" />
-                      <div className="mt-1 h-1 w-[70%] rounded-full bg-[#d2bfc3]" />
-                      <span className="mt-2 inline-block rounded-sm bg-[#a94d48] px-1.5 py-1 text-[6px] font-medium text-white sm:text-[8px]">Get started</span>
+                      <p className="mt-1 text-[9px] leading-tight text-[#6a666d] sm:text-xs">
+                        Desktop, tablet &amp; mobile
+                      </p>
                     </div>
-                    <div className="px-2 py-2.5 sm:px-3">
-                      <div className="mb-1.5 h-1.5 w-1/2 rounded-full bg-[#4d4549]" />
-                      <div className="rounded-md border border-[#e9e0e2] bg-[#f7f4f5] p-2">
-                        <div className="h-1 w-3/5 rounded-full bg-[#b7a1a6]" />
-                        <div className="mt-1.5 h-1 w-4/5 rounded-full bg-[#ded1d4]" />
-                        <div className="mt-1 h-1 w-1/2 rounded-full bg-[#ded1d4]" />
+                  </div>
+
+                  {/* Illustrative mobile design concept; no artificial analytics or results */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-[6%] right-[5%] z-30 w-[29%] rounded-[23px] border border-[#3a363c] bg-[#242328] p-[4px] shadow-[0_20px_48px_rgba(38,25,29,0.27)] sm:rounded-[28px] sm:p-[5px]"
+                  >
+                    <div className="relative aspect-[0.54/1] overflow-hidden rounded-[18px] bg-white sm:rounded-[22px]">
+                      <div className="absolute left-1/2 top-1.5 z-10 h-1.5 w-[29%] -translate-x-1/2 rounded-full bg-[#242328]" />
+                      <div className="flex items-center justify-between border-b border-[#e8e6e8] px-2 pb-2.5 pt-5 sm:px-3">
+                        <span className="text-[8px] font-bold tracking-[-0.04em] sm:text-[11px]">STUDIO.</span>
+                        <span className="flex flex-col gap-[3px]">
+                          <span className="h-px w-3 bg-[#242328]" />
+                          <span className="h-px w-2 bg-[#242328]" />
+                        </span>
+                      </div>
+
+                      <div className="relative isolate overflow-hidden bg-[#242328] px-2.5 py-4 text-white sm:px-3.5 sm:py-5">
+                        <div className="absolute -bottom-8 -right-8 -z-10 h-24 w-24 rounded-full border border-[#b77a7d]/60 sm:h-32 sm:w-32" />
+                        <div className="absolute -bottom-6 -right-6 -z-10 h-16 w-16 rounded-full border border-[#b77a7d]/40 sm:h-24 sm:w-24" />
+                        <p className="text-[clamp(0.7rem,1.35vw,1rem)] font-semibold leading-[1.1] tracking-[-0.04em]">
+                          Build something better.
+                        </p>
+                        <p className="mt-2 text-[7px] leading-tight text-white/75 sm:text-[9px]">
+                          Digital experiences built around your business.
+                        </p>
+                        <span className="mt-3 inline-flex rounded-full bg-[#eac8ca] px-2 py-1 text-[7px] font-semibold text-[#302629] sm:text-[9px]">
+                          Explore
+                        </span>
+                      </div>
+                      <div className="px-2.5 py-3 sm:px-3.5 sm:py-4">
+                        <p className="text-[9px] font-semibold sm:text-[12px]">What we do</p>
+                        <div className="mt-2 space-y-1.5">
+                          <div className="flex items-center gap-1.5 rounded-md border border-[#e9e3e5] bg-[#faf7f7] p-1.5 text-[7px] sm:p-2 sm:text-[9px]">
+                            <LayoutTemplate size={11} className="shrink-0 text-[#a94d48]" /> Web design
+                          </div>
+                          <div className="flex items-center gap-1.5 rounded-md border border-[#e9e3e5] bg-[#faf7f7] p-1.5 text-[7px] sm:p-2 sm:text-[9px]">
+                            <Code2 size={11} className="shrink-0 text-[#a94d48]" /> Development
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <p className="sr-only">Desktop portfolio example, with illustrative design editor and mobile layout.</p>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1">
+                  <p className="text-sm font-medium text-[#5c585e]">Apexx Biolabs · Selected work</p>
+                  <Link href={projects[0].href} className="group flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#17191d] hover:text-[#a94d48]">
+                    View project <Arrow />
+                  </Link>
+                </div>
               </div>
             </Reveal>
           </div>
