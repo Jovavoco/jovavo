@@ -2,236 +2,259 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  ChevronDown,
   CircleHelp,
-  Clock3,
   DollarSign,
-  Search,
-  ShoppingBag,
-  Smartphone,
-  Sparkles,
+  MonitorSmartphone,
+  TrendingUp,
 } from "lucide-react";
-import Reveal from "@/components/Reveal";
 
 export const metadata: Metadata = {
-  title: "FAQ",
+  title: "Frequently Asked Questions | Jovavo",
   description:
-    "Answers to common questions about Jovavo website creation, Google Ads, Meta advertising, project timelines, pricing, and ongoing support.",
+    "Find answers about Jovavo website pricing, design, e-commerce, timelines, digital marketing and ongoing support.",
 };
 
-const faqs = [
+const categories = [
   {
-    icon: Sparkles,
-    question: "What does Jovavo do?",
-    answer:
-      "Jovavo designs and develops custom websites and e-commerce experiences, then helps businesses grow through Google Ads, Meta advertising, SEO foundations, analytics, and digital strategy.",
-  },
-  {
-    icon: Smartphone,
-    question: "Do you only build websites?",
-    answer:
-      "No. Websites are a core part of what we build, but Jovavo can also help with e-commerce, custom business tools, automation, Google Ads, Meta advertising, analytics, and digital growth.",
-  },
-  {
-    icon: Clock3,
-    question: "How long does a website take?",
-    answer:
-      "Many small business websites can be completed in about 1–2 weeks depending on how quickly content, feedback, and approvals are provided. Larger websites, e-commerce projects, custom dashboards, and advertising setups may require more time based on scope.",
-  },
-  {
-    icon: ShoppingBag,
-    question: "Do you build e-commerce websites?",
-    answer:
-      "Yes. Jovavo can build custom e-commerce experiences including product pages, customer accounts, checkout experiences, admin tools, order workflows, and other features based on what your business needs.",
-  },
-  {
-    icon: Sparkles,
-    question: "Can you redesign my existing website?",
-    answer:
-      "Yes. We can redesign an existing website to improve its appearance, messaging, mobile experience, performance, navigation, and overall customer journey.",
-  },
-  {
-    icon: Search,
-    question: "Do you offer Google Ads management?",
-    answer:
-      "Yes. Jovavo can help set up and manage Google Ads campaigns focused on search intent, lead generation, local visibility, and measurable business goals.",
-  },
-  {
-    icon: ArrowUpRight,
-    question: "Do you offer Meta advertising?",
-    answer:
-      "Yes. Jovavo can help with Facebook and Instagram advertising, including lead generation, awareness, retargeting, and creative testing.",
-  },
-  {
-    icon: Search,
-    question: "Will my website show up on Google?",
-    answer:
-      "Every Jovavo website is built with SEO foundations such as metadata, sitemap setup, clean page structure, performance considerations, and Search Console setup. Search rankings also depend on factors such as competition, content, backlinks, and ongoing SEO work.",
-  },
-  {
-    icon: CircleHelp,
-    question: "Do you provide ongoing website support?",
-    answer:
-      "Yes. Ongoing support can include website updates, maintenance, analytics review, performance improvements, new pages, advertising support, and continued digital growth.",
-  },
-  {
+    id: "pricing-and-estimates",
+    title: "Pricing & estimates",
     icon: DollarSign,
-    question: "How much does a website cost?",
-    answer:
-      "Pricing depends on what your business needs. A simple business website, e-commerce store, landing page, customer portal, or custom dashboard can require very different levels of work. We provide a custom quote after learning about your project.",
+    description: "What your website costs and what's included.",
+    border: "border-[#c9dce9]",
+    background: "bg-gradient-to-br from-[#e2f0fa] via-[#f3f9fc] to-white",
+    accent: "text-[#315772]",
+    iconTone: "border-[#c5dce9] bg-white/80 text-[#315772]",
+    questions: [
+      {
+        question: "How much does a website cost?",
+        answer: "Starter websites begin at $499 for 1–3 pages, business websites start at $999 for 4–7 pages, and e-commerce websites start at $1,499 for up to 20 products and 1–3 standard pages. Final pricing depends on your scope.",
+        link: { href: "/pricing", label: "View full pricing" },
+      },
+      {
+        question: "Is the website price a one-time fee?",
+        answer: "Yes. The listed prices are one-time design and development fees. Hosting, domain registration, paid third-party services, applicable taxes and optional ongoing maintenance are separate.",
+      },
+      {
+        question: "How do I get a website estimate?",
+        answer: "Answer a few questions about your business, website type and needed features. You'll receive a preliminary estimate and can request a final quote before committing.",
+        link: { href: "/estimate", label: "Get a Free Estimate" },
+      },
+      {
+        question: "Is content writing included?",
+        answer: "Yes. Basic website content writing and editing based on the business information you provide is included. More extensive content projects can be discussed when confirming the scope.",
+      },
+      {
+        question: "Is appointment scheduling included?",
+        answer: "Basic appointment booking links or supported scheduling embeds are included when needed. Paid scheduling subscriptions and custom-built booking systems are quoted separately.",
+      },
+    ],
+  },
+  {
+    id: "websites-and-development",
+    title: "Websites & development",
+    icon: MonitorSmartphone,
+    description: "What we build and how projects work.",
+    border: "border-[#b4d8cc]",
+    background: "bg-gradient-to-br from-[#cfece3] via-[#eff8f5] to-white",
+    accent: "text-[#225d52]",
+    iconTone: "border-[#b4d8cc] bg-white/80 text-[#225d52]",
+    questions: [
+      {
+        question: "What does Jovavo do?",
+        answer: "Jovavo designs and develops professional websites, online stores and custom business systems. We also offer digital marketing and ongoing website support.",
+        link: { href: "/services", label: "Explore our services" },
+      },
+      {
+        question: "Do you only build websites?",
+        answer: "No. We also develop customer portals, admin dashboards, business automation, booking systems and other custom features, depending on your requirements.",
+      },
+      {
+        question: "Why hire Jovavo instead of using a website builder?",
+        answer: "Website builders are a good option if you want to design and manage everything yourself. Jovavo handles the design, development, setup and launch for businesses that prefer a done-for-you service.",
+      },
+      {
+        question: "How long does a website take?",
+        answer: "Many small business websites take approximately 1–2 weeks, depending on scope, content availability, feedback and approvals. Larger stores and custom functionality may require more time.",
+        link: { href: "/process", label: "See our process" },
+      },
+      {
+        question: "Do you build e-commerce websites?",
+        answer: "Yes. We build custom online stores with product pages, shopping carts, checkout and payment integration. Customer accounts, advanced admin tools and automated workflows can be scoped as needed.",
+      },
+      {
+        question: "Can you redesign my existing website?",
+        answer: "Yes. We can review your current site and recommend improvements to its appearance, content, mobile experience, navigation and functionality.",
+        link: { href: "/estimate", label: "Estimate your redesign" },
+      },
+    ],
+  },
+  {
+    id: "growth-and-support",
+    title: "Marketing & support",
+    icon: TrendingUp,
+    description: "Digital growth and help after launch.",
+    border: "border-[#d9cce9]",
+    background: "bg-gradient-to-br from-[#ece2f6] via-[#f8f4fb] to-white",
+    accent: "text-[#65517b]",
+    iconTone: "border-[#d9cce9] bg-white/80 text-[#65517b]",
+    questions: [
+      {
+        question: "Do you offer Google Ads management?",
+        answer: "Yes. We can help set up and manage Google Ads campaigns for search visibility, lead generation and relevant business goals. Management fees and advertising budgets are separate from website build fees.",
+      },
+      {
+        question: "Do you offer Meta advertising?",
+        answer: "Yes. We can help with Facebook and Instagram advertising, including awareness, lead generation, retargeting and creative testing.",
+      },
+      {
+        question: "Will my website show up on Google?",
+        answer: "Our websites include basic SEO foundations such as page titles, descriptions and clear page structure. Search indexing and rankings also depend on content, competition and ongoing SEO efforts; specific rankings cannot be guaranteed.",
+        link: { href: "/services#digital-growth", label: "Explore digital growth" },
+      },
+      {
+        question: "Do you provide ongoing website support?",
+        answer: "Yes. Optional ongoing support can include updates, maintenance, performance improvements, analytics review, new features and digital marketing. Pricing depends on the services you need.",
+        link: { href: "/services#website-care", label: "Explore website care" },
+      },
+    ],
   },
 ];
 
+const container = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315772]";
+const primary = "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#315772] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#24445d] " + focus;
+const secondary = "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-[#ccdce4] bg-white/90 px-6 py-3 text-sm font-semibold text-[#17191d] transition-colors hover:border-[#315772] " + focus;
+
+function Arrow() {
+  return (
+    <ArrowUpRight
+      size={16}
+      strokeWidth={1.7}
+      aria-hidden="true"
+      className="shrink-0 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+    />
+  );
+}
+
 export default function FAQPage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#f8f5ef] text-[#1b1713]">
-      {/* =========================================================
-          HERO
-      ========================================================= */}
-      <section className="mx-auto max-w-6xl px-5 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-32 md:pt-36">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1b1713] text-white">
-              <CircleHelp size={20} strokeWidth={1.6} />
-            </div>
+    <main className="min-h-screen bg-white font-sans text-[#17191d] antialiased">
+      {/* Compact introduction, consistent with the rest of Jovavo. */}
+      <section className="relative isolate overflow-hidden border-b border-[#dce7eb] bg-[#f8fcfd] pb-8 pt-28 sm:pb-10 sm:pt-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background: "radial-gradient(ellipse at 5% 5%,#e2f0fa 0%,transparent 50%),radial-gradient(ellipse at 95% 15%,#ece2f6 0%,transparent 48%),radial-gradient(ellipse at 65% 100%,#d9eee7 0%,transparent 50%),linear-gradient(145deg,#ffffff,#f7fbfc)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(to_right,#31577212_1px,transparent_1px),linear-gradient(to_bottom,#31577212_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+        />
 
-            <p className="text-sm font-semibold text-[#1b1713]/50">
-              Frequently Asked Questions
-            </p>
-
-            <h1 className="mt-3 font-serif text-[2.8rem] font-light leading-[0.98] tracking-[-0.035em] sm:text-[3.8rem] md:text-[4.5rem]">
-              A few things you may
-              <br className="hidden sm:block" />
-              <span className="italic text-[#1b1713]/50">
-                {" "}
-                want to know.
+        <div className={container}>
+          <div className="grid items-end gap-5 lg:grid-cols-[1fr_0.85fr] lg:gap-12">
+            <h1 className="text-[clamp(2.65rem,5.1vw,4.7rem)] font-semibold leading-[1.02] tracking-[-0.065em]">
+              Your questions.
+              <span className="block bg-gradient-to-r from-[#315772] via-[#225d52] to-[#65517b] bg-clip-text text-transparent">
+                Straightforward answers.
               </span>
             </h1>
-
-            <p className="mx-auto mt-5 max-w-xl text-[15px] leading-7 text-[#1b1713]/55 sm:text-[16px]">
-              Simple answers about websites, e-commerce, advertising, pricing,
-              timelines, and working with Jovavo.
-            </p>
+            <div>
+              <p className="max-w-lg text-base leading-relaxed text-[#515a65] sm:text-lg">
+                Everything you need to know about website pricing, project timelines, what we build and how we support your business.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <Link href="/estimate" className={primary}>Get a Free Estimate <Arrow /></Link>
+                <Link href="/pricing" className={secondary}>View Pricing <Arrow /></Link>
+              </div>
+            </div>
           </div>
-        </Reveal>
+
+          <nav aria-label="FAQ categories" className="mt-7 grid gap-2 border-t border-[#315772]/15 pt-4 sm:grid-cols-3 sm:gap-3">
+            {categories.map(({ id, title, icon: Icon, border, accent }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={`group flex items-center gap-2.5 rounded-xl border bg-white/80 px-4 py-3 text-sm font-semibold transition-colors hover:bg-white ${accent} ${border} ${focus}`}
+              >
+                <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+                <span className="flex-1">{title}</span>
+                <ChevronDown size={16} strokeWidth={1.7} aria-hidden="true" />
+              </a>
+            ))}
+          </nav>
+        </div>
       </section>
 
-      {/* =========================================================
-          FAQ
-      ========================================================= */}
-      <section className="mx-auto max-w-4xl px-5 pb-20 sm:px-6 md:pb-24">
-        <div className="overflow-hidden rounded-[1.6rem] border border-[#1b1713]/10 bg-[#fffdf9] shadow-[0_18px_55px_rgba(27,23,19,0.035)] sm:rounded-[2rem]">
-          {faqs.map((faq, index) => {
-            const Icon = faq.icon;
+      {/* Grouped native accordions, available without custom client-side state. */}
+      <section aria-label="Frequently asked questions" className="py-9 sm:py-12">
+        <div className={`${container} space-y-4 sm:space-y-5`}>
+          {categories.map((category) => {
+            const Icon = category.icon;
 
             return (
-              <Reveal key={faq.question} delay={(index % 5) * 40}>
-                <details
-                  className={`group ${
-                    index !== faqs.length - 1
-                      ? "border-b border-[#1b1713]/10"
-                      : ""
-                  }`}
-                >
-                  <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-5 transition-colors duration-200 hover:bg-[#f1ece3]/45 sm:px-7 sm:py-6 [&::-webkit-details-marker]:hidden">
-                    {/* ICON */}
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f1ece3] text-[#1b1713]/65 transition-all duration-300 group-open:bg-[#1b1713] group-open:text-white">
-                      <Icon size={18} strokeWidth={1.6} />
-                    </div>
-
-                    {/* QUESTION */}
-                    <h2 className="min-w-0 flex-1 font-serif text-[1.2rem] font-light leading-snug tracking-[-0.015em] sm:text-[1.4rem]">
-                      {faq.question}
-                    </h2>
-
-                    {/* PLUS */}
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#1b1713]/10 bg-[#f8f5ef]">
-                      <span className="relative block h-3.5 w-3.5">
-                        <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-[#1b1713]/60" />
-                        <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[#1b1713]/60 transition-transform duration-300 group-open:rotate-90 group-open:opacity-0" />
-                      </span>
-                    </div>
-                  </summary>
-
-                  {/* ANSWER */}
-                  <div className="px-5 pb-6 sm:px-7 sm:pb-7">
-                    <div className="ml-0 border-l-2 border-[#1b1713]/10 pl-4 sm:ml-14 sm:pl-5">
-                      <p className="max-w-2xl text-[14px] leading-7 text-[#1b1713]/55 sm:text-[15px]">
-                        {faq.answer}
-                      </p>
-                    </div>
+              <article
+                key={category.id}
+                id={category.id}
+                aria-labelledby={`${category.id}-title`}
+                className={`grid scroll-mt-28 overflow-hidden rounded-[22px] border bg-white lg:grid-cols-[0.72fr_1.28fr] ${category.border}`}
+              >
+                <header className={`border-b border-[#e4eaf0] p-5 sm:p-6 lg:border-b-0 lg:border-r lg:p-7 ${category.background}`}>
+                  <div className={`flex size-11 items-center justify-center rounded-xl border ${category.iconTone}`}>
+                    <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
                   </div>
-                </details>
-              </Reveal>
+                  <h2 id={`${category.id}-title`} className="mt-4 text-[1.5rem] font-semibold leading-tight tracking-[-0.04em] sm:text-[1.75rem]">
+                    {category.title}
+                  </h2>
+                  <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#515a65]">{category.description}</p>
+                </header>
+                <div className="divide-y divide-[#e4eaf0] px-5 sm:px-6 lg:px-7">
+                  {category.questions.map((faq) => (
+                    <details key={faq.question} className="group">
+                      <summary className={`flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 rounded-md py-4 text-sm font-semibold leading-snug transition-colors hover:text-[#315772] sm:text-[15px] [&::-webkit-details-marker]:hidden ${focus}`}>
+                        <span>{faq.question}</span>
+                        <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-full border transition-transform duration-200 group-open:rotate-180 ${category.iconTone}`}>
+                          <ChevronDown size={16} strokeWidth={1.7} />
+                        </span>
+                      </summary>
+                      <div className="pb-5 pr-4">
+                        <p className="max-w-2xl text-sm leading-relaxed text-[#515a65]">{faq.answer}</p>
+                        {"link" in faq && faq.link && (
+                          <Link href={faq.link.href} className={`group/link mt-3 inline-flex items-center gap-2 text-sm font-semibold hover:underline ${category.accent} ${focus}`}>
+                            {faq.link.label}
+                            <ArrowUpRight size={15} strokeWidth={1.7} aria-hidden="true" />
+                          </Link>
+                        )}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </article>
             );
           })}
         </div>
       </section>
 
-      {/* =========================================================
-          QUICK NOTE
-      ========================================================= */}
-      <section className="mx-auto max-w-4xl px-5 pb-10 sm:px-6">
-        <Reveal>
-          <div className="grid gap-5 rounded-[1.6rem] bg-[#f1ece3] p-6 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-6 sm:p-8">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#fffdf9] text-[#1b1713]">
-              <Sparkles size={19} strokeWidth={1.6} />
-            </div>
-
+      {/* One compact help section; the shared footer supplies the larger CTA. */}
+      <section className="border-t border-[#dce7eb] bg-[#f7fafc] py-7 sm:py-9">
+        <div className={`${container} flex flex-col justify-between gap-4 sm:flex-row sm:items-center`}>
+          <div className="flex items-start gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[#c9dce9] bg-[#e2f0fa] text-[#315772]">
+              <CircleHelp size={20} strokeWidth={1.7} aria-hidden="true" />
+            </span>
             <div>
-              <h2 className="font-serif text-[1.5rem] font-light leading-tight sm:text-[1.7rem]">
-                Every project is a little different.
-              </h2>
-
-              <p className="mt-2 text-[14px] leading-6 text-[#1b1713]/50">
-                If you&apos;re not sure exactly what you need yet, that&apos;s
-                okay. Tell us about your business and we can help determine the
-                right scope.
-              </p>
+              <h2 className="text-xl font-semibold tracking-tight">Still have questions?</h2>
+              <p className="mt-1 text-sm leading-relaxed text-[#515a65]">Tell us about your business and we’ll help you find the right next step.</p>
             </div>
           </div>
-        </Reveal>
-      </section>
-
-      {/* =========================================================
-          CTA
-      ========================================================= */}
-      <section className="mx-auto max-w-5xl px-5 pb-24 pt-6 sm:px-6 sm:pt-8 md:pb-28">
-        <Reveal>
-          <div className="rounded-[1.6rem] border border-[#1b1713]/10 bg-[#fffdf9] px-5 py-10 text-center shadow-[0_15px_45px_rgba(27,23,19,0.03)] sm:rounded-[2rem] sm:px-10 sm:py-14">
-            <div className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#f1ece3] text-[#1b1713]">
-              <ArrowUpRight size={19} strokeWidth={1.6} />
-            </div>
-
-            <p className="text-sm font-semibold text-[#1b1713]/45">
-              Still Have Questions?
-            </p>
-
-            <h2 className="mt-2 font-serif text-[2.3rem] font-light leading-[1.03] tracking-[-0.03em] sm:text-[3.2rem]">
-              Let&apos;s talk about{" "}
-              <span className="italic text-[#1b1713]/50">
-                your project.
-              </span>
-            </h2>
-
-            <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-[#1b1713]/50">
-              Tell us what you&apos;re looking to build and we&apos;ll help
-              you figure out the next step.
-            </p>
-
-            <Link
-              href="/contact"
-              className="group mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1b1713] px-7 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#302a24] sm:w-auto"
-            >
-              Start a Project
-
-              <ArrowUpRight
-                size={16}
-                strokeWidth={1.7}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/contact" className={secondary}>Contact Us <Arrow /></Link>
+            <Link href="/estimate" className={primary}>Get a Free Estimate <Arrow /></Link>
           </div>
-        </Reveal>
+        </div>
       </section>
     </main>
   );
