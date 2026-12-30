@@ -353,63 +353,183 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. WHY JOVAVO AND PROCESS — one section instead of three overlapping stories */}
-      <section id="why-jovavo" className="scroll-mt-28 bg-white py-12 sm:py-16">
-        <div className={container}>
-          <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
-            <Reveal>
-              <div>
-                <h2 className={sectionTitle}>You run your business.<span className="block text-[#315772]">We build your website.</span></h2>
-                <p className="mt-4 max-w-[520px] text-base leading-relaxed text-[#515a65]">
-                  Website builders are great if you want to do it yourself. Jovavo is for businesses that want a professional website without having to become their own designer or developer.
-                </p>
-                <Link href="/estimate" className={`${primaryButton} mt-5`}>
-                  Find my website package <Arrow />
-                </Link>
-              </div>
-            </Reveal>
-            <div className="divide-y divide-[#e3ecee] rounded-[20px] border border-[#dce7eb] bg-gradient-to-br from-[#f0f7fb] via-white to-[#edf8f3] px-5 sm:px-6">
-              {advantages.map((item, index) => {
-                const Icon = item.icon;
-                const tone = palette[index];
-                return (
-                  <div key={item.title} className="flex items-start gap-4 py-5">
-                    <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl border ${tone.icon}`}><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
-                    <div>
-                      <h3 className="font-semibold tracking-tight">{item.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[#515a65]">{item.description}</p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+{/* =========================================================
+    4. WHY JOVAVO & PROCESS
+========================================================= */}
 
-          <div id="process" className="mt-9 scroll-mt-28 border-t border-[#dce7eb] pt-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="text-xl font-semibold tracking-tight">How it works</h3>
-              <Link href="/process" className="group inline-flex items-center gap-2 text-sm font-semibold text-[#315772] hover:underline">
-                Our full process <Arrow />
+<section
+  id="why-jovavo"
+  className="scroll-mt-28 border-y border-[#e1e9ed] bg-white py-14 sm:py-20"
+>
+  <div className={container}>
+    <div className="relative isolate overflow-hidden rounded-[28px] border border-[#dce7eb] bg-[linear-gradient(120deg,#e2f0fa_0%,#f7fafc_45%,#e2f2eb_75%,#eee7f7_100%)] p-6 sm:p-10 lg:p-12">
+
+      {/* Subtle technical grid */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(to_right,#31577215_1px,transparent_1px),linear-gradient(to_bottom,#31577215_1px,transparent_1px)] [background-size:44px_44px] [mask-image:linear-gradient(to_right,black,transparent)]"
+      />
+
+      <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+
+        {/* LEFT — WHY JOVAVO */}
+        <Reveal>
+          <div>
+            <p className="flex items-center gap-2 text-sm font-semibold text-[#315772]">
+              <span className="size-2 rounded-full bg-[#315772]" />
+              Why Jovavo
+            </p>
+
+            <h2 className="mt-5 text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.055em] sm:text-[3.2rem] xl:text-[3.65rem]">
+              You run your business.
+
+              <span className="mt-1 block bg-gradient-to-r from-[#315772] to-[#225d52] bg-clip-text text-transparent">
+                We build your website.
+              </span>
+            </h2>
+
+            <p className="mt-6 max-w-[500px] text-[15px] leading-[1.8] text-[#515d68] sm:text-[16px]">
+              You shouldn&apos;t have to spend hours learning website
+              builders, managing templates, or figuring out the
+              technical side of running a website.
+            </p>
+
+            <p className="mt-3 max-w-[500px] text-[15px] leading-[1.8] text-[#515d68] sm:text-[16px]">
+              We take care of the design, development, and launch
+              so you can focus on growing your business.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/estimate"
+                className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-[#294e63] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#1d3c4f]"
+              >
+                Find My Website Package
+                <Arrow />
+              </Link>
+
+              <Link
+                href="/pricing"
+                className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#315772]/20 bg-white/60 px-6 py-3 text-sm font-semibold text-[#315772] transition-colors hover:bg-white"
+              >
+                View Pricing
+                <Arrow />
               </Link>
             </div>
-            <ol className="mt-4 grid gap-3 md:grid-cols-3">
-              {[
-                { title: "Tell us what you need", text: "Answer a few questions and get an estimated starting price." },
-                { title: "We design and build", text: "We confirm the scope, then create a website around your business." },
-                { title: "Launch your website", text: "Review your site, make agreed revisions and get online." },
-              ].map((step, index) => (
-                <li key={step.title} className="flex items-start gap-3 rounded-xl border border-[#e1e9ed] p-4">
-                  <span className={`flex size-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold ${palette[index].scope}`}>{index + 1}</span>
-                  <div>
-                    <h4 className="text-sm font-semibold">{step.title}</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-[#515a65]">{step.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+
+            <p className="mt-4 text-xs text-[#515d68]">
+              Free estimate. No commitment.
+            </p>
           </div>
+        </Reveal>
+
+        {/* RIGHT — BENEFITS */}
+        <div className="grid gap-3">
+          {advantages.map((item, index) => {
+            const Icon = item.icon;
+            const tone = palette[index % palette.length];
+
+            return (
+              <Reveal key={item.title} delay={index * 70}>
+                <div className="group flex items-start gap-4 rounded-[20px] border border-white/90 bg-white/75 p-5 shadow-[0_3px_15px_rgba(35,65,85,0.035)] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-white sm:p-6">
+
+                  <span
+                    className={`flex size-12 shrink-0 items-center justify-center rounded-[14px] border transition-transform duration-300 group-hover:scale-105 ${tone.scope}`}
+                  >
+                    <Icon
+                      size={23}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                    />
+                  </span>
+
+                  <div>
+                    <h3 className="text-[16px] font-semibold tracking-[-0.025em] text-[#17191d]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-[#515d68]">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
         </div>
-      </section>
+      </div>
+    </div>
+
+    {/* =====================================================
+        SIMPLE PROCESS
+    ===================================================== */}
+
+    <div id="process" className="mt-12 scroll-mt-28 sm:mt-16">
+
+      <Reveal>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h3 className="text-[1.8rem] font-semibold tracking-[-0.045em] sm:text-[2.2rem]">
+              Getting started is simple.
+            </h3>
+
+            <p className="mt-2 text-sm leading-relaxed text-[#515d68] sm:text-base">
+              From your first estimate to your finished website.
+            </p>
+          </div>
+
+          <Link
+            href="/process"
+            className="group inline-flex items-center gap-2 text-sm font-semibold text-[#315772] hover:underline"
+          >
+            Explore Our Process
+            <Arrow />
+          </Link>
+        </div>
+      </Reveal>
+
+      <ol className="mt-6 grid gap-4 md:grid-cols-3">
+        {[
+          {
+            title: "Tell us what you need.",
+            text: "Answer a few questions about your business and receive an estimated starting price.",
+          },
+          {
+            title: "We design and build.",
+            text: "Once we confirm your project, we create a website designed around your business.",
+          },
+          {
+            title: "Get your business online.",
+            text: "Review your website, make agreed revisions, and get ready for launch.",
+          },
+        ].map((step, index) => {
+          const tone = palette[index];
+
+          return (
+            <li
+              key={step.title}
+              className={`relative overflow-hidden rounded-[20px] border p-6 ${tone.border} ${tone.top}`}
+            >
+              <span
+                className={`inline-flex size-10 items-center justify-center rounded-xl border text-sm font-semibold ${tone.scope}`}
+              >
+                0{index + 1}
+              </span>
+
+              <h4 className="mt-5 text-[17px] font-semibold tracking-[-0.025em]">
+                {step.title}
+              </h4>
+
+              <p className="mt-2 text-sm leading-relaxed text-[#515d68]">
+                {step.text}
+              </p>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </div>
+</section>
 
       {/* 5. FAQ + ESTIMATE CTA — footer handles the final brand/contact area */}
       <section id="faq" className="scroll-mt-28 border-t border-[#dce7eb] bg-gradient-to-br from-[#f1f7fb] via-white to-[#f4f0fa] py-12 sm:py-16">
