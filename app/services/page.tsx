@@ -1,548 +1,266 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import { useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
-  BarChart3,
-  Check,
-  ChevronDown,
   Code2,
-  Gauge,
-  Globe2,
   HeartHandshake,
   Megaphone,
   MonitorSmartphone,
-  Search,
-  ShieldCheck,
-  ShoppingBag,
-  Sparkles,
-  Wrench,
-  Zap,
 } from "lucide-react";
-import Reveal from "@/components/Reveal";
 
-/* =========================================================
-   QUICK NAVIGATION
-========================================================= */
+export const metadata: Metadata = {
+  title: "Website Design & Digital Services | Jovavo",
+  description:
+    "Explore affordable website design, e-commerce, custom development, digital marketing and website support from Jovavo.",
+};
 
-const quickServices = [
-  {
-    title: "Websites",
-    description: "Custom websites designed around your business.",
-    href: "#website-design",
-    icon: MonitorSmartphone,
-  },
-  {
-    title: "Development",
-    description: "Portals, dashboards, e-commerce, and custom systems.",
-    href: "#web-development",
-    icon: Code2,
-  },
-  {
-    title: "Digital Growth",
-    description: "SEO, Google Ads, Meta Ads, and analytics.",
-    href: "#digital-growth",
-    icon: Megaphone,
-  },
-  {
-    title: "Website Care",
-    description: "Updates, performance, maintenance, and support.",
-    href: "#website-care",
-    icon: Wrench,
-  },
-];
-
-/* =========================================================
-   SERVICES
-========================================================= */
-
+// One data source defines both the category navigation and service cards.
+// Keep these IDs: existing homepage and footer links point to them.
 const capabilities = [
   {
     id: "website-design",
     title: "Website Design",
     icon: MonitorSmartphone,
-    headline: "A website designed around your business.",
-    description:
-      "We create responsive websites that feel polished, communicate clearly, and give your business a professional presence online.",
-    services: [
-      {
-        title: "Custom Website Design",
-        icon: Sparkles,
-        description:
-          "A website designed specifically around your brand, audience, goals, and the way you want customers to experience your business.",
-      },
-      {
-        title: "Business Websites",
-        icon: Globe2,
-        description:
-          "Professional websites for service-based and local businesses that clearly explain what you do and make it easy for customers to take the next step.",
-      },
-      {
-        title: "E-Commerce Websites",
-        icon: ShoppingBag,
-        description:
-          "Online stores designed to make browsing, product discovery, purchasing, and customer account management simple across devices.",
-      },
-      {
-        title: "Website Redesigns",
-        icon: MonitorSmartphone,
-        description:
-          "A complete refresh of an existing website to improve its design, structure, messaging, usability, and overall customer experience.",
-      },
-      {
-        title: "Landing Pages",
-        icon: Gauge,
-        description:
-          "Focused pages built around one campaign, service, offer, or action so visitors immediately understand what to do next.",
-      },
-      {
-        title: "Mobile Optimization",
-        icon: Zap,
-        description:
-          "Responsive layouts and interactions designed to work smoothly across phones, tablets, laptops, and desktop screens.",
-      },
+    description: "Professional, responsive websites that reflect your brand and make it easy for customers to reach you.",
+    price: "Websites from $499",
+    tone: {
+      border: "border-[#c9dce9]",
+      header: "bg-gradient-to-br from-[#e2f0fa] via-[#f3f9fc] to-white",
+      icon: "border-[#c5dce9] bg-white/80 text-[#315772]",
+      accent: "text-[#315772]",
+      pill: "border-[#c9dce9] bg-[#f1f8fb] text-[#315772]",
+    },
+    items: [
+      { title: "Custom Website Design", description: "Design tailored to your brand and goals." },
+      { title: "Business Websites", description: "Professional sites for local and service businesses." },
+      { title: "E-Commerce Websites", description: "Online stores with an intuitive shopping experience." },
+      { title: "Website Redesigns", description: "Refresh your look, layout and customer experience." },
+      { title: "Landing Pages", description: "Focused pages for campaigns, offers and services." },
+      { title: "Mobile Optimization", description: "Responsive layouts for every screen size." },
     ],
+    href: "/estimate",
+    action: "Get a Free Estimate",
   },
-
   {
     id: "web-development",
     title: "Web Development",
     icon: Code2,
-    headline: "Systems built around the way your business works.",
-    description:
-      "When your business needs more than standard pages, we build custom functionality around your customers, operations, and workflow.",
-    services: [
-      {
-        title: "Custom Development",
-        icon: Code2,
-        description:
-          "Custom website functionality built around the specific needs of your business instead of forcing your workflow into a generic template.",
-      },
-      {
-        title: "E-Commerce Platforms",
-        icon: ShoppingBag,
-        description:
-          "Custom commerce systems that can include products, customer accounts, orders, promotions, inventory, rewards, and business management tools.",
-      },
-      {
-        title: "Customer Portals",
-        icon: Globe2,
-        description:
-          "Secure customer-facing areas where users can access account information, orders, saved content, services, or other business-specific features.",
-      },
-      {
-        title: "Admin Dashboards",
-        icon: BarChart3,
-        description:
-          "Custom internal dashboards that make it easier to manage customers, orders, products, content, and other day-to-day business operations.",
-      },
-      {
-        title: "Booking Systems",
-        icon: Check,
-        description:
-          "Booking and scheduling experiences that help customers request or reserve services while keeping the process organized for your business.",
-      },
-      {
-        title: "Business Automation",
-        icon: Zap,
-        description:
-          "Automated workflows for repetitive tasks such as emails, customer updates, order notifications, and other routine business processes.",
-      },
+    description: "Custom features and business systems built around your customers, operations and workflow.",
+    price: "Custom quote for advanced features",
+    tone: {
+      border: "border-[#b4d8cc]",
+      header: "bg-gradient-to-br from-[#cfece3] via-[#eff8f5] to-white",
+      icon: "border-[#b4d8cc] bg-white/80 text-[#225d52]",
+      accent: "text-[#225d52]",
+      pill: "border-[#b4d8cc] bg-[#eef8f4] text-[#225d52]",
+    },
+    items: [
+      { title: "Custom Development", description: "Features built for your specific business needs." },
+      { title: "E-Commerce Platforms", description: "Products, orders, inventory and customer accounts." },
+      { title: "Customer Portals", description: "Account areas for customers, orders and services." },
+      { title: "Admin Dashboards", description: "Manage your content, products and operations." },
+      { title: "Booking Systems", description: "Scheduling and reservation features." },
+      { title: "Business Automation", description: "Simplify repetitive workflows and notifications." },
     ],
+    href: "/contact",
+    action: "Discuss Your Project",
   },
-
   {
     id: "digital-growth",
     title: "Digital Growth",
     icon: Megaphone,
-    headline: "Turn your website into a tool for growth.",
-    description:
-      "Once your digital foundation is in place, we can help bring the right people to it through search, advertising, analytics, and conversion-focused strategy.",
-    services: [
-      {
-        title: "Google Ads",
-        icon: Search,
-        description:
-          "Search advertising designed to put your business in front of people actively looking for the products or services you offer.",
-      },
-      {
-        title: "Meta Ads",
-        icon: Megaphone,
-        description:
-          "Facebook and Instagram advertising for awareness, lead generation, retargeting, and reaching new audiences.",
-      },
-      {
-        title: "Technical SEO",
-        icon: Search,
-        description:
-          "Technical website foundations that help search engines understand, crawl, and index your website properly.",
-      },
-      {
-        title: "Local SEO",
-        icon: Globe2,
-        description:
-          "Search optimization focused on helping local customers discover your business when they search for relevant services in their area.",
-      },
-      {
-        title: "Analytics",
-        icon: BarChart3,
-        description:
-          "Tracking and reporting that helps you understand where visitors come from, what they do on your website, and which efforts are working.",
-      },
-      {
-        title: "Conversion Optimization",
-        icon: Gauge,
-        description:
-          "Improvements to layout, messaging, calls to action, and customer flow designed to make your website easier to use and act on.",
-      },
+    description: "Reach the right audience and improve your online presence through advertising, search and analytics.",
+    price: "Custom quote based on scope",
+    tone: {
+      border: "border-[#d9cfe8]",
+      header: "bg-gradient-to-br from-[#ece2f6] via-[#f8f4fb] to-white",
+      icon: "border-[#d9cce9] bg-white/80 text-[#65517b]",
+      accent: "text-[#65517b]",
+      pill: "border-[#d9cfe8] bg-[#f8f4fb] text-[#65517b]",
+    },
+    items: [
+      { title: "Google Ads", description: "Reach people searching for what you offer." },
+      { title: "Meta Ads", description: "Facebook and Instagram advertising campaigns." },
+      { title: "Technical SEO", description: "Improve website structure for search engines." },
+      { title: "Local SEO", description: "Help nearby customers discover your business." },
+      { title: "Analytics", description: "Understand traffic, user behavior and results." },
+      { title: "Conversion Optimization", description: "Improve messaging, calls to action and user flow." },
     ],
+    href: "/contact",
+    action: "Discuss Digital Growth",
   },
-
   {
     id: "website-care",
     title: "Website Care",
     icon: HeartHandshake,
-    headline: "Support that continues after launch.",
-    description:
-      "Your website should keep working after it goes live. We can help manage updates, performance, security, content changes, and ongoing improvements.",
-    services: [
-      {
-        title: "Website Maintenance",
-        icon: Wrench,
-        description:
-          "Ongoing maintenance to keep your website current, functional, and working as expected after launch.",
-      },
-      {
-        title: "Website Monitoring",
-        icon: Gauge,
-        description:
-          "Routine monitoring to catch website issues and identify areas that may need attention.",
-      },
-      {
-        title: "Content Updates",
-        icon: Sparkles,
-        description:
-          "Updates to website text, images, products, services, pages, and other content as your business changes.",
-      },
-      {
-        title: "Security Updates",
-        icon: ShieldCheck,
-        description:
-          "Ongoing technical updates and maintenance that help keep your website and its dependencies current.",
-      },
-      {
-        title: "Performance",
-        icon: Zap,
-        description:
-          "Continued improvements focused on page speed, responsiveness, and overall website performance.",
-      },
-      {
-        title: "Technical Support",
-        icon: HeartHandshake,
-        description:
-          "Continued support when your website needs troubleshooting, adjustments, new functionality, or technical changes.",
-      },
+    description: "Keep your website current and working well with ongoing maintenance, technical support and updates.",
+    price: "Custom quote for ongoing support",
+    tone: {
+      border: "border-[#cbdde4]",
+      header: "bg-gradient-to-br from-[#e5eef3] via-[#f4f8fa] to-white",
+      icon: "border-[#cbdde4] bg-white/80 text-[#315772]",
+      accent: "text-[#315772]",
+      pill: "border-[#cbdde4] bg-[#f2f7fa] text-[#315772]",
+    },
+    items: [
+      { title: "Website Maintenance", description: "Keep your website functional and up to date." },
+      { title: "Website Monitoring", description: "Identify issues that may need attention." },
+      { title: "Content Updates", description: "Update text, images, products and pages." },
+      { title: "Security Updates", description: "Maintain technical updates and dependencies." },
+      { title: "Performance", description: "Improve page speed and responsiveness." },
+      { title: "Technical Support", description: "Troubleshooting, adjustments and improvements." },
     ],
+    href: "/contact",
+    action: "Ask About Website Care",
   },
 ];
 
-export default function ServicesPage() {
-  const [openService, setOpenService] = useState<string | null>(null);
+const container = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315772]";
+const primary = "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#315772] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#24445d] " + focus;
+const secondary = "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-[#ccdce4] bg-white/90 px-6 py-3 text-sm font-semibold text-[#17191d] transition-colors hover:border-[#315772] " + focus;
 
-  const toggleService = (service: string) => {
-    setOpenService((current) =>
-      current === service ? null : service
-    );
-  };
-
+function Arrow() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#f8f5ef] text-[#1b1713]">
-      {/* =========================================================
-          HERO
-      ========================================================= */}
+    <ArrowUpRight
+      size={16}
+      strokeWidth={1.7}
+      aria-hidden="true"
+      className="shrink-0 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+    />
+  );
+}
 
-      <section className="mx-auto max-w-6xl px-5 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-32 md:pt-36">
-        <Reveal>
-          <div className="mx-auto max-w-4xl text-center">
-            <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#1b1713] text-white">
-              <Sparkles size={21} strokeWidth={1.6} />
-            </div>
+export default function ServicesPage() {
+  return (
+    <main className="min-h-screen bg-white font-sans text-[#17191d] antialiased">
+      {/* Overview and compact category navigation */}
+      <section className="relative isolate overflow-hidden border-b border-[#dce7eb] bg-[#f8fcfd] pb-8 pt-28 sm:pb-10 sm:pt-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background: "radial-gradient(ellipse at 5% 5%,#e2f0fa 0%,transparent 50%),radial-gradient(ellipse at 95% 15%,#ece2f6 0%,transparent 48%),radial-gradient(ellipse at 65% 100%,#d9eee7 0%,transparent 50%),linear-gradient(145deg,#ffffff,#f7fbfc)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(to_right,#31577212_1px,transparent_1px),linear-gradient(to_bottom,#31577212_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+        />
 
-            <p className="text-[15px] font-semibold text-[#1b1713]/50">
-              What We Do
-            </p>
-
-            <h1 className="mt-3 font-serif text-[3rem] font-light leading-[0.97] tracking-[-0.04em] sm:text-[4rem] md:text-[4.8rem]">
-              Build the website.
-              <br />
-              <span className="italic text-[#1b1713]/50">
-                Grow the business.
-              </span>
+        <div className={container}>
+          <div className="grid items-end gap-5 lg:grid-cols-[1fr_0.85fr] lg:gap-12">
+            <h1 className="text-[clamp(2.65rem,5.1vw,4.7rem)] font-semibold leading-[1.02] tracking-[-0.065em]">
+              Build your website.
+              <span className="block bg-gradient-to-r from-[#315772] via-[#225d52] to-[#65517b] bg-clip-text text-transparent">Grow your business.</span>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-7 text-[#1b1713]/55 sm:text-[16px]">
-              Websites, custom systems, digital growth, and ongoing support —
-              built around what your business actually needs.
-            </p>
+            <div>
+              <p className="max-w-lg text-base leading-relaxed text-[#515a65] sm:text-lg">
+                Custom websites, online stores, digital marketing and technical support — all built around what your business needs.
+              </p>
+              <p className="mt-3 text-sm text-[#515a65]">
+                Website design starts at <strong className="text-[#17191d]">$499</strong> · One-time build fee
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <Link href="/estimate" className={primary}>Get a Free Estimate <Arrow /></Link>
+                <Link href="/pricing" className={secondary}>View Pricing <Arrow /></Link>
+              </div>
+            </div>
           </div>
-        </Reveal>
 
-        {/* QUICK LINKS */}
-
-        <Reveal>
-          <div className="mx-auto mt-10 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {quickServices.map(
-              ({ title, description, href, icon: Icon }) => (
-                <a
-                  key={title}
-                  href={href}
-                  className="group flex items-start gap-4 rounded-[1.25rem] border border-[#1b1713]/10 bg-[#fffdf9] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#1b1713]/20 hover:shadow-[0_15px_40px_rgba(27,23,19,0.05)]"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f1ece3] text-[#1b1713]/65 transition-all duration-300 group-hover:bg-[#1b1713] group-hover:text-white">
-                    <Icon size={18} strokeWidth={1.6} />
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-serif text-[1.2rem] font-light">
-                        {title}
-                      </h2>
-
-                      <ArrowDown
-                        size={14}
-                        strokeWidth={1.5}
-                        className="shrink-0 text-[#1b1713]/30 transition-transform duration-300 group-hover:translate-y-1"
-                      />
-                    </div>
-
-                    <p className="mt-1.5 text-[13px] leading-5 text-[#1b1713]/45">
-                      {description}
-                    </p>
-                  </div>
-                </a>
-              )
-            )}
-          </div>
-        </Reveal>
-      </section>
-
-      {/* =========================================================
-          SERVICE SECTIONS
-      ========================================================= */}
-
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 md:pb-24">
-        <div className="space-y-5 sm:space-y-6">
-          {capabilities.map((capability, index) => {
-            const SectionIcon = capability.icon;
-
-            return (
-              <Reveal key={capability.id} delay={index * 70}>
-                <article
-                  id={capability.id}
-                  className="scroll-mt-28 overflow-hidden rounded-[1.6rem] border border-[#1b1713]/10 bg-[#fffdf9] sm:scroll-mt-32 sm:rounded-[2rem]"
-                >
-                  <div className="p-6 sm:p-8 md:p-10 lg:p-12">
-                    {/* SECTION HEADER */}
-
-                    <div className="grid gap-7 border-b border-[#1b1713]/10 pb-8 md:grid-cols-[0.75fr_1.25fr] md:items-end md:gap-12 md:pb-10">
-                      <div>
-                        <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#f1ece3] text-[#1b1713]/70">
-                          <SectionIcon
-                            size={21}
-                            strokeWidth={1.6}
-                          />
-                        </div>
-
-                        <p className="text-[15px] font-semibold text-[#1b1713]/50">
-                          {capability.title}
-                        </p>
-
-                        <h2 className="mt-3 max-w-xl font-serif text-[2.15rem] font-light leading-[1.04] tracking-[-0.03em] sm:text-[2.7rem] md:text-[3rem]">
-                          {capability.headline}
-                        </h2>
-                      </div>
-
-                      <p className="max-w-xl text-[15px] leading-7 text-[#1b1713]/55 md:justify-self-end">
-                        {capability.description}
-                      </p>
-                    </div>
-
-                    {/* INDIVIDUAL SERVICES */}
-
-                    <div className="mt-8 grid items-start gap-3 md:grid-cols-2">
-                      {capability.services.map(
-                        ({
-                          title,
-                          icon: ServiceIcon,
-                          description,
-                        }) => {
-                          const serviceKey = `${capability.id}-${title}`;
-                          const isOpen = openService === serviceKey;
-
-                          return (
-                            <div
-                              key={serviceKey}
-                              className={`overflow-hidden rounded-[1.15rem] border transition-all duration-300 ${
-                                isOpen
-                                  ? "border-[#1b1713]/20 bg-[#f1ece3]"
-                                  : "border-[#1b1713]/10 bg-[#f8f5ef]"
-                              }`}
-                            >
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  toggleService(serviceKey)
-                                }
-                                aria-expanded={isOpen}
-                                className="flex w-full items-center gap-4 p-4 text-left sm:p-5"
-                              >
-                                <div
-                                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-all duration-300 ${
-                                    isOpen
-                                      ? "bg-[#1b1713] text-white"
-                                      : "bg-[#fffdf9] text-[#1b1713]/60"
-                                  }`}
-                                >
-                                  <ServiceIcon
-                                    size={18}
-                                    strokeWidth={1.6}
-                                  />
-                                </div>
-
-                                <span className="min-w-0 flex-1 font-serif text-[1.15rem] font-light leading-tight text-[#1b1713]/75 sm:text-[1.25rem]">
-                                  {title}
-                                </span>
-
-                                <ChevronDown
-                                  size={17}
-                                  strokeWidth={1.6}
-                                  className={`shrink-0 text-[#1b1713]/35 transition-transform duration-300 ${
-                                    isOpen ? "rotate-180" : ""
-                                  }`}
-                                />
-                              </button>
-
-                              {isOpen && (
-                                <div className="px-4 pb-5 sm:px-5 sm:pb-6">
-                                  <div className="border-t border-[#1b1713]/10 pt-4">
-                                    <p className="max-w-xl text-[14px] leading-6 text-[#1b1713]/55">
-                                      {description}
-                                    </p>
-
-                                    <Link
-                                      href="/contact"
-                                      className="group mt-4 inline-flex items-center gap-2 text-[13px] font-semibold text-[#1b1713]/65 transition-colors duration-300 hover:text-[#1b1713]"
-                                    >
-                                      Ask about this service
-
-                                      <ArrowUpRight
-                                        size={14}
-                                        strokeWidth={1.6}
-                                        className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                      />
-                                    </Link>
-                                  </div>
-                                </div>
-                              )}
-                            </div>
-                          );
-                        }
-                      )}
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
+          <nav aria-label="Service categories" className="mt-8 grid grid-cols-2 gap-2 border-t border-[#315772]/15 pt-5 lg:grid-cols-4 lg:gap-3">
+            {capabilities.map(({ id, title, icon: Icon, tone }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className={`group flex min-w-0 items-center gap-2 rounded-xl border bg-white/80 p-3 text-sm font-semibold transition hover:border-[#315772] sm:gap-3 sm:p-4 ${tone.border} ${focus}`}
+              >
+                <Icon size={19} strokeWidth={1.7} aria-hidden="true" className={`shrink-0 ${tone.accent}`} />
+                <span className="flex-1 leading-tight">{title}</span>
+                <ArrowDown size={15} aria-hidden="true" className="hidden shrink-0 text-[#647180] transition-transform motion-safe:group-hover:translate-y-0.5 sm:block" />
+              </a>
+            ))}
+          </nav>
         </div>
       </section>
 
-      {/* =========================================================
-          HOW IT WORKS
-      ========================================================= */}
+      {/* All 24 offerings, in four compact and independently addressable cards. */}
+      <section aria-label="Services offered" className="py-9 sm:py-12">
+        <div className={container}>
+          <div className="grid items-stretch gap-5 lg:grid-cols-2">
+            {capabilities.map((category) => {
+              const Icon = category.icon;
+              const { tone } = category;
 
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 md:pb-24">
-        <Reveal>
-          <div className="rounded-[1.6rem] bg-[#f1ece3] p-6 sm:rounded-[2rem] sm:p-8 md:p-10">
-            <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-14">
-              <div>
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#fffdf9] text-[#1b1713]">
-                  <Zap size={19} strokeWidth={1.6} />
-                </div>
+              return (
+                <article
+                  key={category.id}
+                  id={category.id}
+                  aria-labelledby={`${category.id}-title`}
+                  className={`flex scroll-mt-28 flex-col overflow-hidden rounded-[22px] border bg-white shadow-[0_8px_26px_rgba(45,65,85,0.045)] ${tone.border}`}
+                >
+                  <header className={`border-b border-[#e4eaf0] p-5 sm:p-6 ${tone.header}`}>
+                    <div className="flex items-center gap-3">
+                      <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl border ${tone.icon}`}>
+                        <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
+                      </span>
+                      <h2 id={`${category.id}-title`} className="text-[1.5rem] font-semibold leading-tight tracking-[-0.045em] sm:text-[1.75rem]">
+                        {category.title}
+                      </h2>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-[#515a65] sm:text-[15px]">{category.description}</p>
+                    <p className={`mt-4 inline-flex rounded-full border px-3 py-1.5 text-xs font-semibold ${tone.pill}`}>
+                      {category.price}
+                    </p>
+                  </header>
 
-                <p className="text-[15px] font-semibold text-[#1b1713]/50">
-                  Built Around Your Business
-                </p>
+                  <ul className="grid flex-1 gap-x-5 gap-y-4 p-5 sm:grid-cols-2 sm:p-6">
+                    {category.items.map((item) => (
+                      <li key={item.title} className="min-w-0 border-b border-[#edf0f2] pb-3">
+                        <h3 className="text-sm font-semibold leading-snug">{item.title}</h3>
+                        <p className="mt-1 text-[13px] leading-relaxed text-[#62666d]">{item.description}</p>
+                      </li>
+                    ))}
+                  </ul>
 
-                <h2 className="mt-2 font-serif text-[2.2rem] font-light leading-[1.04] tracking-[-0.03em] sm:text-[2.8rem]">
-                  Start with what
-                  <br />
-                  <span className="italic text-[#1b1713]/50">
-                    you actually need.
-                  </span>
-                </h2>
-              </div>
-
-              <p className="max-w-2xl text-[15px] leading-7 text-[#1b1713]/55">
-                You don&apos;t need every service at once. Some businesses
-                need a new website. Others need e-commerce, custom
-                functionality, advertising, or continued support. We build
-                around where your business is now and where you want it to go.
-              </p>
-            </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 px-5 pb-5 sm:px-6 sm:pb-6">
+                    <Link href={category.href} className={`group inline-flex items-center gap-2 text-sm font-semibold hover:underline ${tone.accent} ${focus}`}>
+                      {category.action} <Arrow />
+                    </Link>
+                    {category.id === "web-development" && (
+                      <Link href="/pricing" className={`text-xs font-medium text-[#515a65] underline underline-offset-4 ${focus}`}>
+                        Standard stores from $1,499
+                      </Link>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        </Reveal>
+
+          <p className="mt-4 text-xs leading-relaxed text-[#62666d]">
+            Website prices are starting one-time build fees. Hosting, domains, paid integrations, advertising spend and ongoing support are separate. Custom development and ongoing services are quoted based on your confirmed requirements.
+          </p>
+        </div>
       </section>
 
-      {/* =========================================================
-          FINAL CTA
-      ========================================================= */}
-
-      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-6 md:pb-28">
-        <Reveal>
-          <div className="overflow-hidden rounded-[1.6rem] border border-[#1b1713]/10 bg-[#fffdf9] px-6 py-12 sm:rounded-[2rem] sm:px-10 sm:py-14 md:px-12">
-            <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-              <div>
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#1b1713] text-white">
-                  <ArrowUpRight size={18} strokeWidth={1.6} />
-                </div>
-
-                <p className="text-[15px] font-semibold text-[#1b1713]/50">
-                  Start a Project
-                </p>
-
-                <h2 className="mt-2 max-w-3xl font-serif text-[2.4rem] font-light leading-[1.03] tracking-[-0.03em] sm:text-[3.2rem] md:text-[3.6rem]">
-                  Not sure what your
-                  <br className="hidden sm:block" />
-                  <span className="italic text-[#1b1713]/50">
-                    {" "}
-                    business needs?
-                  </span>
-                </h2>
-
-                <p className="mt-5 max-w-xl text-[15px] leading-7 text-[#1b1713]/55">
-                  Tell us what you&apos;re trying to build and we&apos;ll help
-                  determine the right approach.
-                </p>
-              </div>
-
-              <Link
-                href="/contact"
-                className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1b1713] px-7 py-3.5 text-[14px] font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#302a24] sm:w-auto"
-              >
-                Start a Project
-
-                <ArrowUpRight
-                  size={16}
-                  strokeWidth={1.7}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
-            </div>
+      {/* Compact guidance; the shared footer already contains a larger CTA. */}
+      <section className="border-t border-[#dce7eb] bg-[#f7fafc] py-7 sm:py-9">
+        <div className={`${container} flex flex-col justify-between gap-4 sm:flex-row sm:items-center`}>
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight">Not sure what you need?</h2>
+            <p className="mt-1 text-sm leading-relaxed text-[#515a65]">
+              Answer a few questions for a website estimate, or contact us about a service.
+            </p>
           </div>
-        </Reveal>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link href="/estimate" className={primary}>Find My Website Package <Arrow /></Link>
+            <Link href="/process" className={`group inline-flex items-center gap-2 text-sm font-semibold text-[#315772] hover:underline ${focus}`}>How We Work <Arrow /></Link>
+            <Link href="/contact" className={`text-sm font-medium text-[#515a65] underline underline-offset-4 ${focus}`}>Contact Us</Link>
+          </div>
+        </div>
       </section>
     </main>
   );
