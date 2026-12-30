@@ -1,329 +1,218 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUpRight,
   Heart,
-  Leaf,
   MonitorSmartphone,
   Palette,
   ShoppingBag,
-  Sparkles,
 } from "lucide-react";
-import Reveal from "@/components/Reveal";
+
+export const metadata: Metadata = {
+  title: "Willow & Tallow Case Study | Jovavo",
+  description:
+    "Explore Jovavo's e-commerce website design for Willow & Tallow, combining a cohesive brand identity with an approachable shopping experience.",
+};
+
+const websiteUrl = "https://willowandtallow.com/";
+const websiteImage = "/images/work/willow-tallow.png";
 
 const features = [
   {
     icon: Palette,
     title: "Brand-Led Design",
-    description:
-      "A visual experience designed around Willow & Tallow's natural, refined identity.",
+    description: "A cohesive visual experience that reflects Willow & Tallow's natural, refined identity.",
+    tone: "border-[#c9dce9] bg-gradient-to-br from-[#e2f0fa] via-[#f3f9fc] to-white",
+    iconTone: "border-[#c5dce9] bg-white/80 text-[#315772]",
   },
   {
     icon: ShoppingBag,
     title: "E-Commerce",
-    description:
-      "A simple shopping experience that keeps products easy to discover and purchase.",
+    description: "An intuitive shopping experience with products that are easy to discover and browse.",
+    tone: "border-[#b4d8cc] bg-gradient-to-br from-[#cfece3] via-[#eff8f5] to-white",
+    iconTone: "border-[#b4d8cc] bg-white/80 text-[#225d52]",
   },
   {
     icon: MonitorSmartphone,
     title: "Mobile Friendly",
-    description:
-      "Designed to feel polished and easy to navigate across phones, tablets, and desktop.",
+    description: "Responsive layouts designed for phones, tablets and desktop screens.",
+    tone: "border-[#d9cce9] bg-gradient-to-br from-[#ece2f6] via-[#f8f4fb] to-white",
+    iconTone: "border-[#d9cce9] bg-white/80 text-[#65517b]",
   },
   {
     icon: Heart,
     title: "Customer Focused",
-    description:
-      "Clear navigation and thoughtful layouts keep the experience simple for customers.",
+    description: "Clear navigation and thoughtful content that make the customer journey simple.",
+    tone: "border-[#cbdde4] bg-gradient-to-br from-[#e5eef3] via-[#f4f8fa] to-white",
+    iconTone: "border-[#cbdde4] bg-white/80 text-[#315772]",
   },
 ];
 
+const container = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315772]";
+const primary = "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#315772] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#24445d] " + focus;
+const secondary = "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-[#ccdce4] bg-white/90 px-6 py-3 text-sm font-semibold text-[#17191d] transition-colors hover:border-[#315772] " + focus;
+
+function Arrow() {
+  return (
+    <ArrowUpRight
+      size={16}
+      strokeWidth={1.7}
+      aria-hidden="true"
+      className="shrink-0 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+    />
+  );
+}
+
 export default function WillowAndTallowCaseStudy() {
   return (
-    <main className="min-h-screen bg-[#f8f5ef] text-[#1b1713]">
-      {/* HERO */}
-      <section className="mx-auto max-w-6xl px-5 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-32 md:pt-36">
-        <Reveal>
-          <Link
-            href="/work"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-[#1b1713]/50 transition-colors duration-300 hover:text-[#1b1713]"
-          >
-            <ArrowLeft
-              size={17}
-              strokeWidth={1.7}
-              className="transition-transform duration-300 group-hover:-translate-x-1"
-            />
+    <main className="min-h-screen bg-white font-sans text-[#17191d] antialiased">
+      {/* Project overview and existing storefront image. */}
+      <section className="relative isolate overflow-hidden border-b border-[#dce7eb] bg-[#f8fcfd] pb-10 pt-28 sm:pb-14 sm:pt-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background: "radial-gradient(ellipse at 5% 5%,#e2f0fa 0%,transparent 50%),radial-gradient(ellipse at 95% 15%,#ece2f6 0%,transparent 48%),radial-gradient(ellipse at 65% 100%,#d9eee7 0%,transparent 50%),linear-gradient(145deg,#ffffff,#f7fbfc)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(to_right,#31577212_1px,transparent_1px),linear-gradient(to_bottom,#31577212_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+        />
+
+        <div className={container}>
+          <Link href="/work" className={`group inline-flex items-center gap-2 text-sm font-medium text-[#315772] hover:underline ${focus}`}>
+            <ArrowLeft size={16} strokeWidth={1.7} aria-hidden="true" className="transition-transform motion-safe:group-hover:-translate-x-0.5" />
             Back to Work
           </Link>
 
-          <div className="mt-10 grid gap-8 md:mt-12 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:gap-16">
+          <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12 xl:gap-16">
             <div>
-              <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#59624a] text-white">
-                  <Leaf size={20} strokeWidth={1.6} />
-                </div>
+              <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#315772]">
+                Willow &amp; Tallow
+                <span className="rounded-full border border-[#c9dce9] bg-[#e2f0fa] px-2.5 py-1 text-xs text-[#315772]">
+                  In Development
+                </span>
+              </p>
 
-                <div>
-                  <p className="text-sm font-semibold text-[#59624a]">
-                    Willow &amp; Tallow
-                  </p>
-
-                  <p className="mt-0.5 text-[13px] text-[#1b1713]/45">
-                    E-Commerce · Web Design · Brand Experience
-                  </p>
-                </div>
-              </div>
-
-              <h1 className="font-serif text-[3.4rem] font-light leading-[0.95] tracking-[-0.04em] sm:text-[4.2rem] md:text-[5rem]">
+              <h1 className="mt-4 text-[clamp(2.65rem,4.8vw,4.65rem)] font-semibold leading-[1.03] tracking-[-0.065em]">
                 A thoughtful home
-                <br />
-                <span className="italic text-[#687357]/70">
+                <span className="block bg-gradient-to-r from-[#315772] via-[#225d52] to-[#65517b] bg-clip-text text-transparent">
                   for the brand.
                 </span>
               </h1>
-            </div>
 
-            <div>
-              <p className="max-w-lg text-[16px] leading-7 text-[#1b1713]/60">
-                We created a refined e-commerce experience for Willow &amp;
-                Tallow that brings its visual identity, products, and story
-                together in one simple shopping experience.
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-[#515a65] sm:text-lg">
+                A brand-led e-commerce experience for Willow &amp; Tallow that brings its visual identity, products and story together in one intuitive shopping experience.
+              </p>
+              <p className="mt-3 text-sm font-medium text-[#515a65]">
+                E-commerce · Web design · Brand experience
               </p>
 
-              <a
-                href="https://willowandtallow.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#59624a] px-6 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#687357] sm:w-auto"
-              >
-                Visit Live Website
-
-                <ArrowUpRight
-                  size={16}
-                  strokeWidth={1.7}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </a>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* WHAT THEY NEEDED / WHAT WE CREATED */}
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 md:pb-24">
-        <div className="grid overflow-hidden rounded-[1.75rem] border border-[#1b1713]/10 bg-[#fffdf9] shadow-[0_18px_55px_rgba(27,23,19,0.035)] md:grid-cols-2">
-          <Reveal>
-            <div className="h-full p-7 sm:p-9 md:p-10">
-              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#f1ece3] text-[#59624a]">
-                <Sparkles size={21} strokeWidth={1.6} />
-              </div>
-
-              <p className="text-sm font-semibold text-[#59624a]">
-                What They Needed
-              </p>
-
-              <h2 className="mt-3 font-serif text-[2.1rem] font-light leading-[1.05] tracking-[-0.025em] sm:text-[2.5rem]">
-                A website that felt
-                <br />
-                <span className="italic text-[#687357]/70">
-                  like the brand.
-                </span>
-              </h2>
-
-              <p className="mt-5 text-[15px] leading-7 text-[#1b1713]/55">
-                Willow &amp; Tallow needed an online presence that could
-                introduce the brand, showcase its products, and create a
-                shopping experience that felt cohesive with its natural and
-                refined visual identity.
-              </p>
-            </div>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <div className="h-full border-t border-[#1b1713]/10 bg-[#e9eadf] p-7 sm:p-9 md:border-l md:border-t-0 md:p-10">
-              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#59624a] text-white">
-                <Leaf size={21} strokeWidth={1.6} />
-              </div>
-
-              <p className="text-sm font-semibold text-[#59624a]">
-                What We Created
-              </p>
-
-              <h2 className="mt-3 font-serif text-[2.1rem] font-light leading-[1.05] tracking-[-0.025em] text-[#353b2d] sm:text-[2.5rem]">
-                A cohesive
-                <br />
-                <span className="italic text-[#687357]/80">
-                  e-commerce experience.
-                </span>
-              </h2>
-
-              <p className="mt-5 text-[15px] leading-7 text-[#59624a]/70">
-                We designed an e-commerce website that combines product
-                discovery, brand storytelling, and shopping into one clean,
-                easy-to-navigate experience.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* WEBSITE */}
-      <section className="mx-auto max-w-5xl px-5 pb-20 sm:px-6 md:pb-24">
-        <Reveal>
-          <div className="mb-6 text-center">
-            <p className="text-sm font-semibold text-[#59624a]">
-              The Website
-            </p>
-
-            <h2 className="mt-2 font-serif text-[2.3rem] font-light tracking-[-0.03em] sm:text-[2.8rem]">
-              Natural. Refined.{" "}
-              <span className="italic text-[#687357]/75">
-                Easy to shop.
-              </span>
-            </h2>
-
-            <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-[#1b1713]/50">
-              A calm visual experience designed to let the brand and products
-              take center stage.
-            </p>
-          </div>
-
-          <div className="mx-auto max-w-3xl overflow-hidden rounded-[1.5rem] border border-[#1b1713]/10 bg-[#ebe8dd] shadow-[0_20px_60px_rgba(27,23,19,0.08)] sm:rounded-[1.75rem]">
-            <img
-              src="/images/work/willow-tallow.png"
-              alt="Willow and Tallow homepage"
-              className="block h-auto w-full object-top"
-            />
-          </div>
-        </Reveal>
-      </section>
-
-      {/* WHAT WE BUILT */}
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-6 md:pb-24">
-        <Reveal>
-          <div className="mb-9 max-w-2xl">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#e9eadf] text-[#59624a]">
-              <ShoppingBag size={21} strokeWidth={1.6} />
-            </div>
-
-            <p className="text-sm font-semibold text-[#59624a]">
-              What We Built
-            </p>
-
-            <h2 className="mt-2 font-serif text-[2.5rem] font-light leading-[1.03] tracking-[-0.03em] sm:text-[3.1rem]">
-              Simple for customers.
-              <br />
-              <span className="italic text-[#687357]/70">
-                True to the brand.
-              </span>
-            </h2>
-          </div>
-        </Reveal>
-
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map(({ icon: Icon, title, description }, index) => (
-            <Reveal key={title} delay={index * 50}>
-              <div className="h-full rounded-[1.4rem] border border-[#1b1713]/10 bg-[#fffdf9] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#59624a]/25 hover:shadow-[0_15px_40px_rgba(27,23,19,0.05)]">
-                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-[#e9eadf] text-[#59624a]">
-                  <Icon size={19} strokeWidth={1.6} />
-                </div>
-
-                <h3 className="font-serif text-[1.3rem] font-light leading-tight">
-                  {title}
-                </h3>
-
-                <p className="mt-2 text-[13px] leading-5 text-[#1b1713]/45">
-                  {description}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* RESULT */}
-      <section className="mx-auto max-w-6xl px-5 pb-12 sm:px-6">
-        <Reveal>
-          <div className="rounded-[2rem] bg-[#e9eadf] p-7 sm:p-9 md:p-11">
-            <div className="grid gap-8 md:grid-cols-[1fr_0.85fr] md:items-end md:gap-14">
-              <div>
-                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-[#59624a] text-white">
-                  <Leaf size={21} strokeWidth={1.6} />
-                </div>
-
-                <p className="text-sm font-semibold text-[#59624a]">
-                  The Result
-                </p>
-
-                <h2 className="mt-2 font-serif text-[2.8rem] font-light leading-[1] tracking-[-0.035em] text-[#353b2d] sm:text-[3.5rem]">
-                  A digital home
-                  <br />
-                  <span className="italic text-[#687357]/80">
-                    built for the brand.
-                  </span>
-                </h2>
-              </div>
-
-              <div>
-                <p className="text-[15px] leading-7 text-[#59624a]/70">
-                  Willow &amp; Tallow now has a cohesive e-commerce experience
-                  that brings its products, visual identity, and brand story
-                  together while keeping the customer journey simple.
-                </p>
-
-                <a
-                  href="https://willowandtallow.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#59624a] transition-opacity duration-300 hover:opacity-60"
-                >
-                  Explore Willow &amp; Tallow
-
-                  <ArrowUpRight
-                    size={16}
-                    strokeWidth={1.7}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                <a href={websiteUrl} target="_blank" rel="noopener noreferrer" className={primary}>
+                  Visit Website <Arrow />
                 </a>
+                <a href="#features" className={secondary}>Explore Features</a>
               </div>
             </div>
+
+            <figure className="overflow-hidden rounded-[24px] border border-white/90 bg-white/60 p-2.5 shadow-[0_16px_44px_rgba(49,87,114,0.09)] sm:p-3.5">
+              <div className="overflow-hidden rounded-[16px] border border-[#dce7eb] bg-white">
+                <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-[#e4eaf0] bg-[#f7fafc] px-3 py-2.5">
+                  <span className="size-2 rounded-full bg-[#d4c2dc]" />
+                  <span className="size-2 rounded-full bg-[#bdd8e7]" />
+                  <span className="size-2 rounded-full bg-[#b4d8cc]" />
+                  <span className="ml-2 text-xs font-medium text-[#62666d]">willowandtallow.com</span>
+                </div>
+                <img
+                  src={websiteImage}
+                  alt="Willow & Tallow e-commerce homepage designed by Jovavo"
+                  className="block max-h-[460px] w-full bg-[#f4f5f3] object-contain object-center"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              </div>
+              <figcaption className="flex items-center justify-between gap-3 px-1 pt-3 text-xs text-[#515a65]">
+                <span>Brand-led storefront design</span>
+                <a href={websiteImage} target="_blank" rel="noopener noreferrer" className={`font-semibold text-[#315772] underline underline-offset-2 ${focus}`}>
+                  View full screenshot
+                </a>
+              </figcaption>
+            </figure>
           </div>
-        </Reveal>
+        </div>
       </section>
 
-      {/* CTA */}
-      <section className="mx-auto max-w-6xl px-5 pb-24 pt-8 sm:px-6 md:pb-28">
-        <Reveal>
-          <div className="rounded-[2rem] border border-[#1b1713]/10 bg-[#fffdf9] px-6 py-12 text-center sm:px-10 sm:py-14">
-            <div className="mx-auto mb-6 flex h-11 w-11 items-center justify-center rounded-xl bg-[#e9eadf] text-[#59624a]">
-              <ArrowUpRight size={19} strokeWidth={1.6} />
-            </div>
-
-            <h2 className="font-serif text-[2.6rem] font-light leading-[1.03] tracking-[-0.03em] sm:text-[3.3rem]">
-              Have a project{" "}
-              <span className="italic text-[#687357]/75">
-                in mind?
-              </span>
+      {/* The challenge and solution, presented side by side. */}
+      <section aria-label="Project overview" className="py-9 sm:py-12">
+        <div className={`${container} grid gap-4 md:grid-cols-2`}>
+          <article className="rounded-[20px] border border-[#dce7eb] bg-white p-5 sm:p-6">
+            <p className="text-sm font-semibold text-[#315772]">What they needed</p>
+            <h2 className="mt-2 text-[1.6rem] font-semibold leading-tight tracking-[-0.045em] sm:text-[1.85rem]">
+              A website that felt like the brand.
             </h2>
-
-            <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-[#1b1713]/50">
-              Tell us what your business needs. We&apos;ll build around it.
+            <p className="mt-3 text-sm leading-relaxed text-[#515a65] sm:text-base">
+              Willow &amp; Tallow needed an online presence to introduce the brand, showcase its products and make shopping feel consistent with its visual identity.
             </p>
+          </article>
 
-            <Link
-              href="/contact"
-              className="group mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1b1713] px-7 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#35302a] sm:w-auto"
-            >
-              Start a Project
+          <article className="rounded-[20px] border border-[#b4d8cc] bg-gradient-to-br from-[#edf8f3] via-white to-white p-5 sm:p-6">
+            <p className="text-sm font-semibold text-[#225d52]">What we created</p>
+            <h2 className="mt-2 text-[1.6rem] font-semibold leading-tight tracking-[-0.045em] sm:text-[1.85rem]">
+              A cohesive shopping experience.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#515a65] sm:text-base">
+              We designed an online storefront that connects brand storytelling, product discovery and shopping through clean layouts and straightforward navigation.
+            </p>
+          </article>
+        </div>
+      </section>
 
-              <ArrowUpRight
-                size={16}
-                strokeWidth={1.7}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+      {/* All four original features, with concise descriptions. */}
+      <section id="features" aria-labelledby="features-heading" className="scroll-mt-28 border-y border-[#dce7eb] bg-[#f7fafc] py-9 sm:py-12">
+        <div className={container}>
+          <header className="mb-6">
+            <h2 id="features-heading" className="text-[2rem] font-semibold leading-[1.08] tracking-[-0.05em] sm:text-[2.6rem]">
+              Simple for customers. True to the brand.
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#515a65] sm:text-base">
+              A calm storefront design that lets the brand and products take center stage.
+            </p>
+          </header>
+
+          <div className="grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map(({ title, icon: Icon, description, tone, iconTone }) => (
+              <article key={title} className={`flex min-w-0 flex-col rounded-[20px] border p-5 sm:p-6 ${tone}`}>
+                <span className={`flex size-11 items-center justify-center rounded-xl border ${iconTone}`}>
+                  <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 text-lg font-semibold tracking-tight">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#515a65]">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* A compact next step, avoiding another large CTA before the footer. */}
+      <section className="py-8 sm:py-10">
+        <div className={`${container} flex flex-col justify-between gap-4 sm:flex-row sm:items-center`}>
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight">Your brand deserves a website of its own.</h2>
+            <p className="mt-1 max-w-xl text-sm leading-relaxed text-[#515a65]">
+              Tell us what you need, or answer a few questions to see your starting estimate.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/estimate" className={primary}>Get a Free Estimate <Arrow /></Link>
+            <Link href="/contact" className={`group inline-flex items-center gap-2 text-sm font-semibold text-[#315772] hover:underline ${focus}`}>
+              Contact Us <Arrow />
             </Link>
           </div>
-        </Reveal>
+        </div>
       </section>
     </main>
   );
