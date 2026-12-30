@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowUpRight,
+  ChevronDown,
   BarChart3,
   Code2,
-  Compass,
-  Gauge,
   Globe2,
   Headphones,
   LayoutTemplate,
-  Megaphone,
   MonitorSmartphone,
-  MousePointerClick,
-  Rocket,
-  Search,
   ShoppingBag,
-  Sparkles,
-  Zap,
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 
@@ -26,211 +20,76 @@ export const metadata: Metadata = {
     "Jovavo creates affordable custom websites, online stores, and manages Google and Meta advertising for small and growing businesses. Explore transparent starting prices and request a quote.",
 };
 
-const featurePanels = [
-  {
-    eyebrow: "Web Design & Development",
-    icon: MonitorSmartphone,
-    title: "Custom websites built around your business.",
-    description:
-      "From the first impression to the final interaction, we design and develop responsive websites that feel polished, communicate clearly, and give your business a professional presence online.",
-    link: "/services#website-design",
-    linkText: "Explore Websites",
-    features: [
-      {
-        icon: Sparkles,
-        label: "Custom Design",
-      },
-      {
-        icon: MonitorSmartphone,
-        label: "Mobile Friendly",
-      },
-      {
-        icon: Gauge,
-        label: "Fast Performance",
-      },
-    ],
-  },
-  {
-    eyebrow: "E-Commerce",
-    icon: ShoppingBag,
-    title: "Online stores designed around the way customers shop.",
-    description:
-      "We build e-commerce experiences that make it easy to discover products, navigate collections, shop across devices, and move smoothly from browsing to checkout.",
-    link: "/services#web-development",
-    linkText: "Explore E-Commerce",
-    features: [
-      {
-        icon: ShoppingBag,
-        label: "Custom Storefronts",
-      },
-      {
-        icon: MousePointerClick,
-        label: "Shopping Experience",
-      },
-      {
-        icon: Code2,
-        label: "Custom Functionality",
-      },
-    ],
-  },
-  {
-    eyebrow: "Digital Growth",
-    icon: Megaphone,
-    title: "Bring the right audience to what you've built.",
-    description:
-      "Jovavo supports your digital presence with Google Ads, Meta advertising, search visibility, analytics, and conversion-focused strategy.",
-    link: "/services#digital-growth",
-    linkText: "Explore Growth",
-    features: [
-      {
-        icon: Search,
-        label: "Google Ads",
-      },
-      {
-        icon: Megaphone,
-        label: "Meta Ads",
-      },
-      {
-        icon: BarChart3,
-        label: "Analytics",
-      },
-    ],
-  },
-];
-
-const processSteps = [
-  {
-    number: "01",
-    title: "Discover",
-    icon: Compass,
-    description: "Understand your business, goals, and audience.",
-  },
-  {
-    number: "02",
-    title: "Structure",
-    icon: LayoutTemplate,
-    description: "Plan the pages, content, and customer journey.",
-  },
-  {
-    number: "03",
-    title: "Design",
-    icon: Sparkles,
-    description: "Shape the visual direction and user experience.",
-  },
-  {
-    number: "04",
-    title: "Develop",
-    icon: Code2,
-    description: "Build the responsive website and functionality.",
-  },
-  {
-    number: "05",
-    title: "Launch",
-    icon: Rocket,
-    description: "Test, optimize, connect, and go live.",
-  },
-  {
-    number: "06",
-    title: "Support",
-    icon: Headphones,
-    description: "Continue improving as your business grows.",
-  },
-];
-
-// REVIEW BEFORE PUBLISHING: These are proposed prices and inclusions.
-// Update this single list to change the pricing cards and hero starting price.
 const plans = [
   {
     name: "Starter",
+    description: "For small businesses that need a professional online presence.",
     price: "$499",
-    description: "A professional first website for a small or local business.",
+    scope: "1–3 website pages",
+    icon: Globe2,
     features: [
-      "Up to 3 website pages",
-      "Custom design for your business",
-      "Mobile-responsive layout",
-      "Contact form",
-      "Basic SEO setup",
+      "Standard contact form",
+      "Basic booking links or embeds",
     ],
-    featured: false,
-    href: "/consultation?project=website",
   },
   {
     name: "Business",
+    description: "For businesses with more services, information or a portfolio.",
     price: "$999",
-    description: "A more complete website for an established or growing business.",
+    scope: "4–7 website pages",
+    icon: LayoutTemplate,
     features: [
-      "Up to 7 website pages",
-      "Custom responsive design",
-      "Lead generation forms",
-      "On-page SEO setup",
-      "Analytics setup",
+      "Dedicated service or portfolio pages",
+      "On-page SEO and analytics setup",
     ],
-    featured: true,
-    href: "/consultation?project=website",
   },
   {
     name: "E-commerce",
+    description: "For businesses that want to sell products directly online.",
     price: "$1,499",
-    description: "An online store designed to make selling and shopping simple.",
+    scope: "Up to 20 products + 1–3 standard pages",
+    icon: ShoppingBag,
     features: [
-      "Custom storefront",
-      "Product and collection pages",
-      "Shopping cart and checkout",
-      "Payment integration",
-      "Shipping configuration",
+      "Custom storefront and product catalog",
+      "Shopping cart, checkout and payments",
     ],
-    featured: false,
-    href: "/consultation?project=website",
   },
 ];
 
-const projects = [
-  {
-    name: "Apexx Biolabs",
-    category: "Web design · Development · E-commerce",
-    image: "/images/work/apexx-biolabs.png",
-    href: "/work/apexx-biolabs",
-    background: "bg-[#e9e6e7]",
-  },
-  {
-    name: "Willow & Tallow",
-    category: "E-commerce · Branding · Web design",
-    image: "/images/work/willow-tallow.png",
-    href: "/work/willow-and-tallow",
-    background: "bg-[#f0eeeb]",
-  },
+
+const palette = [
+  { border: "border-[#c9dce9]", accent: "text-[#315772]", top: "bg-gradient-to-br from-[#e2f0fa] via-[#f2f8fc] to-white", icon: "border-[#c5dce9] bg-white/75 text-[#315772]", scope: "border-[#d0e2ed] bg-[#f1f8fb] text-[#315772]", button: "border-[#315772] bg-[#315772] text-white hover:bg-[#24445d]" },
+  { border: "border-[#a8d0c4] ring-1 ring-[#a8d0c4]", accent: "text-[#225d52]", top: "bg-gradient-to-br from-[#cfece3] via-[#edf8f3] to-white", icon: "border-[#b4d8cc] bg-white/75 text-[#225d52]", scope: "border-[#beded3] bg-[#eef8f4] text-[#225d52]", button: "border-[#225d52] bg-[#225d52] text-white hover:bg-[#194b42]" },
+  { border: "border-[#d9cfe8]", accent: "text-[#65517b]", top: "bg-gradient-to-br from-[#ece2f6] via-[#f7f3fb] to-white", icon: "border-[#d9cce9] bg-white/75 text-[#65517b]", scope: "border-[#e1d7ed] bg-[#f8f4fb] text-[#65517b]", button: "border-[#65517b] bg-[#65517b] text-white hover:bg-[#503d65]" },
 ];
+
 
 const services = [
   {
     icon: MonitorSmartphone,
     title: "Website design",
-    description:
-      "A professional website that represents your business, works on every screen, and makes it easy for customers to reach you.",
+    description: "A professional, mobile-friendly website built around your brand.",
     href: "/services#website-design",
     linkText: "Explore web design",
   },
   {
     icon: ShoppingBag,
     title: "E-commerce",
-    description:
-      "An online store that makes browsing, buying, and managing your products straightforward.",
+    description: "An online store designed to make browsing and buying simple.",
     href: "/services#web-development",
     linkText: "Explore online stores",
   },
   {
     icon: Code2,
     title: "Web development",
-    description:
-      "Custom features, integrations, and functionality built around the way your business works.",
+    description: "Custom features and integrations that fit the way you work.",
     href: "/services#web-development",
     linkText: "Explore development",
   },
   {
     icon: BarChart3,
     title: "Digital marketing",
-    description:
-      "Reach the right customers through Google Ads, Meta Ads, search visibility, and analytics.",
+    description: "Reach customers through search visibility, Google Ads and Meta Ads.",
     href: "/services#digital-growth",
     linkText: "Explore marketing",
   },
@@ -240,38 +99,25 @@ const advantages = [
   {
     icon: LayoutTemplate,
     title: "Designed for your business",
-    description:
-      "Your website is built around your brand, goals, and customers — not a template you have to figure out yourself.",
+    description: "Tailored to your brand and goals, without the work of customizing a template yourself.",
   },
   {
     icon: Code2,
     title: "We handle the technical work",
-    description:
-      "From design and development to integrations and launch, we take care of the details so you can run your business.",
+    description: "We take care of design, development, setup and launch so you can focus on your business.",
   },
   {
     icon: Headphones,
     title: "Work directly with us",
-    description:
-      "Get clear communication throughout your project and discuss ongoing support when your website goes live.",
+    description: "Clear communication throughout the build, plus the option of ongoing support.",
   },
 ];
 
 const faqs = [
   {
-    question: "How much does a website cost?",
-    answer:
-      `Our starter websites begin at ${plans[0].price}, business websites at ${plans[1].price}, and online stores at ${plans[2].price}. Your final quote depends on the number of pages, functionality, and other project requirements. We agree on pricing before work begins.`,
-  },
-  {
     question: "Are the listed prices monthly or one-time?",
     answer:
       "The listed starting prices are one-time design and development fees. Domain registration, hosting, paid integrations, advertising budgets, and ongoing maintenance may involve separate costs. We clarify these when preparing your quote.",
-  },
-  {
-    question: "Why hire Jovavo instead of building my own website?",
-    answer:
-      "DIY website builders can be a great option if you have the time and want to manage everything yourself. Jovavo is for businesses that prefer someone to handle the design, development, setup, and launch for them.",
   },
   {
     question: "How long does it take to build a website?",
@@ -284,20 +130,16 @@ const faqs = [
       "Yes. Tell us about your current website, what platform it uses, and what you would like to improve. We can help determine whether a redesign, targeted updates, or a new website makes the most sense.",
   },
   {
-    question: "Can I get help after my website launches?",
-    answer:
-      "Yes. We can discuss ongoing website updates, maintenance, and digital marketing support based on your needs. Any ongoing service costs will be outlined separately.",
+    question: "Is basic content writing included?",
+    answer: "Yes. Basic writing and editing based on the information you provide about your business is included in every website package.",
   },
 ];
 
-const container = "mx-auto w-full max-w-[1320px] px-6 sm:px-10 lg:px-14";
+const container = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16";
 const sectionTitle =
-  "text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.045em] sm:text-[3rem] lg:text-[3.5rem]";
+  "text-[2.25rem] font-semibold leading-[1.08] tracking-[-0.045em] sm:text-[2.7rem] lg:text-[3.15rem]";
 const primaryButton =
-  "group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-lg bg-[#191b20] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#3b4048] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#191b20]";
-const secondaryButton =
-  "group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-lg border border-[#cfd2d8] bg-white px-6 py-3.5 text-sm font-semibold text-[#191b20] transition-colors hover:border-[#191b20] hover:bg-[#f7f7f8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#191b20]";
-
+  "group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-[#191b20] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#3b4048] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#191b20]";
 function Arrow() {
   return (
     <ArrowUpRight
@@ -313,769 +155,229 @@ function Check() {
   return (
     <span
       aria-hidden="true"
-      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#f5e4e4] text-[12px] font-bold text-[#913f3c]"
+      className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#cfece3] text-[12px] font-bold text-[#225d52]"
     >
       ✓
     </span>
   );
 }
 
+const heroBenefits = ["Custom design", "Mobile responsive", "Built for your business"];
+
+function HomeHero() {
+  return (
+    <section
+      aria-labelledby="hero-heading"
+      className="relative isolate overflow-hidden border-b border-[#dce7eb] bg-[#f6fafc] pb-6 pt-28 sm:pb-7 sm:pt-32 lg:pt-36"
+    >
+      {/* Soft color wash, matching the pricing cards. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_0%_0%,#dff1fa_0%,transparent_60%),radial-gradient(ellipse_at_100%_5%,#eae0f7_0%,transparent_60%),radial-gradient(ellipse_at_58%_100%,#cfece3_0%,transparent_52%),linear-gradient(135deg,#f9fcfd,#f7f5fb)]"
+      />
+
+      <div className="mx-auto w-full max-w-[1560px] px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="grid items-center gap-8 pb-9 sm:pb-12 lg:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] lg:gap-2 lg:pb-12 xl:gap-5 xl:pb-14">
+          {/* Hero copy */}
+          <div className="relative z-10 mx-auto w-full max-w-[720px] text-center lg:mx-0 lg:text-left">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#315772] sm:text-xs lg:text-[13px]">
+              Web design · E-commerce · Digital marketing
+            </p>
+
+            <h1
+              id="hero-heading"
+              className="mt-5 text-[clamp(2.7rem,5.05vw,4.9rem)] font-semibold leading-[1.02] tracking-[-0.06em] text-[#17191d] sm:mt-7"
+            >
+              <span className="block">A better website.</span>
+              <span className="block text-[#285566]">A better price.</span>
+            </h1>
+
+            <p className="mx-auto mt-5 max-w-[530px] text-base leading-relaxed text-[#515a65] sm:mt-6 sm:text-lg xl:text-xl lg:mx-0">
+              Custom websites built for your business, without the hassle of
+              building it yourself.
+            </p>
+
+            {/* Transparent price — no oversized pricing card */}
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[#515a65] sm:mt-8 lg:justify-start">
+              <span className="flex items-baseline gap-2 sm:gap-3">
+                <span className="text-sm sm:text-base xl:text-lg">Starting at</span>
+                <strong className="text-[2.9rem] font-semibold leading-none tracking-[-0.07em] text-[#17191d] sm:text-[3.5rem] xl:text-[4rem]">
+                  {plans[0].price}
+                </strong>
+              </span>
+              <span aria-hidden="true" className="hidden h-9 w-px bg-[#bfcbd1] sm:block" />
+              <span className="text-sm font-medium sm:text-base">One-time build fee</span>
+            </div>
+
+            <div className="mx-auto mt-7 flex w-full max-w-[510px] flex-col justify-center gap-3 min-[480px]:flex-row lg:mx-0 lg:justify-start">
+              <Link
+                href="/estimate"
+                className="group inline-flex min-h-[54px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[#203c49] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#315772] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315772] xl:px-8 xl:text-[15px]"
+              >
+                Get a Free Estimate <Arrow />
+              </Link>
+              <Link
+                href="/pricing"
+                className="group inline-flex min-h-[54px] items-center justify-center gap-3 whitespace-nowrap rounded-full border border-[#9daeb9] bg-white/60 px-6 py-3.5 text-sm font-semibold text-[#17191d] transition-colors hover:border-[#315772] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315772] xl:px-8 xl:text-[15px]"
+              >
+                View pricing <Arrow />
+              </Link>
+            </div>
+
+            <p className="mt-3.5 text-sm text-[#515a65]">
+              Answer a few questions. No commitment.
+            </p>
+          </div>
+
+          {/* Use the actual transparent browser + phone artwork. */}
+          <div className="relative mx-auto w-full max-w-[670px] lg:-my-2 lg:max-w-none">
+            <Image
+              src="/images/hero-website.webp"
+              alt="Responsive website design preview with desktop browser, mobile website and design tools"
+              width={1536}
+              height={1024}
+              sizes="(min-width: 1024px) 52vw, (min-width: 640px) 670px, 100vw"
+              loading="eager"
+              fetchPriority="high"
+              className="block h-auto w-full object-contain"
+            />
+          </div>
+        </div>
+
+        {/* Simple benefit strip, as in the reference. */}
+        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 border-t border-[#315772]/15 pt-5 text-center text-xs font-semibold text-[#34434c] sm:grid sm:grid-cols-3 sm:gap-0 sm:text-sm sm:[&>li+li]:border-l sm:[&>li+li]:border-[#315772]/20">
+          {heroBenefits.map((benefit) => (
+            <li key={benefit}>{benefit}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-white font-sans text-[#17191d] antialiased">
-      {/* HERO — real Jovavo portfolio images, transparent price, instant estimate */}
-      <section className="relative isolate overflow-hidden border-b border-[#eee9eb] bg-white pb-10 pt-28 sm:pb-14 sm:pt-32 lg:pb-16 lg:pt-32">
-        <div className={container}>
-          <div className="grid items-center gap-8 lg:grid-cols-[0.96fr_1.04fr] lg:gap-8 xl:gap-12">
+    <main className="min-h-screen overflow-x-clip bg-white font-sans text-[#17191d] antialiased">
+      <HomeHero />
 
-            <Reveal>
-              <div className="max-w-[650px]">
-                <p className="mb-5 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#5c575a] sm:text-[13px]">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#a94d48]" />
-                  Web design · Development · Marketing
-                </p>
-
-                <h1 className="text-[clamp(2.4rem,3.55vw,3.7rem)] font-semibold leading-[1.08] tracking-[-0.05em] text-[#17191d]">
-                  <span className="block">Professional websites.</span>
-                  <span className="mt-1 block text-[#17191d]">Affordable <span className="text-[#9c4945]">prices.</span></span>
-                </h1>
-
-                <p className="mt-5 max-w-[510px] text-base leading-[1.65] text-[#56565e] sm:text-lg">
-                  We design, build, and launch websites that look great and work for
-                  your business — without the expensive agency price tag.
-                </p>
-
-                {/* Price is simple and immediate, rather than a separate sales card */}
-                <div className="mt-7 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                  <span className="text-base font-medium text-[#5d565b]">Custom websites from</span>
-                  <strong className="text-[2.55rem] font-semibold leading-none tracking-[-0.055em] text-[#17191d] sm:text-[3rem]">
-                    {plans[0].price}
-                  </strong>
-                </div>
-                <p className="mt-2 text-sm text-[#686169]">
-                  One-time build fee. Transparent pricing.
-                </p>
-
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/estimate"
-                    className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#17191d] px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#35353b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191d]"
-                  >
-                    Get my estimate <Arrow />
-                  </Link>
-                  <Link
-                    href="#pricing"
-                    className="group inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full border border-[#d9d5d7] bg-white px-6 py-3.5 text-sm font-semibold text-[#17191d] transition-colors hover:border-[#a94d48] hover:text-[#913f3c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a94d48]"
-                  >
-                    View pricing <Arrow />
-                  </Link>
-                </div>
-
-                <p className="mt-5 text-sm leading-relaxed text-[#656169]">
-                  No obligation. Custom design. Real support.
-                </p>
-              </div>
-            </Reveal>
-
-            {/* Existing portfolio photography — no new images or simulated device frames */}
-            <Reveal>
-              <div className="relative mx-auto w-full max-w-[670px]">
-                <div className="relative isolate grid grid-cols-12 items-start gap-x-3 sm:gap-x-4">
-                  {/* Subtle neutral backing gives the two real projects a unified composition */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-[8%] bottom-[10%] top-[5%] -z-10 rounded-[28px] bg-[#f5f3f4] sm:rounded-[34px]"
-                  />
-
-                  {/* Main project: use the original image directly */}
-                  <Link
-                    href={projects[0].href}
-                    className="group relative z-10 col-span-11 col-start-1 block overflow-hidden rounded-[16px] border border-[#e6e1e3] bg-white shadow-[0_12px_32px_rgba(23,25,29,0.10)] transition-transform duration-300 motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a94d48] sm:col-span-10 sm:rounded-[20px]"
-                  >
-                    <div className="flex items-center justify-between gap-3 px-3.5 py-3 sm:px-5 sm:py-4">
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-[#17191d] sm:text-base">{projects[0].name}</p>
-                        <p className="mt-1 text-xs leading-tight text-[#69656b]">Web design &amp; development</p>
-                      </div>
-                      <Arrow />
-                    </div>
-                    <div className="aspect-[1.5/1] overflow-hidden bg-[#f2f1f2]">
-                      <img
-                        src={projects[0].image}
-                        alt="Apexx Biolabs website designed and developed by Jovavo"
-                        className="h-full w-full object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
-                        fetchPriority="high"
-                      />
-                    </div>
-                  </Link>
-
-                  {/* Secondary real project, staggered rather than embedded inside another frame */}
-                  <Link
-                    href={projects[1].href}
-                    className="group relative z-20 col-span-8 col-start-5 -mt-5 block overflow-hidden rounded-[14px] border border-[#e6e1e3] bg-white shadow-[0_14px_36px_rgba(23,25,29,0.13)] transition-transform duration-300 motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a94d48] sm:col-span-6 sm:col-start-7 sm:-mt-20 sm:rounded-[18px]"
-                  >
-                    <div className="aspect-[1.5/1] overflow-hidden bg-[#f4f1f1]">
-                      <img
-                        src={projects[1].image}
-                        alt="Willow and Tallow e-commerce website designed by Jovavo"
-                        className="h-full w-full object-cover object-center transition-transform duration-500 motion-safe:group-hover:scale-[1.025]"
-                      />
-                    </div>
-                    <div className="flex items-center justify-between gap-2 px-3 py-3 sm:px-4">
-                      <div className="min-w-0">
-                        <p className="truncate text-xs font-semibold text-[#17191d] sm:text-sm">{projects[1].name}</p>
-                        <p className="mt-1 text-[11px] text-[#69656b]">E-commerce design</p>
-                      </div>
-                      <Arrow />
-                    </div>
-                  </Link>
-
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-1 sm:mt-5">
-                  <p className="text-xs font-medium text-[#69656b] sm:text-sm">Websites designed by Jovavo.</p>
-                  <Link href="/work" className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#17191d] transition-colors hover:text-[#a94d48]">
-                    View all work <Arrow />
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICE SUMMARY — directly beneath the hero */}
-      <section aria-label="Our services" className="border-b border-[#e9e6e7] bg-white py-10 sm:py-12">
-        <div className={container}>
-          <h2 className="text-center text-[1.65rem] font-semibold tracking-[-0.04em] sm:text-[2rem]">
-            Website design for every business.
-          </h2>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3 sm:gap-4">
-            {services
-              .filter((service) => service.title !== "Web development")
-              .map((service) => {
-                const Icon = service.icon;
-                return (
-                  <Link
-                    key={service.title}
-                    href={service.href}
-                    className="group flex min-h-[80px] items-center justify-between gap-3 rounded-xl border border-[#e6e0e2] bg-white p-4 transition-colors hover:border-[#c78481] hover:bg-[#fbf7f7] sm:p-5"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Icon size={24} strokeWidth={1.7} aria-hidden="true" className="shrink-0 text-[#a94d48]" />
-                      <span className="text-sm font-semibold sm:text-base">{service.title}</span>
-                    </div>
-                    <Arrow />
-                  </Link>
-                );
-              })}
-          </div>
-        </div>
-      </section>
-
-      {/* TRANSPARENT PRICING */}
-      <section id="pricing" className="scroll-mt-28 bg-[#f7f7f8] py-20 lg:py-28">
+      {/* 2. PRICING — a quick overview, with full details on /pricing */}
+      <section id="pricing" className="scroll-mt-28 border-b border-[#e4eaf0] bg-white py-12 sm:py-16">
         <div className={container}>
           <Reveal>
-            <div className="mx-auto max-w-3xl text-center">
-              <p className="mb-4 text-sm font-semibold text-[#626977]">Simple, transparent pricing</p>
-              <h2 className={sectionTitle}>A website that fits your budget.</h2>
-              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#535963] sm:text-lg">
-                Know your starting price before reaching out. Choose the type of website
-                that fits your business, and we will build a quote around your needs.
-              </p>
-            </div>
-          </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-3 lg:mt-14 lg:gap-6">
-            {plans.map((plan) => (
-              <article
-                key={plan.name}
-                className={`flex h-full flex-col rounded-[24px] border p-6 sm:p-8 ${plan.featured ? "border-[#24272e] bg-[#24272e] text-white shadow-lg" : "border-[#dde0e5] bg-white"}`}
-              >
-                <h3 className="text-xl font-semibold tracking-tight">{plan.name}</h3>
-                <p className={`mt-3 min-h-[72px] text-sm leading-relaxed ${plan.featured ? "text-[#d6d8de]" : "text-[#535963]"}`}>
-                  {plan.description}
+            <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <h2 className={sectionTitle}>Great websites. <span className="text-[#315772]">Fair prices.</span></h2>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#515a65] sm:text-base">
+                  Find the right starting package for your business. One-time design and development fees.
                 </p>
-                <p className={`mt-5 text-sm font-medium ${plan.featured ? "text-[#d6d8de]" : "text-[#626977]"}`}>Starting at</p>
-                <p className="mt-1 text-[3.1rem] font-semibold leading-none tracking-[-0.06em]">{plan.price}</p>
-                <p className={`mt-2 text-sm ${plan.featured ? "text-[#d6d8de]" : "text-[#626977]"}`}>One-time build fee</p>
-                <ul className={`mb-8 mt-7 flex flex-1 flex-col gap-4 border-t pt-7 text-sm ${plan.featured ? "border-white/20 text-[#eef0f3]" : "border-[#e9e6e7] text-[#343940]"}`}>
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5">
-                      <Check /> <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href={plan.href}
-                  className={plan.featured ? "group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-[#a94d48] px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-[#8d3935] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" : secondaryButton}
-                >
-                  Get a free quote <Arrow />
-                </Link>
-              </article>
-            ))}
+              </div>
+              <Link href="/pricing" className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#315772] hover:underline">
+                View full pricing <Arrow />
+              </Link>
+            </header>
+          </Reveal>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {plans.map((plan, index) => {
+              const Icon = plan.icon;
+              const tone = palette[index];
+              return (
+                <article key={plan.name} className={`flex min-w-0 flex-col rounded-[22px] border p-5 sm:p-6 ${tone.border} ${tone.top}`}>
+                  <div className="flex items-center gap-3">
+                    <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl border ${tone.icon}`}>
+                      <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
+                    </span>
+                    <h3 className="text-lg font-semibold tracking-tight">{plan.name}</h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-[#515a65] md:min-h-[64px] xl:min-h-[44px]">{plan.description}</p>
+                  <p className="mt-4 text-xs text-[#596271]">Starting at</p>
+                  <p className={`mt-1 text-[3rem] font-semibold leading-none tracking-[-0.07em] ${tone.accent}`}>{plan.price}</p>
+                  <p className={`mt-4 flex min-h-[48px] items-center rounded-xl border px-3 py-2 text-sm font-semibold ${tone.scope}`}>{plan.scope}</p>
+                  <ul className="mt-4 flex-1 space-y-2.5 pb-5">
+                    {plan.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2 text-sm leading-relaxed text-[#49515b]">
+                        <Check /> <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href="/estimate"
+                    className={`group flex min-h-[46px] items-center justify-between gap-2 rounded-xl border px-4 py-3 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#17191d] ${tone.button}`}
+                  >
+                    Get a Free Estimate <Arrow />
+                  </Link>
+                </article>
+              );
+            })}
           </div>
-          <div className="mt-6 flex flex-col gap-5 rounded-2xl border border-[#dde0e5] bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-            <div>
-              <h3 className="font-semibold">Need something different?</h3>
-              <p className="mt-1 text-sm leading-relaxed text-[#535963]">
-                Website redesigns, custom functionality, marketing, and ongoing support are quoted around your requirements.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/estimate" className={primaryButton}>Calculate my estimate <Arrow /></Link>
-              <Link href="/consultation" className={secondaryButton}>Request a custom quote <Arrow /></Link>
-            </div>
-          </div>
-          <p className="mx-auto mt-5 max-w-4xl text-center text-xs leading-relaxed text-[#535963] sm:text-sm">
-            Starting prices apply to the scope shown. Final pricing is agreed before work begins.
-            Hosting, domains, paid integrations, advertising, and ongoing services may cost extra.
+          <p className="mt-4 text-xs leading-relaxed text-[#62666d]">
+            Hosting, domains, paid third-party services, applicable taxes and ongoing maintenance are separate. Final quotes depend on confirmed scope. <Link href="/pricing" className="font-semibold underline underline-offset-2">See everything included.</Link>
           </p>
         </div>
       </section>
 
-{/* =========================================================
-    SELECTED WORK
-========================================================= */}
-
-<section id="work" className="scroll-mt-28 bg-[#ffffff] px-5 py-16 sm:px-8 md:px-12 md:py-20 lg:px-16">
-  <div className="mx-auto max-w-[1440px]">
-
-    {/* TOP RULE */}
-    <div className="mb-10 h-px w-full bg-[#17191d]/10 md:mb-12" />
-
-    <div className="grid gap-10 lg:grid-cols-[0.58fr_2.42fr] lg:gap-14">
-
-      {/* =====================================================
-          INTRO
-      ===================================================== */}
-
-      <Reveal>
-        <div className="flex h-full flex-col justify-between py-1">
-          <div>
-            <div className="flex items-center gap-3">
-              <p className="text-[8px] font-medium uppercase tracking-[0.28em] text-[#17191d]/70">
-                Selected Work
-              </p>
-
-              <span className="h-px w-8 bg-[#17191d]/20" />
-            </div>
-
-            <h2 className="mt-5 max-w-[260px] font-sans text-[2.35rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#17191d] sm:text-[2.65rem] lg:text-[2.9rem]">
-              Real brands.
-              <br />
-              Real results.
-            </h2>
-
-            <p className="mt-5 max-w-[245px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
-              Selected businesses we&apos;ve partnered with to design,
-              develop, and strengthen their online presence.
-            </p>
-          </div>
-
-          <Link
-            href="/work"
-            className="group mt-8 inline-flex w-fit items-center gap-2.5 text-[8px] font-medium uppercase tracking-[0.22em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d]"
-          >
-            <span className="border-b border-[#17191d]/25 pb-1.5 transition-colors duration-300 group-hover:border-[#17191d]">
-              View All Work
-            </span>
-
-            <ArrowUpRight
-              size={11}
-              strokeWidth={1.3}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </Link>
-        </div>
-      </Reveal>
-
-      {/* =====================================================
-          PROJECTS
-      ===================================================== */}
-
-      <div className="grid gap-8 md:grid-cols-2 md:gap-6">
-
-        {/* ===================================================
-            WILLOW & TALLOW
-        =================================================== */}
-
-        <Reveal>
-          <Link
-            href="/work/willow-and-tallow"
-            className="group block"
-          >
-            {/* IMAGE */}
-
-            <div className="relative aspect-[1.5/1] overflow-hidden bg-[#efedef]">
-              <img
-                src="/images/work/willow-tallow.png"
-                alt="Willow & Tallow website designed by Jovavo"
-                className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.018]"
-              />
-
-              {/* SUBTLE HOVER OVERLAY */}
-              <div className="absolute inset-0 bg-[#17191d]/0 transition-colors duration-500 group-hover:bg-[#17191d]/[0.025]" />
-            </div>
-
-            {/* INFO */}
-
-            <div className="flex items-start justify-between gap-5 pt-4">
-              <div>
-                <h3 className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#17191d]">
-                  Willow &amp; Tallow
-                </h3>
-
-                <p className="mt-1.5 text-[8px] uppercase tracking-[0.16em] text-[#17191d]/70">
-                  E-Commerce · Branding · Web Design
-                </p>
-              </div>
-
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#17191d]/20 text-[#17191d]/65 transition-all duration-300 group-hover:border-[#17191d] group-hover:bg-[#17191d] group-hover:text-white">
-                <ArrowUpRight
-                  size={10}
-                  strokeWidth={1.4}
-                  className="transition-transform duration-300 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]"
-                />
-              </span>
-            </div>
-          </Link>
-        </Reveal>
-
-        {/* ===================================================
-            APEXX BIOLABS
-        =================================================== */}
-
-        <Reveal>
-          <Link
-            href="/work/apexx-biolabs"
-            className="group block"
-          >
-            {/* IMAGE */}
-
-            <div className="relative aspect-[1.5/1] overflow-hidden bg-[#17191d]">
-              <img
-                src="/images/work/apexx-biolabs.png"
-                alt="Apexx Biolabs website designed and developed by Jovavo"
-                className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.018]"
-              />
-
-              {/* SUBTLE HOVER OVERLAY */}
-              <div className="absolute inset-0 bg-[#17191d]/0 transition-colors duration-500 group-hover:bg-[#17191d]/[0.025]" />
-            </div>
-
-            {/* INFO */}
-
-            <div className="flex items-start justify-between gap-5 pt-4">
-              <div>
-                <h3 className="text-[9px] font-medium uppercase tracking-[0.2em] text-[#17191d]">
-                  Apexx Biolabs
-                </h3>
-
-                <p className="mt-1.5 text-[8px] uppercase tracking-[0.16em] text-[#17191d]/70">
-                  Web Design · Development · E-Commerce
-                </p>
-              </div>
-
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#17191d]/20 text-[#17191d]/65 transition-all duration-300 group-hover:border-[#17191d] group-hover:bg-[#17191d] group-hover:text-white">
-                <ArrowUpRight
-                  size={10}
-                  strokeWidth={1.4}
-                  className="transition-transform duration-300 group-hover:translate-x-[1px] group-hover:-translate-y-[1px]"
-                />
-              </span>
-            </div>
-          </Link>
-        </Reveal>
-      </div>
-    </div>
-  </div>
-</section>
-
-{/* =========================================================
-    WHAT WE DO
-========================================================= */}
-
-<section id="services" className="scroll-mt-28 bg-[#ffffff] px-5 pb-20 pt-6 sm:px-8 md:px-12 md:pb-24 lg:px-16">
-  <div className="mx-auto max-w-[1440px]">
-
-    {/* =====================================================
-        SECTION HEADER
-    ===================================================== */}
-
-    <Reveal>
-      <div className="flex items-center gap-5 border-t border-[#17191d]/10 pt-7">
-        <p className="shrink-0 text-[8px] font-medium uppercase tracking-[0.3em] text-[#17191d]/70">
-          What We Do
-        </p>
-
-        <div className="h-px flex-1 bg-[#17191d]/10" />
-
-        <Link
-          href="/services"
-          className="group hidden shrink-0 items-center gap-2 text-[8px] font-medium uppercase tracking-[0.22em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d] sm:flex"
-        >
-          Explore Services
-
-          <ArrowUpRight
-            size={10}
-            strokeWidth={1.3}
-            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </Link>
-      </div>
-    </Reveal>
-
-    {/* =====================================================
-        INTRO
-    ===================================================== */}
-
-    <Reveal>
-      <div className="mt-10 grid gap-6 md:grid-cols-[1.1fr_0.9fr] md:items-end">
-        <div>
-          <h2 className="max-w-[570px] font-sans text-[2.4rem] font-semibold leading-[1.08] tracking-[-0.04em] text-[#17191d] sm:text-[2.75rem] md:text-[3.05rem]">
-            Built for the way
-            <br />
-            business moves today.
-          </h2>
-        </div>
-
-        <div className="md:flex md:justify-end">
-          <p className="max-w-[430px] text-[13px] font-normal leading-[1.75] text-[#17191d]/70">
-            Design, technology, and digital strategy brought together
-            to create a stronger, smarter online presence.
-          </p>
-        </div>
-      </div>
-    </Reveal>
-
-    {/* =====================================================
-        SERVICES
-    ===================================================== */}
-
-    <div className="mt-14 grid md:grid-cols-2 lg:grid-cols-4">
-
-      {/* ===================================================
-          WEB DESIGN
-      =================================================== */}
-
-      <Reveal>
-        <Link
-          href="/services#website-design"
-          className="group block border-b border-[#17191d]/10 py-9 md:border-b-0 md:border-r md:px-5 md:first:pl-0 lg:py-0"
-        >
-          {/* COPY */}
-
-          <div className="min-h-[140px]">
-            <h3 className="font-sans text-[1.75rem] font-semibold leading-none tracking-[-0.035em] text-[#17191d] transition-transform duration-500 ease-out group-hover:translate-x-1">
-              Web Design
-            </h3>
-
-            <p className="mt-4 max-w-[230px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
-              Distinctive websites built to make your business feel
-              polished, memorable, and easy to trust.
-            </p>
-          </div>
-
-          {/* IMAGE */}
-
-          <div className="relative mt-6 h-[330px] overflow-hidden rounded-[18px] bg-[#efedef] lg:h-[350px] xl:h-[370px]">
-            <img
-              src="/images/services/web-design.jpg"
-              alt="Custom web design by Jovavo"
-              className="h-full w-full object-contain object-center transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-
-            {/* HOVER TINT */}
-
-            <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
-
-            {/* HOVER CTA */}
-
-            <div className="absolute inset-x-0 bottom-0 translate-y-4 bg-gradient-to-t from-black/75 via-black/20 to-transparent px-5 pb-5 pt-20 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-              <div className="flex items-center justify-between">
-                <span className="text-[8px] font-medium uppercase tracking-[0.22em] text-white">
-                  Explore Web Design
-                </span>
-
-                <ArrowUpRight
-                  size={12}
-                  strokeWidth={1.3}
-                  className="text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* LABEL */}
-
-          <div className="mt-4 flex items-center justify-between gap-4">
-            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#17191d]/70">
-              Design · UX · Mobile
-            </p>
-
-            <ArrowUpRight
-              size={10}
-              strokeWidth={1.2}
-              className="shrink-0 translate-y-1 text-[#17191d]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#17191d]/70"
-            />
-          </div>
-        </Link>
-      </Reveal>
-
-      {/* ===================================================
-          E-COMMERCE
-      =================================================== */}
-
-      <Reveal>
-        <Link
-          href="/services#web-development"
-          className="group block border-b border-[#17191d]/10 py-9 md:border-b-0 md:px-5 lg:border-r lg:py-0"
-        >
-          {/* COPY */}
-
-          <div className="min-h-[140px]">
-            <h3 className="font-sans text-[1.75rem] font-semibold leading-none tracking-[-0.035em] text-[#17191d] transition-transform duration-500 ease-out group-hover:translate-x-1">
-              E-Commerce
-            </h3>
-
-            <p className="mt-4 max-w-[230px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
-              Refined online stores designed to make shopping effortless
-              and give your business room to grow.
-            </p>
-          </div>
-
-          {/* IMAGE */}
-
-          <div className="relative mt-6 h-[330px] overflow-hidden rounded-[18px] bg-[#efedef] lg:h-[350px] xl:h-[370px]">
-            <img
-              src="/images/services/ecommerce.jpg"
-              alt="E-commerce website design by Jovavo"
-              className="h-full w-full object-contain object-center transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-
-            {/* HOVER TINT */}
-
-            <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
-
-            {/* HOVER CTA */}
-
-            <div className="absolute inset-x-0 bottom-0 translate-y-4 bg-gradient-to-t from-black/75 via-black/20 to-transparent px-5 pb-5 pt-20 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-              <div className="flex items-center justify-between">
-                <span className="text-[8px] font-medium uppercase tracking-[0.22em] text-white">
-                  Explore E-Commerce
-                </span>
-
-                <ArrowUpRight
-                  size={12}
-                  strokeWidth={1.3}
-                  className="text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* LABEL */}
-
-          <div className="mt-4 flex items-center justify-between gap-4">
-            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#17191d]/70">
-              Storefront · Checkout · Commerce
-            </p>
-
-            <ArrowUpRight
-              size={10}
-              strokeWidth={1.2}
-              className="shrink-0 translate-y-1 text-[#17191d]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#17191d]/70"
-            />
-          </div>
-        </Link>
-      </Reveal>
-
-      {/* ===================================================
-          DEVELOPMENT
-      =================================================== */}
-
-      <Reveal>
-        <Link
-          href="/services#web-development"
-          className="group block border-b border-[#17191d]/10 py-9 md:border-b-0 md:border-r md:px-5 lg:py-0"
-        >
-          {/* COPY */}
-
-          <div className="min-h-[140px]">
-            <h3 className="font-sans text-[1.75rem] font-semibold leading-none tracking-[-0.035em] text-[#17191d] transition-transform duration-500 ease-out group-hover:translate-x-1">
-              Development
-            </h3>
-
-            <p className="mt-4 max-w-[230px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
-              Custom systems and functionality built around the way
-              your business actually operates.
-            </p>
-          </div>
-
-          {/* IMAGE */}
-
-          <div className="relative mt-6 h-[330px] overflow-hidden rounded-[18px] bg-[#efedef] lg:h-[350px] xl:h-[370px]">
-            <img
-              src="/images/services/development.jpg"
-              alt="Custom web development by Jovavo"
-              className="h-full w-full object-contain object-center transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-
-            {/* HOVER TINT */}
-
-            <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
-
-            {/* HOVER CTA */}
-
-            <div className="absolute inset-x-0 bottom-0 translate-y-4 bg-gradient-to-t from-black/75 via-black/20 to-transparent px-5 pb-5 pt-20 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-              <div className="flex items-center justify-between">
-                <span className="text-[8px] font-medium uppercase tracking-[0.22em] text-white">
-                  Explore Development
-                </span>
-
-                <ArrowUpRight
-                  size={12}
-                  strokeWidth={1.3}
-                  className="text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* LABEL */}
-
-          <div className="mt-4 flex items-center justify-between gap-4">
-            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#17191d]/70">
-              Systems · Automation · Integrations
-            </p>
-
-            <ArrowUpRight
-              size={10}
-              strokeWidth={1.2}
-              className="shrink-0 translate-y-1 text-[#17191d]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#17191d]/70"
-            />
-          </div>
-        </Link>
-      </Reveal>
-
-      {/* ===================================================
-          DIGITAL GROWTH
-      =================================================== */}
-
-      <Reveal>
-        <Link
-          href="/services#digital-growth"
-          className="group block py-9 md:px-5 md:last:pr-0 lg:py-0"
-        >
-          {/* COPY */}
-
-          <div className="min-h-[140px]">
-            <h3 className="font-sans text-[1.75rem] font-semibold leading-none tracking-[-0.035em] text-[#17191d] transition-transform duration-500 ease-out group-hover:translate-x-1">
-              Digital Growth
-            </h3>
-
-            <p className="mt-4 max-w-[230px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
-              Search and advertising strategies built to turn visibility
-              into measurable business growth.
-            </p>
-          </div>
-
-          {/* IMAGE */}
-
-          <div className="relative mt-6 h-[330px] overflow-hidden rounded-[18px] bg-[#efedef] lg:h-[350px] xl:h-[370px]">
-            <img
-              src="/images/services/digital-growth.jpg"
-              alt="Digital marketing and growth by Jovavo"
-              className="h-full w-full object-contain object-center transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-
-            {/* HOVER TINT */}
-
-            <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
-
-            {/* HOVER CTA */}
-
-            <div className="absolute inset-x-0 bottom-0 translate-y-4 bg-gradient-to-t from-black/75 via-black/20 to-transparent px-5 pb-5 pt-20 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-              <div className="flex items-center justify-between">
-                <span className="text-[8px] font-medium uppercase tracking-[0.22em] text-white">
-                  Explore Growth
-                </span>
-
-                <ArrowUpRight
-                  size={12}
-                  strokeWidth={1.3}
-                  className="text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* LABEL */}
-
-          <div className="mt-4 flex items-center justify-between gap-4">
-            <p className="text-[7px] font-medium uppercase tracking-[0.2em] text-[#17191d]/70">
-              SEO · Google Ads · Meta Ads
-            </p>
-
-            <ArrowUpRight
-              size={10}
-              strokeWidth={1.2}
-              className="shrink-0 translate-y-1 text-[#17191d]/0 transition-all duration-300 group-hover:translate-y-0 group-hover:text-[#17191d]/70"
-            />
-          </div>
-        </Link>
-      </Reveal>
-    </div>
-
-    {/* =====================================================
-        MOBILE SERVICES LINK
-    ===================================================== */}
-
-    <div className="mt-8 sm:hidden">
-      <Link
-        href="/services"
-        className="group inline-flex items-center gap-2 text-[8px] font-medium uppercase tracking-[0.22em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d]"
-      >
-        Explore Services
-
-        <ArrowUpRight
-          size={10}
-          strokeWidth={1.3}
-          className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        />
-      </Link>
-    </div>
-
-  </div>
-</section>
-
-      {/* WHY JOVAVO / DONE FOR YOU */}
-      <section id="why-jovavo" className="scroll-mt-28 py-20 lg:py-28">
+      {/* 3. SERVICES — four concise offerings, no duplicate service gallery */}
+      <section id="services" className="scroll-mt-28 bg-[#f8fbfc] py-12 sm:py-16">
         <div className={container}>
-          <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+          <Reveal>
+            <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+              <div>
+                <h2 className={sectionTitle}>What we do.</h2>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#515a65] sm:text-base">
+                  Everything your business needs to build and improve its online presence.
+                </p>
+              </div>
+              <Link href="/services" className="group inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#315772] hover:underline">
+                Explore services <Arrow />
+              </Link>
+            </header>
+          </Reveal>
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map((service, index) => {
+              const Icon = service.icon;
+              const tone = palette[index % palette.length];
+              return (
+                <Link key={service.title} href={service.href} className="group flex h-full flex-col rounded-[18px] border border-[#dce7eb] bg-white p-5 transition hover:-translate-y-0.5 hover:border-[#a8c6d6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315772]">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl border ${tone.scope}`}>
+                      <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
+                    </span>
+                    <span className="text-[#315772]"><Arrow /></span>
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold tracking-tight">{service.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#515a65]">{service.description}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. WHY JOVAVO AND PROCESS — one section instead of three overlapping stories */}
+      <section id="why-jovavo" className="scroll-mt-28 bg-white py-12 sm:py-16">
+        <div className={container}>
+          <div className="grid items-start gap-8 lg:grid-cols-[1fr_1fr] lg:gap-14">
             <Reveal>
               <div>
-                <p className="mb-4 text-sm font-semibold text-[#626977]">Why Jovavo?</p>
-                <h2 className={sectionTitle}>You run your business. We build your website.</h2>
-                <p className="mt-5 text-base leading-relaxed text-[#535963] sm:text-lg">
-                  Website builders are useful if you want to do everything yourself.
-                  But you should not have to become a designer or developer just to
-                  get your business online.
+                <h2 className={sectionTitle}>You run your business.<span className="block text-[#315772]">We build your website.</span></h2>
+                <p className="mt-4 max-w-[520px] text-base leading-relaxed text-[#515a65]">
+                  Website builders are great if you want to do it yourself. Jovavo is for businesses that want a professional website without having to become their own designer or developer.
                 </p>
-                <Link href="/consultation" className={`${primaryButton} mt-7`}>Talk about your website <Arrow /></Link>
+                <Link href="/estimate" className={`${primaryButton} mt-5`}>
+                  Find my website package <Arrow />
+                </Link>
               </div>
             </Reveal>
-            <div className="divide-y divide-[#e6e8eb] rounded-[24px] border border-[#e0e2e6] bg-[#f8f9fa] px-6 sm:px-8">
-              {advantages.map((advantage) => {
-                const Icon = advantage.icon;
+            <div className="divide-y divide-[#e3ecee] rounded-[20px] border border-[#dce7eb] bg-gradient-to-br from-[#f0f7fb] via-white to-[#edf8f3] px-5 sm:px-6">
+              {advantages.map((item, index) => {
+                const Icon = item.icon;
+                const tone = palette[index];
                 return (
-                  <div key={advantage.title} className="flex items-start gap-4 py-7">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f5e4e4] text-[#913f3c]"><Icon size={23} strokeWidth={1.7} aria-hidden="true" /></div>
+                  <div key={item.title} className="flex items-start gap-4 py-5">
+                    <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl border ${tone.icon}`}><Icon size={20} strokeWidth={1.7} aria-hidden="true" /></span>
                     <div>
-                      <h3 className="text-lg font-semibold tracking-tight">{advantage.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#535963]">{advantage.description}</p>
+                      <h3 className="font-semibold tracking-tight">{item.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-[#515a65]">{item.description}</p>
                     </div>
                   </div>
                 );
@@ -1083,1422 +385,63 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="mt-12 overflow-hidden rounded-[22px] border border-[#e0e2e6]">
-            <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm">
-              <caption className="p-5 text-left text-lg font-semibold sm:px-7">Build it yourself or have it built for you?</caption>
-              <thead className="border-y border-[#e0e2e6] bg-[#f7f7f8]">
-                <tr>
-                  <th scope="col" className="w-[34%] p-3 font-semibold sm:p-5">What you get</th>
-                  <th scope="col" className="p-3 font-semibold sm:p-5">DIY website builder</th>
-                  <th scope="col" className="bg-[#f5e4e4] p-3 font-semibold sm:p-5">Jovavo</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#e9e6e7]">
-                {[
-                  ["Design", "Customize it yourself", "Designed for your business"],
-                  ["Development & setup", "You configure it", "We handle the build"],
-                  ["Time commitment", "Your time and effort", "We do the technical work"],
-                  ["Launch", "You test and publish", "We help you go live"],
-                ].map(([feature, diy, jovavo]) => (
-                  <tr key={feature}>
-                    <th scope="row" className="p-3 font-medium sm:p-5">{feature}</th>
-                    <td className="p-3 text-[#535963] sm:p-5">{diy}</td>
-                    <td className="bg-[#fdf7f7] p-3 font-medium sm:p-5">{jovavo}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div id="process" className="mt-9 scroll-mt-28 border-t border-[#dce7eb] pt-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="text-xl font-semibold tracking-tight">How it works</h3>
+              <Link href="/process" className="group inline-flex items-center gap-2 text-sm font-semibold text-[#315772] hover:underline">
+                Our full process <Arrow />
+              </Link>
+            </div>
+            <ol className="mt-4 grid gap-3 md:grid-cols-3">
+              {[
+                { title: "Tell us what you need", text: "Answer a few questions and get an estimated starting price." },
+                { title: "We design and build", text: "We confirm the scope, then create a website around your business." },
+                { title: "Launch your website", text: "Review your site, make agreed revisions and get online." },
+              ].map((step, index) => (
+                <li key={step.title} className="flex items-start gap-3 rounded-xl border border-[#e1e9ed] p-4">
+                  <span className={`flex size-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold ${palette[index].scope}`}>{index + 1}</span>
+                  <div>
+                    <h4 className="text-sm font-semibold">{step.title}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-[#515a65]">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
 
-{/* =========================================================
-    OUR PROCESS
-========================================================= */}
-
-<section className="relative overflow-hidden bg-[#ffffff] px-5 pb-20 sm:px-8 md:px-12 lg:px-16">
-  <div className="mx-auto max-w-[1440px]">
-
-    {/* =====================================================
-        SECTION HEADER
-    ===================================================== */}
-
-    <Reveal>
-      <div className="flex items-center gap-5 border-t border-[#17191d]/10 pt-7">
-        <p className="shrink-0 text-[8px] font-medium uppercase tracking-[0.32em] text-[#17191d]/70">
-          Our Process
-        </p>
-
-        <div className="h-px flex-1 bg-[#17191d]/10" />
-
-        <Link
-          href="/process"
-          className="group hidden shrink-0 items-center gap-3 text-[8px] font-medium uppercase tracking-[0.28em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d] sm:flex"
-        >
-          About Our Process
-
-          <ArrowUpRight
-            size={11}
-            strokeWidth={1.2}
-            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </Link>
-      </div>
-    </Reveal>
-
-    {/* =====================================================
-        DESKTOP
-    ===================================================== */}
-
-    <div className="relative mt-7 hidden min-h-[720px] lg:block">
-
-      {/* ===================================================
-          LEFT INTRO
-      =================================================== */}
-
-      <Reveal>
-        <div className="absolute left-0 top-[175px] z-10 w-[42%]">
-
-          <h2 className="max-w-[520px] font-sans text-[3.8rem] font-semibold leading-[1.02] tracking-[-0.055em] text-[#17191d] xl:text-[4.4rem] 2xl:text-[4.7rem]">
-            From idea
-            <br />
-
-            <span className="italic">
-              to impact.
-            </span>
-          </h2>
-
-          <div className="mt-14 h-px w-[58px] bg-[#17191d]/50" />
-
-          <p className="mt-7 max-w-[390px] text-[13px] font-normal leading-[1.8] text-[#17191d]/70 xl:text-[14px]">
-            A clear process built around
-            <br />
-            your business — from understanding
-            <br />
-            the goal to launching the final product.
-          </p>
-
-        </div>
-      </Reveal>
-
-      {/* ===================================================
-          TIMELINE AREA
-      =================================================== */}
-
-      <div className="absolute bottom-0 right-0 top-0 w-[61%]">
-
-        {/* =================================================
-            SVG CURVE + NODES
-
-            SVG coordinates:
-            01 = 225, 70
-            02 = 390, 205
-            03 = 225, 325
-            04 = 395, 445
-            05 = 225, 555
-            06 = 475, 675
-        ================================================= */}
-
-        <svg
-          viewBox="0 0 760 740"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          aria-hidden="true"
-        >
-          {/* MAIN FLOWING LINE */}
-
-          <path
-            d="
-              M 225 70
-
-              C 220 125,
-                235 155,
-                315 178
-
-              C 350 188,
-                375 193,
-                390 205
-
-              C 430 235,
-                430 270,
-                365 290
-
-              C 315 305,
-                265 305,
-                225 325
-
-              C 200 345,
-                205 380,
-                260 400
-
-              C 310 418,
-                360 420,
-                395 445
-
-              C 425 470,
-                420 505,
-                350 525
-
-              C 300 540,
-                255 540,
-                225 555
-
-              C 195 575,
-                215 610,
-                290 625
-
-              C 365 640,
-                435 645,
-                475 675
-            "
-            fill="none"
-            stroke="rgba(23,25,29,0.27)"
-            strokeWidth="1"
-            vectorEffect="non-scaling-stroke"
-          />
-
-          {/* =================================================
-              NODE HALOS
-          ================================================= */}
-
-          {[
-            [225, 70],
-            [390, 205],
-            [225, 325],
-            [395, 445],
-            [225, 555],
-            [475, 675],
-          ].map(([cx, cy], index) => (
-            <g key={index}>
-
-              <circle
-                cx={cx}
-                cy={cy}
-                r="13"
-                fill="#ffffff"
-                stroke="rgba(23,25,29,0.08)"
-                strokeWidth="1"
-              />
-
-              <circle
-                cx={cx}
-                cy={cy}
-                r="8"
-                fill="#ffffff"
-                stroke="rgba(23,25,29,0.25)"
-                strokeWidth="1"
-              />
-
-              <circle
-                cx={cx}
-                cy={cy}
-                r="4.5"
-                fill="#17191d"
-              />
-
-            </g>
-          ))}
-        </svg>
-
-        {/* =================================================
-            01 — DISCOVER
-        ================================================= */}
-
-        <Reveal>
-          <div className="group absolute left-[5%] top-[12px]">
-
-            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
-              01
-            </span>
-
-            <div className="absolute left-[178px] top-[45px] flex items-start">
-
-              <div className="mt-[7px] h-px w-[62px] bg-[#17191d]/35" />
-
-              <div className="ml-4 w-[190px]">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
-                  Discover
-                </p>
-
-                <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
-                  Understand the business,
-                  <br />
-                  goals, and audience.
-                </p>
-              </div>
-
-            </div>
-          </div>
-        </Reveal>
-
-        {/* =================================================
-            02 — STRUCTURE
-        ================================================= */}
-
-        <Reveal>
-          <div className="group absolute left-[48%] top-[145px]">
-
-            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
-              02
-            </span>
-
-            <div className="absolute left-[176px] top-[44px] w-[210px]">
-
-              <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
-                Structure
-              </p>
-
-              <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
-                Define the pages, content,
-                <br />
-                and customer journey.
-              </p>
-
-            </div>
-          </div>
-        </Reveal>
-
-        {/* =================================================
-            03 — DESIGN
-        ================================================= */}
-
-        <Reveal>
-          <div className="group absolute left-[5%] top-[265px]">
-
-            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
-              03
-            </span>
-
-            <div className="absolute left-[178px] top-[45px] flex items-start">
-
-              <div className="mt-[7px] h-px w-[62px] bg-[#17191d]/35" />
-
-              <div className="ml-4 w-[190px]">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
-                  Design
-                </p>
-
-                <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
-                  Create the visual direction
-                  <br />
-                  and user experience.
-                </p>
-              </div>
-
-            </div>
-          </div>
-        </Reveal>
-
-        {/* =================================================
-            04 — DEVELOP
-        ================================================= */}
-
-        <Reveal>
-          <div className="group absolute left-[49%] top-[385px]">
-
-            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
-              04
-            </span>
-
-            <div className="absolute left-[176px] top-[44px] w-[210px]">
-
-              <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
-                Develop
-              </p>
-
-              <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
-                Build the website and
-                <br />
-                custom functionality.
-              </p>
-
-            </div>
-          </div>
-        </Reveal>
-
-        {/* =================================================
-            05 — LAUNCH
-        ================================================= */}
-
-        <Reveal>
-          <div className="group absolute left-[5%] top-[495px]">
-
-            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
-              05
-            </span>
-
-            <div className="absolute left-[178px] top-[45px] flex items-start">
-
-              <div className="mt-[7px] h-px w-[62px] bg-[#17191d]/35" />
-
-              <div className="ml-4 w-[180px]">
-                <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
-                  Launch
-                </p>
-
-                <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
-                  Test, refine, optimize,
-                  <br />
-                  and go live.
-                </p>
-              </div>
-
-            </div>
-          </div>
-        </Reveal>
-
-        {/* =================================================
-            06 — SUPPORT
-        ================================================= */}
-
-        <Reveal>
-          <div className="group absolute left-[58%] top-[610px]">
-
-            <span className="block font-sans text-[6.8rem] font-normal leading-none tracking-[-0.07em] text-[#d6bfc1]/75 transition-colors duration-500 group-hover:text-[#b46a65]">
-              06
-            </span>
-
-            <div className="absolute left-[176px] top-[43px] w-[205px]">
-
-              <p className="text-[8px] font-semibold uppercase tracking-[0.35em] text-[#17191d]">
-                Support
-              </p>
-
-              <p className="mt-3 text-[11px] font-normal leading-[1.65] text-[#17191d]/70">
-                Improve and evolve
-                <br />
-                as your business grows.
-              </p>
-
-            </div>
-          </div>
-        </Reveal>
-
-      </div>
-    </div>
-
-    {/* =====================================================
-        TABLET + MOBILE
-    ===================================================== */}
-
-    <div className="mt-12 lg:hidden">
-
-      {/* INTRO */}
-
-      <Reveal>
-        <div>
-
-          <h2 className="font-sans text-[3.25rem] font-semibold leading-[1.06] tracking-[-0.05em] text-[#17191d] sm:text-[4.2rem]">
-            From idea
-            <br />
-
-            <span className="italic">
-              to impact.
-            </span>
-          </h2>
-
-          <div className="mt-9 h-px w-12 bg-[#17191d]/45" />
-
-          <p className="mt-6 max-w-[390px] text-[11.5px] font-normal leading-[1.75] text-[#17191d]/70">
-            A clear process built around your business — from understanding
-            the goal to launching the final product.
-          </p>
-
-        </div>
-      </Reveal>
-
-      {/* ===================================================
-          MOBILE FLOW
-      =================================================== */}
-
-      <div className="relative mt-14">
-
-        {/* CURVED / VERTICAL LINE */}
-
-        <svg
-          viewBox="0 0 80 760"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute bottom-0 left-0 top-0 h-full w-[55px]"
-          aria-hidden="true"
-        >
-          <path
-            d="
-              M 27 25
-              C 50 85, 50 120, 27 150
-              C 4 185, 4 225, 27 260
-              C 50 295, 50 335, 27 370
-              C 4 405, 4 445, 27 480
-              C 50 515, 50 555, 27 590
-              C 4 625, 4 675, 27 720
-            "
-            fill="none"
-            stroke="rgba(23,25,29,0.18)"
-            strokeWidth="1"
-            vectorEffect="non-scaling-stroke"
-          />
-        </svg>
-
-        {[
-          {
-            number: "01",
-            title: "Discover",
-            description:
-              "Understand the business, goals, and audience.",
-          },
-          {
-            number: "02",
-            title: "Structure",
-            description:
-              "Define the pages, content, and customer journey.",
-          },
-          {
-            number: "03",
-            title: "Design",
-            description:
-              "Create the visual direction and user experience.",
-          },
-          {
-            number: "04",
-            title: "Develop",
-            description:
-              "Build the website and custom functionality.",
-          },
-          {
-            number: "05",
-            title: "Launch",
-            description:
-              "Test, refine, optimize, and go live.",
-          },
-          {
-            number: "06",
-            title: "Support",
-            description:
-              "Improve and evolve as your business grows.",
-          },
-        ].map((step) => (
-          <Reveal key={step.number}>
-
-            <div className="group relative flex min-h-[128px] items-center">
-
-              {/* NODE */}
-
-              <div className="relative z-10 flex w-[55px] shrink-0 justify-center">
-
-                <span className="flex h-[19px] w-[19px] items-center justify-center rounded-full border border-[#17191d]/20 bg-[#ffffff] shadow-[0_0_0_5px_rgba(23,25,29,0.025)]">
-
-                  <span className="h-[6px] w-[6px] rounded-full bg-[#17191d] transition-transform duration-500 group-hover:scale-[1.4]" />
-
-                </span>
-
-              </div>
-
-              {/* NUMBER */}
-
-              <span className="w-[90px] shrink-0 font-sans text-[4.3rem] font-normal leading-none tracking-[-0.06em] text-[#d6bfc1]/70 sm:w-[115px] sm:text-[5rem]">
-                {step.number}
-              </span>
-
-              {/* TEXT */}
-
-              <div className="border-l border-[#17191d]/10 pl-5 sm:pl-7">
-
-                <p className="text-[7.5px] font-semibold uppercase tracking-[0.32em] text-[#17191d]">
-                  {step.title}
-                </p>
-
-                <p className="mt-2 max-w-[230px] text-[10.5px] font-normal leading-[1.65] text-[#17191d]/70">
-                  {step.description}
-                </p>
-
-              </div>
-
-            </div>
-
-          </Reveal>
-        ))}
-
-      </div>
-
-      {/* MOBILE LINK */}
-
-      <Reveal>
-        <Link
-          href="/process"
-          className="group mt-8 inline-flex items-center gap-3 text-[8px] font-medium uppercase tracking-[0.25em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d]"
-        >
-          About Our Process
-
-          <ArrowUpRight
-            size={10}
-            strokeWidth={1.3}
-            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </Link>
-      </Reveal>
-
-    </div>
-
-  </div>
-</section>
-
-{/* =========================================================
-    LEAD GENERATION — START HERE
-========================================================= */}
-
-<section className="bg-[#ffffff] px-5 pb-20 sm:px-8 md:px-12 md:pb-24 lg:px-16">
-  <div className="mx-auto max-w-[1440px]">
-
-    {/* =====================================================
-        HEADER
-    ===================================================== */}
-
-    <Reveal>
-      <div className="grid gap-8 border-t border-[#17191d]/10 pt-9 md:grid-cols-[1.05fr_0.95fr] md:items-end md:gap-16">
-
-        {/* LEFT */}
-        <div>
-          <div className="flex items-center gap-5">
-            <p className="shrink-0 text-[8px] font-medium uppercase tracking-[0.28em] text-[#17191d]/70">
-              Start Here
-            </p>
-
-            <div className="h-px w-[120px] bg-[#17191d]/10" />
-          </div>
-
-          <h2 className="mt-6 max-w-[560px] font-sans text-[2.75rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#17191d] sm:text-[3.25rem] md:text-[3rem] lg:text-[4rem]">
-            Not sure what
-            <br />
-            you need yet?
-          </h2>
-        </div>
-
-        {/* RIGHT */}
-        <div className="md:pb-3">
-          <p className="max-w-[500px] text-[13px] font-normal leading-[1.8] text-[#17191d]/70 sm:text-[13px]">
-            You don&apos;t need to have everything figured out before
-            reaching out. Tell us where your business is now, and
-            we&apos;ll help you identify the right next step.
-          </p>
-        </div>
-      </div>
-    </Reveal>
-
-
-    {/* =====================================================
-        OPTION CARDS
-    ===================================================== */}
-
-    <div className="mt-10 grid gap-5 md:grid-cols-3">
-
-      {/* ===================================================
-          01 — WEBSITE
-      =================================================== */}
-
-      <Reveal>
-        <Link
-          href="/consultation?project=website"
-          className="group flex h-full flex-col overflow-hidden rounded-[12px] bg-[#faf8f8] shadow-[0_10px_30px_rgba(23,25,29,0.045)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(23,25,29,0.075)]"
-        >
-
-          {/* IMAGE */}
-          <div className="relative h-[190px] w-full shrink-0 overflow-hidden sm:h-[205px] lg:h-[220px]">
-            <img
-              src="/images/start-website.png"
-              alt="Website planning and wireframe sketches"
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-            />
-          </div>
-
-          {/* CONTENT */}
-          <div className="flex min-h-[255px] flex-1 flex-col px-7 pb-7 pt-6 sm:px-8">
-
-            <span className="text-[8px] font-medium tracking-[0.2em] text-[#17191d]/70">
-              01
-            </span>
-
-            <h3 className="mt-4 font-sans text-[1.8rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#17191d] sm:text-[1.95rem]">
-              I need a website.
-            </h3>
-
-            <p className="mt-4 max-w-[320px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
-              Starting from scratch or ready to replace a site that
-              no longer represents your business.
-            </p>
-
-            <div className="mt-auto flex items-center gap-3 pt-8 text-[8px] font-medium uppercase tracking-[0.2em] text-[#17191d]/65">
-              Tell Us About It
-
-              <ArrowUpRight
-                size={12}
-                strokeWidth={1.3}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </div>
-          </div>
-        </Link>
-      </Reveal>
-
-
-      {/* ===================================================
-          02 — REDESIGN
-      =================================================== */}
-
-      <Reveal>
-        <Link
-          href="/consultation?project=redesign"
-          className="group flex h-full flex-col overflow-hidden rounded-[12px] bg-[#faf8f8] shadow-[0_10px_30px_rgba(23,25,29,0.045)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(23,25,29,0.075)]"
-        >
-
-          {/* IMAGE */}
-          <div className="relative h-[190px] w-full shrink-0 overflow-hidden sm:h-[205px] lg:h-[220px]">
-            <img
-              src="/images/start-redesign.png"
-              alt="Website redesign displayed on a laptop"
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-            />
-          </div>
-
-          {/* CONTENT */}
-          <div className="flex min-h-[255px] flex-1 flex-col px-7 pb-7 pt-6 sm:px-8">
-
-            <span className="text-[8px] font-medium tracking-[0.2em] text-[#17191d]/70">
-              02
-            </span>
-
-            <h3 className="mt-4 font-sans text-[1.8rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#17191d] sm:text-[1.95rem]">
-              My website needs work.
-            </h3>
-
-            <p className="mt-4 max-w-[330px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
-              Improve the design, mobile experience, functionality,
-              speed, or overall direction of your existing site.
-            </p>
-
-            <div className="mt-auto flex items-center gap-3 pt-8 text-[8px] font-medium uppercase tracking-[0.2em] text-[#17191d]/65">
-              Explore a Redesign
-
-              <ArrowUpRight
-                size={12}
-                strokeWidth={1.3}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </div>
-          </div>
-        </Link>
-      </Reveal>
-
-
-      {/* ===================================================
-          03 — GROWTH
-      =================================================== */}
-
-      <Reveal>
-        <Link
-          href="/consultation?project=growth"
-          className="group flex h-full flex-col overflow-hidden rounded-[12px] bg-[#faf8f8] shadow-[0_10px_30px_rgba(23,25,29,0.045)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_45px_rgba(23,25,29,0.075)]"
-        >
-
-          {/* IMAGE */}
-          <div className="relative h-[190px] w-full shrink-0 overflow-hidden sm:h-[205px] lg:h-[220px]">
-            <img
-              src="/images/start-growth.png"
-              alt="Digital marketing and website growth analytics"
-              className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-            />
-          </div>
-
-          {/* CONTENT */}
-          <div className="flex min-h-[255px] flex-1 flex-col px-7 pb-7 pt-6 sm:px-8">
-
-            <span className="text-[8px] font-medium tracking-[0.2em] text-[#17191d]/70">
-              03
-            </span>
-
-            <h3 className="mt-4 font-sans text-[1.8rem] font-semibold leading-[1.05] tracking-[-0.03em] text-[#17191d] sm:text-[1.95rem]">
-              I want more customers.
-            </h3>
-
-            <p className="mt-4 max-w-[330px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
-              Build visibility through search, Google Ads, Meta Ads,
-              analytics, and a stronger digital strategy.
-            </p>
-
-            <div className="mt-auto flex items-center gap-3 pt-8 text-[8px] font-medium uppercase tracking-[0.2em] text-[#17191d]/65">
-              Talk About Growth
-
-              <ArrowUpRight
-                size={12}
-                strokeWidth={1.3}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </div>
-          </div>
-        </Link>
-      </Reveal>
-    </div>
-
-
-    {/* =====================================================
-        BOTTOM CTA
-    ===================================================== */}
-
-    <Reveal>
-      <div className="mt-9 flex flex-col gap-6 border-t border-[#17191d]/10 pt-7 sm:flex-row sm:items-center sm:justify-between">
-
-        <p className="max-w-[520px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70">
-          Still unsure? Send us your current website or tell us about
-          your business and we&apos;ll point you in the right direction.
-        </p>
-
-        <Link
-          href="/consultation"
-          className="group inline-flex w-fit shrink-0 items-center gap-5 rounded-full bg-[#17191d] px-7 py-4 text-[8px] font-medium uppercase tracking-[0.2em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#3b4048] sm:px-8"
-        >
-          Get a Free Recommendation
-
-          <ArrowUpRight
-            size={12}
-            strokeWidth={1.3}
-            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </Link>
-      </div>
-    </Reveal>
-  </div>
-</section>
-
-{/* =========================================================
-    WORKING WITH JOVAVO
-========================================================= */}
-
-<section className="bg-[#ffffff] px-5 py-16 sm:px-8 md:px-12 md:py-20 lg:px-16">
-  <div className="mx-auto max-w-[1440px]">
-
-    {/* =====================================================
-        TOP — INTRO + FEATURE IMAGE
-    ===================================================== */}
-
-    <Reveal>
-      <div className="grid gap-8 border-t border-[#17191d]/10 pt-8 lg:grid-cols-[0.94fr_1.06fr] lg:items-end lg:gap-14">
-
-        {/* LEFT — INTRO */}
-        <div className="lg:pb-3">
-          <p className="text-[8px] font-medium uppercase tracking-[0.3em] text-[#17191d]/70">
-            Working With Jovavo
-          </p>
-
-          <h2 className="mt-6 max-w-[540px] font-sans text-[3rem] font-semibold leading-[1.06] tracking-[-0.045em] text-[#17191d] sm:text-[3.5rem] md:text-[4rem] lg:text-[4.25rem]">
-            Built efficiently.
-            <br />
-            Communicated
-            <br />
-            clearly.
-          </h2>
-
-          {/* LARGER DESCRIPTION */}
-          <p className="mt-7 max-w-[560px] text-[13px] font-normal leading-[1.75] text-[#17191d]/70 sm:text-[14px]">
-            A straightforward process built around clear communication,
-            thoughtful design, and getting your business online without
-            unnecessary delays.
-          </p>
-        </div>
-
-        {/* RIGHT — FEATURE IMAGE */}
-        <div className="relative overflow-hidden rounded-[7px]">
-          <div className="relative aspect-[1.95/1]">
-            <img
-              src="/images/process/process-hero.png"
-              alt="Jovavo website strategy, design, and development"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-          </div>
-        </div>
-
-      </div>
-    </Reveal>
-
-
-    {/* =====================================================
-        FOUR COLUMN BENEFIT GRID
-    ===================================================== */}
-
-    <div className="mt-8 grid border-y border-[#17191d]/10 sm:grid-cols-2 lg:grid-cols-4">
-
-      {/* ===================================================
-          01 — COMMUNICATION
-      =================================================== */}
-
-      <Reveal>
-        <div className="flex h-full flex-col border-b border-[#17191d]/10 py-6 sm:border-r lg:border-b-0 lg:pr-6">
-
-          {/* IMAGE */}
-          <div className="relative aspect-[2.05/1] overflow-hidden rounded-[5px]">
-            <img
-              src="/images/process/communication.png"
-              alt="Clear client communication"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-          </div>
-
-          {/* CONTENT */}
-          <div className="flex flex-1 flex-col px-1 pt-5">
-
-            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#17191d]/70">
-              Communication
-            </p>
-
-            <h3 className="mt-4 font-sans text-[2.05rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#17191d] sm:text-[2.15rem]">
-              Same-day
-              <span className="block text-[#17191d]/70">
-                responses
-              </span>
-            </h3>
-
-            {/* LARGER DESCRIPTION */}
-            <p className="mt-5 max-w-[270px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
-              Questions and project updates answered without leaving
-              you waiting for days.
-            </p>
-
-            {/* NUMBER */}
-            <div className="mt-auto flex items-center gap-5 pt-7">
-              <span className="text-[8px] text-[#17191d]/70">
-                01
-              </span>
-
-              <div className="h-px flex-1 bg-[#17191d]/10" />
-            </div>
-
-          </div>
-        </div>
-      </Reveal>
-
-
-      {/* ===================================================
-          02 — TIMELINE
-      =================================================== */}
-
-      <Reveal>
-        <div className="flex h-full flex-col border-b border-[#17191d]/10 py-6 sm:pl-6 lg:border-b-0 lg:border-r lg:pr-6">
-
-          {/* IMAGE */}
-          <div className="relative aspect-[2.05/1] overflow-hidden rounded-[5px]">
-            <img
-              src="/images/process/timeline.png"
-              alt="Jovavo website project timeline"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-          </div>
-
-          {/* CONTENT */}
-          <div className="flex flex-1 flex-col px-1 pt-5">
-
-            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#17191d]/70">
-              Typical Timeline
-            </p>
-
-            <h3 className="mt-4 font-sans text-[2.05rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#17191d] sm:text-[2.15rem]">
-              ~2 weeks
-              <span className="block text-[#17191d]/70">
-                average build
-              </span>
-            </h3>
-
-            {/* LARGER DESCRIPTION */}
-            <p className="mt-5 max-w-[270px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
-              Many standard website projects move from kickoff to
-              launch in around two weeks.
-            </p>
-
-            {/* NUMBER */}
-            <div className="mt-auto flex items-center gap-5 pt-7">
-              <span className="text-[8px] text-[#17191d]/70">
-                02
-              </span>
-
-              <div className="h-px flex-1 bg-[#17191d]/10" />
-            </div>
-
-          </div>
-        </div>
-      </Reveal>
-
-
-      {/* ===================================================
-          03 — DESIGN
-      =================================================== */}
-
-      <Reveal>
-        <div className="flex h-full flex-col border-b border-[#17191d]/10 py-6 sm:border-r sm:pr-6 lg:border-b-0 lg:pl-6">
-
-          {/* IMAGE */}
-          <div className="relative aspect-[2.05/1] overflow-hidden rounded-[5px]">
-            <img
-              src="/images/process/custom-design.png"
-              alt="Custom brand and website design"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-          </div>
-
-          {/* CONTENT */}
-          <div className="flex flex-1 flex-col px-1 pt-5">
-
-            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#17191d]/70">
-              Design
-            </p>
-
-            <h3 className="mt-4 font-sans text-[2.05rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#17191d] sm:text-[2.15rem]">
-              100%
-              <span className="block text-[#17191d]/70">
-                custom
-              </span>
-            </h3>
-
-            {/* LARGER DESCRIPTION */}
-            <p className="mt-5 max-w-[270px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
-              Designed around your brand and business instead of
-              forcing you into a generic template.
-            </p>
-
-            {/* NUMBER */}
-            <div className="mt-auto flex items-center gap-5 pt-7">
-              <span className="text-[8px] text-[#17191d]/70">
-                03
-              </span>
-
-              <div className="h-px flex-1 bg-[#17191d]/10" />
-            </div>
-
-          </div>
-        </div>
-      </Reveal>
-
-
-      {/* ===================================================
-          04 — SUPPORT
-      =================================================== */}
-
-      <Reveal>
-        <div className="flex h-full flex-col py-6 sm:pl-6">
-
-          {/* IMAGE */}
-          <div className="relative aspect-[2.05/1] overflow-hidden rounded-[5px]">
-            <img
-              src="/images/process/support.png"
-              alt="Ongoing website support"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-          </div>
-
-          {/* CONTENT */}
-          <div className="flex flex-1 flex-col px-1 pt-5">
-
-            <p className="text-[8px] font-medium uppercase tracking-[0.26em] text-[#17191d]/70">
-              After Launch
-            </p>
-
-            <h3 className="mt-4 font-sans text-[2.05rem] font-semibold leading-[1.08] tracking-[-0.035em] text-[#17191d] sm:text-[2.15rem]">
-              Ongoing
-              <span className="block text-[#17191d]/70">
-                support
-              </span>
-            </h3>
-
-            {/* LARGER DESCRIPTION */}
-            <p className="mt-5 max-w-[270px] text-[13px] font-normal leading-[1.7] text-[#17191d]/70 sm:text-[13px]">
-              Your relationship with Jovavo doesn&apos;t have to end
-              the moment your website goes live.
-            </p>
-
-            {/* NUMBER */}
-            <div className="mt-auto flex items-center gap-5 pt-7">
-              <span className="text-[8px] text-[#17191d]/70">
-                04
-              </span>
-
-              <div className="h-px flex-1 bg-[#17191d]/10" />
-            </div>
-
-          </div>
-        </div>
-      </Reveal>
-
-    </div>
-
-
-    {/* =====================================================
-        BOTTOM CTA
-    ===================================================== */}
-
-    <Reveal>
-      <div className="flex flex-col gap-5 pt-6 sm:flex-row sm:items-center sm:justify-between">
-
-        <p className="text-[10px] font-normal leading-[1.65] text-[#17191d]/70 sm:text-[13px]">
-          Timelines vary depending on project size, content, and functionality.
-        </p>
-
-        <Link
-          href="/consultation"
-          className="group inline-flex w-fit items-center gap-4 text-[8px] font-medium uppercase tracking-[0.24em] text-[#17191d]/70 transition-colors duration-300 hover:text-[#17191d]"
-        >
-          Discuss Your Project
-
-          <ArrowUpRight
-            size={11}
-            strokeWidth={1.3}
-            className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-          />
-        </Link>
-
-      </div>
-    </Reveal>
-
-  </div>
-</section>
-
-      {/* =========================================================
-          CTA
-      ========================================================= */}
-
-      {/* FAQ */}
-      <section id="faq" className="scroll-mt-28 border-t border-[#e6e8eb] bg-[#f7f7f8] py-20 lg:py-28">
+      {/* 5. FAQ + ESTIMATE CTA — footer handles the final brand/contact area */}
+      <section id="faq" className="scroll-mt-28 border-t border-[#dce7eb] bg-gradient-to-br from-[#f1f7fb] via-white to-[#f4f0fa] py-12 sm:py-16">
         <div className={container}>
-          <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
+          <div className="grid gap-7 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
             <Reveal>
               <div>
-                <h2 className={sectionTitle}>Frequently asked questions.</h2>
-                <p className="mt-5 text-base leading-relaxed text-[#535963]">Still have questions? We are happy to discuss your project.</p>
-                <Link href="/consultation" className={`${secondaryButton} mt-7`}>Get in touch <Arrow /></Link>
+                <h2 className={sectionTitle}>Have questions?</h2>
+                <p className="mt-3 max-w-sm text-base leading-relaxed text-[#515a65]">
+                  Find out what you need and what it could cost before getting started.
+                </p>
+                <Link href="/estimate" className={`${primaryButton} mt-5`}>Get a Free Estimate <Arrow /></Link>
+                <Link href="/contact" className="mt-4 block w-fit text-sm font-semibold text-[#315772] underline underline-offset-4">Contact us</Link>
               </div>
             </Reveal>
-            <div className="divide-y divide-[#dfe1e6] rounded-[22px] border border-[#dfe1e6] bg-white px-5 sm:px-8">
-              {faqs.map((faq) => (
-                <details key={faq.question} className="group py-5 sm:py-6">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold [&::-webkit-details-marker]:hidden">
-                    {faq.question}
-                    <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#e2e4e8] text-xl font-normal text-[#363b43] transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-4 pr-5 text-sm leading-relaxed text-[#535963]">{faq.answer}</p>
-                </details>
-              ))}
+            <div>
+              <div className="divide-y divide-[#e3e9ed] rounded-[20px] border border-[#dce7eb] bg-white px-5 sm:px-6">
+                {faqs.map((faq) => (
+                  <details key={faq.question} className="group py-4">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-semibold outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#315772] [&::-webkit-details-marker]:hidden">
+                      {faq.question}
+                      <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#e2f0fa] text-[#315772] transition-transform group-open:rotate-180"><ChevronDown size={16} /></span>
+                    </summary>
+                    <p className="mt-3 pr-5 text-sm leading-relaxed text-[#515a65]">{faq.answer}</p>
+                  </details>
+                ))}
+              </div>
+              <Link href="/faq" className="group mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#315772] hover:underline">View all frequently asked questions <Arrow /></Link>
             </div>
           </div>
         </div>
       </section>
-
-{/* =========================================================
-    HERO
-========================================================= */}
-
-<section className="bg-[#ffffff] px-5 pb-16 pt-14 sm:px-8 sm:pt-16 md:px-12 md:pb-20 md:pt-20 lg:px-16">
-  <div className="mx-auto max-w-[1440px]">
-
-    <Reveal>
-      <div className="overflow-hidden rounded-[32px] border border-[#17191d]/10 bg-[#faf7f7]">
-
-        <div className="grid lg:grid-cols-[1.08fr_0.92fr]">
-
-          {/* =================================================
-              LEFT SIDE
-          ================================================= */}
-
-          <div className="relative px-7 py-12 sm:px-10 sm:py-14 md:px-14 md:py-16 lg:px-16 lg:py-20 xl:px-20 xl:py-24">
-
-            {/* EYEBROW */}
-
-            <div className="flex items-center gap-5">
-
-              <div className="flex h-[48px] w-[48px] items-center justify-center rounded-[15px] bg-[#f4e7e8]">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  className="h-[19px] w-[19px]"
-                  aria-hidden="true"
-                >
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="8.5"
-                    stroke="currentColor"
-                    strokeWidth="1.3"
-                  />
-                  <path
-                    d="M7.8 7.7c1.1.2 2 .8 2.5 1.8.6 1.2.2 2.3-.3 3.2-.4.8-.3 1.7.4 2.4.6.6 1.5.9 2.4 1.1"
-                    stroke="currentColor"
-                    strokeWidth="1.3"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M13.3 4.2c-.2 1.3.2 2.3 1.2 3 .7.5 1.6.6 2.4.9 1 .4 1.7 1.2 1.9 2.3"
-                    stroke="currentColor"
-                    strokeWidth="1.3"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M15.5 13.1c-1 .1-1.7.6-2.1 1.4-.5 1-.2 2 .2 2.9"
-                    stroke="currentColor"
-                    strokeWidth="1.3"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <p className="text-[8px] font-medium uppercase tracking-[0.32em] text-[#17191d]/70">
-                  Start a Project
-                </p>
-
-                <div className="hidden h-px w-[55px] bg-[#17191d]/35 sm:block" />
-              </div>
-
-            </div>
-
-
-            {/* HEADLINE */}
-
-            <h2 className="mt-10 max-w-[680px] font-sans text-[3rem] font-semibold leading-[1.06] tracking-[-0.055em] text-[#17191d] sm:text-[3.5rem] md:text-[3.8rem] lg:text-[3.7rem] xl:text-[4rem] 2xl:text-[4.4rem]">
-              Your website
-              <br />
-              should do more
-              <br />
-              than{" "}
-
-              <span className="italic text-[#17191d]/70">
-                look good.
-              </span>
-            </h2>
-
-
-            {/* DESCRIPTION */}
-
-            <p className="mt-8 max-w-[570px] text-[13px] font-normal leading-[1.75] text-[#17191d]/70 sm:text-[13px] xl:text-[14px]">
-              From custom websites and e-commerce to digital advertising,
-              Jovavo creates thoughtful digital experiences built around
-              your business and its growth.
-            </p>
-
-
-            {/* CTA */}
-
-            <Link
-              href="/consultation"
-              className="group mt-8 inline-flex items-center gap-8 rounded-full bg-[#17191d] px-7 py-[15px] text-[10px] font-medium text-[#ffffff] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#a94d48]"
-            >
-              Get a Free Quote
-
-              <ArrowUpRight
-                size={13}
-                strokeWidth={1.4}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </Link>
-
-          </div>
-
-
-          {/* =================================================
-              RIGHT SIDE
-          ================================================= */}
-
-          <div className="relative border-t border-[#17191d]/10 px-7 py-4 sm:px-10 md:px-14 lg:border-l lg:border-t-0 lg:px-12 lg:py-16 xl:px-16 xl:py-20">
-
-            <div className="flex h-full flex-col justify-center">
-
-              {/* =================================================
-                  DRIVE GROWTH
-              ================================================= */}
-
-              <div className="group grid grid-cols-[58px_1fr] gap-5 border-b border-[#17191d]/10 py-7 first:pt-3 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
-
-                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f4e7e8] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
-
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-[20px] w-[20px]"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M5 19v-5h4v5H5ZM10 19V9h4v10h-4ZM15 19V4h4v15h-4Z"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-
-                </div>
-
-                <div className="pt-1">
-
-                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#17191d] sm:text-[8.5px]">
-                    Drive Growth
-                  </p>
-
-                  <p className="mt-3 max-w-[330px] text-[13px] font-normal leading-[1.65] text-[#17191d]/70 sm:text-[13px]">
-                    Websites and advertising designed to bring in more
-                    customers.
-                  </p>
-
-                </div>
-
-              </div>
-
-
-              {/* =================================================
-                  BUILT AROUND YOU
-              ================================================= */}
-
-              <div className="group grid grid-cols-[58px_1fr] gap-5 border-b border-[#17191d]/10 py-7 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
-
-                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f4e7e8] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
-
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-[21px] w-[21px]"
-                    aria-hidden="true"
-                  >
-                    <circle
-                      cx="12"
-                      cy="8"
-                      r="3"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                    />
-
-                    <path
-                      d="M6.5 19c.5-3.1 2.5-5 5.5-5s5 1.9 5.5 5"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinecap="round"
-                    />
-
-                    <path
-                      d="M5.5 10.5c-1.7.7-2.7 2.1-3 4M18.5 10.5c1.7.7 2.7 2.1 3 4"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-
-                </div>
-
-                <div className="pt-1">
-
-                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#17191d] sm:text-[8.5px]">
-                    Built Around You
-                  </p>
-
-                  <p className="mt-3 max-w-[330px] text-[13px] font-normal leading-[1.65] text-[#17191d]/70 sm:text-[13px]">
-                    A tailored approach based on your goals, audience,
-                    and industry.
-                  </p>
-
-                </div>
-
-              </div>
-
-
-              {/* =================================================
-                  THOUGHTFUL DESIGN
-              ================================================= */}
-
-              <div className="group grid grid-cols-[58px_1fr] gap-5 border-b border-[#17191d]/10 py-7 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
-
-                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f4e7e8] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
-
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-[21px] w-[21px]"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      x="4"
-                      y="5"
-                      width="16"
-                      height="11"
-                      rx="1.5"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                    />
-
-                    <path
-                      d="M2.5 19h19"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-
-                </div>
-
-                <div className="pt-1">
-
-                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#17191d] sm:text-[8.5px]">
-                    Thoughtful Design
-                  </p>
-
-                  <p className="mt-3 max-w-[330px] text-[13px] font-normal leading-[1.65] text-[#17191d]/70 sm:text-[13px]">
-                    Clean, modern, and strategic design that builds trust
-                    and converts.
-                  </p>
-
-                </div>
-
-              </div>
-
-
-              {/* =================================================
-                  REAL SUPPORT
-              ================================================= */}
-
-              <div className="group grid grid-cols-[58px_1fr] gap-5 py-7 last:pb-3 lg:grid-cols-[62px_1fr] lg:gap-6 lg:py-8">
-
-                <div className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#f4e7e8] transition-transform duration-500 group-hover:-translate-y-1 lg:h-[58px] lg:w-[58px]">
-
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-[21px] w-[21px]"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M13.2 2.8 6.5 13h5l-.7 8.2L17.5 11h-5l.7-8.2Z"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-
-                </div>
-
-                <div className="pt-1">
-
-                  <p className="text-[8px] font-semibold uppercase tracking-[0.32em] text-[#17191d] sm:text-[8.5px]">
-                    Real Support
-                  </p>
-
-                  <p className="mt-3 max-w-[330px] text-[13px] font-normal leading-[1.65] text-[#17191d]/70 sm:text-[13px]">
-                    A long-term partner invested in your success after
-                    launch.
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-    </Reveal>
-
-  </div>
-</section>
     </main>
   );
 }
