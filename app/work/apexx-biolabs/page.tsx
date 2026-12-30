@@ -1,637 +1,292 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUpRight,
-  BadgePercent,
-  BarChart3,
-  Box,
   Check,
-  CircleDollarSign,
-  Gift,
-  Heart,
   LayoutDashboard,
-  Mail,
-  PackageCheck,
   ShoppingBag,
   Smartphone,
-  Sparkles,
-  Truck,
   UserRound,
   Users,
   Zap,
 } from "lucide-react";
-import Reveal from "@/components/Reveal";
 
-const customerFeatures = [
+export const metadata: Metadata = {
+  title: "Apexx Biolabs Case Study | Jovavo",
+  description:
+    "Explore Jovavo's custom e-commerce platform for Apexx Biolabs, including customer accounts, inventory, affiliate tools and automated workflows.",
+};
+
+const liveWebsite = "https://apexxbiolabs.com";
+const websiteImage = "/images/work/apexx-homepagebiolabs.png";
+
+// One reusable layout for the four main areas of the platform.
+const features = [
   {
+    title: "Customer experience",
     icon: UserRound,
-    title: "Customer Accounts",
-    description: "Create and manage a personal account.",
+    description: "A convenient account experience for customers.",
+    border: "border-[#c9dce9]",
+    tone: "bg-gradient-to-br from-[#e2f0fa] via-[#f3f9fc] to-white",
+    iconTone: "border-[#c5dce9] bg-white/80 text-[#315772]",
+    accent: "text-[#315772]",
+    items: [
+      { title: "Customer Accounts", description: "Create and manage personal accounts." },
+      { title: "Points & Rewards", description: "Manage earned points and rewards." },
+      { title: "Order Tracking", description: "Follow active orders and shipping progress." },
+      { title: "Order History", description: "View previous purchases." },
+      { title: "Favorites", description: "Save products for later." },
+    ],
   },
   {
-    icon: Gift,
-    title: "Points & Rewards",
-    description: "Earn points and use rewards on future orders.",
+    title: "Business management",
+    icon: LayoutDashboard,
+    description: "A centralized administrative side for day-to-day operations.",
+    border: "border-[#b4d8cc]",
+    tone: "bg-gradient-to-br from-[#cfece3] via-[#eff8f5] to-white",
+    iconTone: "border-[#b4d8cc] bg-white/80 text-[#225d52]",
+    accent: "text-[#225d52]",
+    items: [
+      { title: "Products", description: "Manage the 47-product catalog featured in this project." },
+      { title: "Orders", description: "Manage orders and fulfillment." },
+      { title: "Inventory", description: "Keep stock information organized." },
+      { title: "Customers", description: "Manage customer accounts and activity." },
+      { title: "Promotions", description: "Manage codes, discounts and offers." },
+      { title: "Business Dashboard", description: "Organize key business activity." },
+    ],
   },
   {
-    icon: Truck,
-    title: "Order Tracking",
-    description: "Follow active orders and shipping progress.",
-  },
-  {
-    icon: PackageCheck,
-    title: "Order History",
-    description: "View previous purchases from the account dashboard.",
-  },
-  {
-    icon: Heart,
-    title: "Favorites",
-    description: "Save products for quick access later.",
-  },
-];
-
-const businessFeatures = [
-  {
-    icon: ShoppingBag,
-    title: "Products",
-    description: "Manage a growing 47-product catalog.",
-  },
-  {
-    icon: PackageCheck,
-    title: "Orders",
-    description: "Manage orders and fulfillment in one place.",
-  },
-  {
-    icon: Box,
-    title: "Inventory",
-    description: "Keep product inventory organized and up to date.",
-  },
-  {
+    title: "Affiliate system",
     icon: Users,
-    title: "Customers",
-    description: "Manage customer accounts and activity.",
+    description: "Dedicated tools for affiliate activity and administration.",
+    border: "border-[#d9cce9]",
+    tone: "bg-gradient-to-br from-[#ece2f6] via-[#f8f4fb] to-white",
+    iconTone: "border-[#d9cce9] bg-white/80 text-[#65517b]",
+    accent: "text-[#65517b]",
+    items: [
+      { title: "Affiliate Codes", description: "Individual promotional codes for affiliates." },
+      { title: "Affiliate Dashboard", description: "A dedicated area for affiliate activity." },
+      { title: "Commission Tracking", description: "Track commissions associated with affiliate codes." },
+      { title: "Automated Emails", description: "Communication connected to the program." },
+    ],
   },
   {
-    icon: BadgePercent,
-    title: "Promotions",
-    description: "Manage promo codes, discounts, and offers.",
-  },
-  {
-    icon: BarChart3,
-    title: "Business Dashboard",
-    description: "Keep important business activity easy to manage.",
+    title: "Automated workflows",
+    icon: Zap,
+    description: "Routine platform updates and notifications handled automatically.",
+    border: "border-[#cbdde4]",
+    tone: "bg-gradient-to-br from-[#e5eef3] via-[#f4f8fa] to-white",
+    iconTone: "border-[#cbdde4] bg-white/80 text-[#315772]",
+    accent: "text-[#315772]",
+    items: [
+      { title: "Order confirmations" },
+      { title: "Payment updates" },
+      { title: "Shipping notifications" },
+      { title: "Tracking emails" },
+      { title: "Inventory updates" },
+      { title: "Affiliate emails" },
+    ],
   },
 ];
 
-const affiliateFeatures = [
-  {
-    icon: BadgePercent,
-    title: "Affiliate Codes",
-    description: "Unique promotional codes for each affiliate.",
-  },
-  {
-    icon: Users,
-    title: "Affiliate Dashboard",
-    description: "A dedicated dashboard for affiliate activity.",
-  },
-  {
-    icon: CircleDollarSign,
-    title: "Commission Tracking",
-    description: "Track commissions generated through affiliate codes.",
-  },
-  {
-    icon: Mail,
-    title: "Automated Emails",
-    description: "Automatic communication connected to the affiliate program.",
-  },
-];
+const container = "mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16";
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315772]";
+const primary = "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#315772] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#24445d] " + focus;
+const secondary = "group inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full border border-[#ccdce4] bg-white/90 px-6 py-3 text-sm font-semibold text-[#17191d] transition-colors hover:border-[#315772] " + focus;
 
-const automationFeatures = [
-  "Order confirmations",
-  "Payment updates",
-  "Shipping notifications",
-  "Tracking emails",
-  "Inventory updates",
-  "Affiliate emails",
-];
+function Arrow() {
+  return (
+    <ArrowUpRight
+      size={16}
+      strokeWidth={1.7}
+      aria-hidden="true"
+      className="shrink-0 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+    />
+  );
+}
 
 export default function ApexxBiolabsCaseStudy() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#f8f5ef] text-[#1b1713]">
-      {/* =========================================================
-          HERO
-      ========================================================= */}
-      <section className="mx-auto max-w-6xl px-5 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-32 md:pt-36">
-        <Reveal>
-          <Link
-            href="/work"
-            className="group inline-flex items-center gap-2 text-sm font-medium text-[#1b1713]/50 transition-colors duration-300 hover:text-[#1b1713]"
-          >
-            <ArrowLeft
-              size={17}
-              strokeWidth={1.7}
-              className="transition-transform duration-300 group-hover:-translate-x-1"
-            />
+    <main className="min-h-screen bg-white font-sans text-[#17191d] antialiased">
+      {/* Project introduction and the existing storefront screenshot. */}
+      <section className="relative isolate overflow-hidden border-b border-[#dce7eb] bg-[#f8fcfd] pb-10 pt-28 sm:pb-14 sm:pt-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background: "radial-gradient(ellipse at 5% 5%,#e2f0fa 0%,transparent 50%),radial-gradient(ellipse at 95% 15%,#ece2f6 0%,transparent 48%),radial-gradient(ellipse at 65% 100%,#d9eee7 0%,transparent 50%),linear-gradient(145deg,#ffffff,#f7fbfc)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-40 [background-image:linear-gradient(to_right,#31577212_1px,transparent_1px),linear-gradient(to_bottom,#31577212_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+        />
+
+        <div className={container}>
+          <Link href="/work" className={`group inline-flex items-center gap-2 text-sm font-medium text-[#315772] hover:underline ${focus}`}>
+            <ArrowLeft size={16} strokeWidth={1.7} aria-hidden="true" className="transition-transform motion-safe:group-hover:-translate-x-0.5" />
             Back to Work
           </Link>
 
-          <div className="mt-10 grid gap-8 md:mt-12 lg:grid-cols-[1fr_0.85fr] lg:items-end lg:gap-16">
+          <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12 xl:gap-16">
             <div>
-              <div className="mb-5 flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#172437] text-white shadow-[0_10px_30px_rgba(23,36,55,0.12)]">
-                  <ShoppingBag size={20} strokeWidth={1.6} />
-                </div>
-
-                <div>
-                  <p className="text-sm font-semibold text-[#172437]">
-                    Apexx Biolabs
-                  </p>
-
-                  <p className="mt-0.5 text-[13px] leading-5 text-[#1b1713]/45">
-                    E-Commerce · Web Design · Development
-                  </p>
-                </div>
-              </div>
-
-              <h1 className="font-serif text-[3rem] font-light leading-[0.97] tracking-[-0.04em] sm:text-[4rem] md:text-[4.7rem] lg:text-[5rem]">
+              <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[#315772]">
+                Apexx Biolabs
+                <span className="rounded-full border border-[#b4d8cc] bg-[#edf8f3] px-2.5 py-1 text-xs text-[#225d52]">Live project</span>
+              </p>
+              <h1 className="mt-4 text-[clamp(2.65rem,4.8vw,4.65rem)] font-semibold leading-[1.03] tracking-[-0.065em]">
                 A custom platform
-                <br className="hidden sm:block" />
-                <span className="italic text-[#345b88]/65">
-                  {" "}
-                  built to grow.
-                </span>
+                <span className="block bg-gradient-to-r from-[#315772] via-[#225d52] to-[#65517b] bg-clip-text text-transparent">built to grow.</span>
               </h1>
-            </div>
-
-            <div>
-              <p className="max-w-lg text-[15px] leading-7 text-[#1b1713]/60 sm:text-[16px]">
-                We designed and developed a complete e-commerce experience for
-                Apexx Biolabs — from the storefront customers see to the tools
-                used to run the business behind it.
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-[#515a65] sm:text-lg">
+                A connected e-commerce experience for Apexx Biolabs, from the customer-facing storefront to the administrative tools behind it.
+              </p>
+              <p className="mt-3 text-sm font-medium text-[#515a65]">
+                E-commerce · Web design · Custom development
               </p>
 
-              <a
-                href="https://apexxbiolabs.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group mt-6 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#172437] px-6 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#28466d] sm:w-auto"
-              >
-                Visit Live Website
+              <div className="mt-5 inline-flex items-center gap-4 rounded-xl border border-[#c9dce9] bg-white/80 px-4 py-3">
+                <strong className="text-[2.3rem] font-semibold leading-none tracking-[-0.065em] text-[#315772]">47</strong>
+                <div>
+                  <p className="text-sm font-semibold">Products in the project catalog</p>
+                  <p className="mt-0.5 text-xs text-[#515a65]">One connected platform</p>
+                </div>
+              </div>
 
-                <ArrowUpRight
-                  size={16}
-                  strokeWidth={1.7}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                <a href={liveWebsite} target="_blank" rel="noopener noreferrer" className={primary}>
+                  Visit Live Website <Arrow />
+                </a>
+                <a href="#features" className={secondary}>Explore Features</a>
+              </div>
+            </div>
+
+            <figure className="overflow-hidden rounded-[24px] border border-white/90 bg-white/60 p-2.5 shadow-[0_16px_44px_rgba(49,87,114,0.09)] sm:p-3.5">
+              <div className="overflow-hidden rounded-[16px] border border-[#dce7eb] bg-white">
+                <div aria-hidden="true" className="flex items-center gap-1.5 border-b border-[#e4eaf0] bg-[#f7fafc] px-3 py-2.5">
+                  <span className="size-2 rounded-full bg-[#d4c2dc]" />
+                  <span className="size-2 rounded-full bg-[#bdd8e7]" />
+                  <span className="size-2 rounded-full bg-[#b4d8cc]" />
+                  <span className="ml-2 text-xs font-medium text-[#62666d]">apexxbiolabs.com</span>
+                </div>
+                <img
+                  src={websiteImage}
+                  alt="Apexx Biolabs homepage designed and developed by Jovavo"
+                  className="block max-h-[460px] w-full bg-[#081526] object-contain object-center"
+                  loading="eager"
+                  fetchPriority="high"
                 />
-              </a>
-            </div>
+              </div>
+              <figcaption className="flex items-center justify-between gap-3 px-1 pt-3 text-xs text-[#515a65]">
+                <span>Custom storefront design</span>
+                <a href={websiteImage} target="_blank" rel="noopener noreferrer" className={`font-semibold text-[#315772] underline underline-offset-2 ${focus}`}>
+                  View full screenshot
+                </a>
+              </figcaption>
+            </figure>
           </div>
-        </Reveal>
-      </section>
 
-      {/* =========================================================
-          WHAT THEY NEEDED / WHAT WE CREATED
-      ========================================================= */}
-      <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-6 sm:pb-20 md:pb-24">
-        <div className="grid overflow-hidden rounded-[1.6rem] border border-[#1b1713]/10 bg-[#fffdf9] shadow-[0_18px_55px_rgba(27,23,19,0.035)] md:grid-cols-2 md:rounded-[1.75rem]">
-          {/* WHAT THEY NEEDED */}
-          <Reveal>
-            <div className="h-full p-6 sm:p-8 md:p-10">
-              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#f1ece3] text-[#28466d] sm:h-12 sm:w-12">
-                <Sparkles size={21} strokeWidth={1.6} />
+          <div className="mt-7 grid gap-2 border-t border-[#315772]/15 pt-5 sm:grid-cols-3">
+            {[
+              { Icon: Smartphone, label: "Mobile-friendly design" },
+              { Icon: ShoppingBag, label: "Custom e-commerce" },
+              { Icon: Zap, label: "Responsive experience" },
+            ].map(({ Icon, label }) => (
+              <div key={label} className="flex items-center gap-2.5 text-sm font-medium text-[#315772]">
+                <Icon size={18} strokeWidth={1.7} aria-hidden="true" className="shrink-0" />
+                {label}
               </div>
-
-              <p className="text-sm font-semibold text-[#28466d]">
-                What They Needed
-              </p>
-
-              <h2 className="mt-3 font-serif text-[2rem] font-light leading-[1.05] tracking-[-0.025em] sm:text-[2.4rem]">
-                More than a basic
-                <br />
-                <span className="italic text-[#1b1713]/55">
-                  online store.
-                </span>
-              </h2>
-
-              <p className="mt-5 text-[15px] leading-7 text-[#1b1713]/55">
-                Apexx needed a website that could support a growing product
-                catalog while also handling customer accounts, rewards, order
-                tracking, affiliates, inventory, promotions, and everyday
-                business operations.
-              </p>
-            </div>
-          </Reveal>
-
-          {/* WHAT WE CREATED */}
-          <Reveal delay={80}>
-            <div className="h-full border-t border-[#1b1713]/10 bg-[#e8f0fa] p-6 sm:p-8 md:border-l md:border-t-0 md:p-10">
-              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#28466d] text-white sm:h-12 sm:w-12">
-                <LayoutDashboard size={21} strokeWidth={1.6} />
-              </div>
-
-              <p className="text-sm font-semibold text-[#28466d]">
-                What We Created
-              </p>
-
-              <h2 className="mt-3 font-serif text-[2rem] font-light leading-[1.05] tracking-[-0.025em] text-[#172437] sm:text-[2.4rem]">
-                One connected
-                <br />
-                <span className="italic text-[#345b88]/65">
-                  platform.
-                </span>
-              </h2>
-
-              <p className="mt-5 text-[15px] leading-7 text-[#28466d]/65">
-                We built a custom, mobile-friendly e-commerce platform that
-                brings the storefront, customer accounts, rewards, order
-                tracking, affiliate program, automation, and business
-                management together in one place.
-              </p>
-            </div>
-          </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* =========================================================
-          WEBSITE
-      ========================================================= */}
-      <section className="mx-auto max-w-5xl px-5 pb-16 sm:px-6 sm:pb-20 md:pb-24">
-        <Reveal>
-          <div className="mb-6 text-center">
-            <p className="text-sm font-semibold text-[#28466d]">
-              The Website
-            </p>
-
-            <h2 className="mt-2 font-serif text-[2.15rem] font-light leading-tight tracking-[-0.03em] sm:text-[2.7rem]">
-              Designed for{" "}
-              <span className="italic text-[#345b88]/65">
-                Apexx.
-              </span>
+      {/* Brief: the project challenge and the delivered solution. */}
+      <section aria-label="Project overview" className="py-9 sm:py-12">
+        <div className={`${container} grid gap-4 md:grid-cols-2`}>
+          <article className="rounded-[20px] border border-[#dce7eb] bg-white p-5 sm:p-6">
+            <p className="text-sm font-semibold text-[#315772]">What they needed</p>
+            <h2 className="mt-2 text-[1.6rem] font-semibold leading-tight tracking-[-0.045em] sm:text-[1.85rem]">
+              More than a basic online store.
             </h2>
-
-            <p className="mx-auto mt-3 max-w-xl text-[15px] leading-7 text-[#1b1713]/50">
-              A clean, responsive storefront designed around the brand and its
-              growing catalog.
+            <p className="mt-3 text-sm leading-relaxed text-[#515a65] sm:text-base">
+              Apexx needed a website capable of supporting a growing catalog, customer accounts, inventory, promotions, affiliates and everyday business operations.
             </p>
-          </div>
-
-          {/* SMALLER WEBSITE IMAGE */}
-          <div className="mx-auto max-w-3xl overflow-hidden rounded-[1.35rem] border border-[#1b1713]/10 bg-[#081526] shadow-[0_20px_60px_rgba(27,23,19,0.08)] sm:rounded-[1.6rem]">
-            <img
-              src="/images/work/apexx-homepagebiolabs.png"
-              alt="Apexx Biolabs homepage"
-              className="block h-auto w-full object-top"
-            />
-          </div>
-
-          {/* WEBSITE HIGHLIGHTS */}
-          <div className="mx-auto mt-4 grid max-w-3xl gap-3 sm:grid-cols-3">
-            <div className="flex items-center gap-3 rounded-xl border border-[#1b1713]/10 bg-[#fffdf9] px-4 py-3.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e8f0fa] text-[#28466d]">
-                <Smartphone size={18} strokeWidth={1.6} />
-              </div>
-
-              <span className="text-sm font-medium text-[#1b1713]/65">
-                Mobile Friendly
-              </span>
-            </div>
-
-            <div className="flex items-center gap-3 rounded-xl border border-[#1b1713]/10 bg-[#fffdf9] px-4 py-3.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e8f0fa] text-[#28466d]">
-                <ShoppingBag size={18} strokeWidth={1.6} />
-              </div>
-
-              <span className="text-sm font-medium text-[#1b1713]/65">
-                Custom E-Commerce
-              </span>
-            </div>
-
-            <div className="flex items-center gap-3 rounded-xl border border-[#1b1713]/10 bg-[#fffdf9] px-4 py-3.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#e8f0fa] text-[#28466d]">
-                <Zap size={18} strokeWidth={1.6} />
-              </div>
-
-              <span className="text-sm font-medium text-[#1b1713]/65">
-                Fast & Responsive
-              </span>
-            </div>
-          </div>
-        </Reveal>
+          </article>
+          <article className="rounded-[20px] border border-[#b4d8cc] bg-gradient-to-br from-[#edf8f3] via-white to-white p-5 sm:p-6">
+            <p className="text-sm font-semibold text-[#225d52]">What we created</p>
+            <h2 className="mt-2 text-[1.6rem] font-semibold leading-tight tracking-[-0.045em] sm:text-[1.85rem]">
+              One connected platform.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#515a65] sm:text-base">
+              A responsive storefront, customer account experience, business dashboard, affiliate tools and automated updates integrated into a single website.
+            </p>
+          </article>
+        </div>
       </section>
 
-      {/* =========================================================
-          FOR CUSTOMERS
-      ========================================================= */}
-      <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-6 sm:pb-20 md:pb-24">
-        <Reveal>
-          <div className="mb-8 max-w-2xl sm:mb-9">
-            <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#e8f0fa] text-[#28466d] sm:h-12 sm:w-12">
-              <UserRound size={21} strokeWidth={1.6} />
-            </div>
-
-            <p className="text-sm font-semibold text-[#28466d]">
-              For Customers
-            </p>
-
-            <h2 className="mt-2 font-serif text-[2.2rem] font-light leading-[1.04] tracking-[-0.03em] sm:text-[3rem]">
-              Everything they need
-              <br className="hidden sm:block" />
-              <span className="italic text-[#345b88]/60">
-                {" "}
-                in one account.
-              </span>
+      {/* All original capabilities in four concise, coordinated cards. */}
+      <section id="features" aria-labelledby="features-heading" className="scroll-mt-28 border-y border-[#dce7eb] bg-[#f7fafc] py-9 sm:py-12">
+        <div className={container}>
+          <header className="mb-6">
+            <h2 id="features-heading" className="text-[2rem] font-semibold leading-[1.08] tracking-[-0.05em] sm:text-[2.6rem]">
+              What powers the website.
             </h2>
-
-            <p className="mt-4 max-w-xl text-[15px] leading-7 text-[#1b1713]/50">
-              Customers can manage their account, rewards, saved products, and
-              orders without leaving the Apexx experience.
+            <p className="mt-2 text-sm leading-relaxed text-[#515a65] sm:text-base">
+              Four integrated areas designed around the customer experience and the business behind it.
             </p>
-          </div>
-        </Reveal>
+          </header>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {customerFeatures.map(
-            ({ icon: Icon, title, description }, index) => (
-              <Reveal key={title} delay={(index % 5) * 50}>
-                <div className="flex h-full items-start gap-4 rounded-[1.3rem] border border-[#1b1713]/10 bg-[#fffdf9] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#28466d]/20 hover:shadow-[0_15px_40px_rgba(27,23,19,0.05)] sm:block">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f1ece3] text-[#28466d] sm:mb-5">
-                    <Icon size={19} strokeWidth={1.6} />
-                  </div>
-
-                  <div>
-                    <h3 className="font-serif text-[1.2rem] font-light leading-tight sm:text-[1.25rem]">
+          <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-5">
+            {features.map(({ title, icon: Icon, description, border, tone, iconTone, accent, items }) => (
+              <article key={title} className={`flex min-w-0 flex-col overflow-hidden rounded-[22px] border bg-white shadow-[0_8px_26px_rgba(45,65,85,0.045)] ${border}`}>
+                <header className={`border-b border-[#e4eaf0] p-5 sm:p-6 ${tone}`}>
+                  <div className="flex items-center gap-3">
+                    <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl border ${iconTone}`}>
+                      <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
+                    </span>
+                    <h3 className="text-[1.4rem] font-semibold leading-tight tracking-[-0.04em] sm:text-[1.6rem]">
                       {title}
                     </h3>
-
-                    <p className="mt-1.5 text-[13px] leading-5 text-[#1b1713]/45 sm:mt-2">
-                      {description}
-                    </p>
                   </div>
-                </div>
-              </Reveal>
-            )
-          )}
+                  <p className="mt-3 text-sm leading-relaxed text-[#515a65]">{description}</p>
+                </header>
+                <ul className="grid flex-1 content-start gap-x-5 gap-y-4 p-5 sm:grid-cols-2 sm:p-6">
+                  {items.map((item) => (
+                    <li key={item.title} className="flex min-w-0 items-start gap-2.5 border-b border-[#edf0f2] pb-3">
+                      <Check size={16} strokeWidth={1.9} aria-hidden="true" className={`mt-0.5 shrink-0 ${accent}`} />
+                      <div>
+                        <p className="text-sm font-semibold leading-snug">{item.title}</p>
+                        {"description" in item && item.description && (
+                          <p className="mt-1 text-[13px] leading-relaxed text-[#62666d]">{item.description}</p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* =========================================================
-          FOR APEXX
-      ========================================================= */}
-      <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-6 sm:pb-20 md:pb-24">
-        <Reveal>
-          <div className="rounded-[1.6rem] bg-[#172437] p-6 text-white shadow-[0_20px_60px_rgba(23,36,55,0.1)] sm:rounded-[2rem] sm:p-9 md:p-11">
-            <div className="grid gap-9 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-              <div>
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 text-white sm:h-12 sm:w-12">
-                  <LayoutDashboard size={21} strokeWidth={1.6} />
-                </div>
-
-                <p className="text-sm font-semibold text-[#a9c2df]">
-                  For Apexx
-                </p>
-
-                <h2 className="mt-2 font-serif text-[2.2rem] font-light leading-[1.04] tracking-[-0.03em] sm:text-[3rem]">
-                  Simple tools to run
-                  <br className="hidden sm:block" />
-                  <span className="italic text-[#a9c2df]">
-                    {" "}
-                    the business.
-                  </span>
-                </h2>
-
-                <p className="mt-5 max-w-md text-[15px] leading-7 text-white/55">
-                  The administrative side keeps the important parts of the
-                  business organized and easy to manage.
-                </p>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                {businessFeatures.map(
-                  ({ icon: Icon, title, description }) => (
-                    <div
-                      key={title}
-                      className="flex items-start gap-4 rounded-[1.15rem] border border-white/[0.06] bg-white/[0.07] p-4 sm:p-5"
-                    >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#a9c2df]">
-                        <Icon size={18} strokeWidth={1.6} />
-                      </div>
-
-                      <div>
-                        <h3 className="font-serif text-[1.15rem] font-light sm:text-[1.2rem]">
-                          {title}
-                        </h3>
-
-                        <p className="mt-1 text-[13px] leading-5 text-white/45">
-                          {description}
-                        </p>
-                      </div>
-                    </div>
-                  )
-                )}
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* =========================================================
-          AFFILIATE SYSTEM
-      ========================================================= */}
-      <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-6 sm:pb-20 md:pb-24">
-        <Reveal>
-          <div className="rounded-[1.6rem] bg-[#dfeafa] p-6 sm:rounded-[2rem] sm:p-9 md:p-11">
-            <div className="grid gap-9 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
-              <div>
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#28466d] text-white sm:h-12 sm:w-12">
-                  <Users size={21} strokeWidth={1.6} />
-                </div>
-
-                <p className="text-sm font-semibold text-[#28466d]">
-                  Affiliate System
-                </p>
-
-                <h2 className="mt-2 font-serif text-[2.2rem] font-light leading-[1.04] tracking-[-0.03em] text-[#172437] sm:text-[3rem]">
-                  Affiliate growth,
-                  <br className="hidden sm:block" />
-                  <span className="italic text-[#345b88]/65">
-                    {" "}
-                    built in.
-                  </span>
-                </h2>
-
-                <p className="mt-5 max-w-md text-[15px] leading-7 text-[#28466d]/60">
-                  Affiliates have their own promo codes and dashboards while
-                  Apexx can manage affiliate activity and commissions from the
-                  admin side.
-                </p>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2">
-                {affiliateFeatures.map(
-                  ({ icon: Icon, title, description }) => (
-                    <div
-                      key={title}
-                      className="flex items-start gap-4 rounded-[1.15rem] border border-[#28466d]/10 bg-[#fffdf9]/90 p-4 sm:p-5"
-                    >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f1ece3] text-[#28466d]">
-                        <Icon size={18} strokeWidth={1.6} />
-                      </div>
-
-                      <div>
-                        <h3 className="font-serif text-[1.15rem] font-light text-[#172437] sm:text-[1.2rem]">
-                          {title}
-                        </h3>
-
-                        <p className="mt-1 text-[13px] leading-5 text-[#28466d]/55">
-                          {description}
-                        </p>
-                      </div>
-                    </div>
-                  )
-                )}
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* =========================================================
-          AUTOMATION
-      ========================================================= */}
-      <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-6 sm:pb-20 md:pb-24">
-        <Reveal>
-          <div className="grid gap-9 rounded-[1.6rem] border border-[#1b1713]/10 bg-[#fffdf9] p-6 shadow-[0_15px_45px_rgba(27,23,19,0.03)] sm:rounded-[2rem] sm:p-9 md:p-11 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-16">
-            <div>
-              <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#f1ece3] text-[#8a621e] sm:h-12 sm:w-12">
-                <Zap size={21} strokeWidth={1.7} />
-              </div>
-
-              <p className="text-sm font-semibold text-[#1b1713]/50">
-                Automation
-              </p>
-
-              <h2 className="mt-2 font-serif text-[2.2rem] font-light leading-[1.04] tracking-[-0.03em] sm:text-[2.9rem]">
-                Less manual work.
-                <br className="hidden sm:block" />
-                <span className="italic text-[#345b88]/60">
-                  {" "}
-                  More automation.
-                </span>
-              </h2>
-
-              <p className="mt-5 max-w-md text-[15px] leading-7 text-[#1b1713]/50">
-                Routine updates happen automatically as customers and orders
-                move through the platform.
-              </p>
-            </div>
-
-            <div className="grid gap-3 sm:grid-cols-2">
-              {automationFeatures.map((item) => (
-                <div
-                  key={item}
-                  className="flex items-center gap-3 rounded-xl bg-[#f1ece3] px-4 py-4"
-                >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#fffdf9] text-[#28466d]">
-                    <Check size={16} strokeWidth={1.8} />
-                  </div>
-
-                  <span className="text-[14px] font-medium text-[#1b1713]/60">
-                    {item}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* =========================================================
-          RESULT
-      ========================================================= */}
-      <section className="mx-auto max-w-6xl px-5 pb-10 sm:px-6 sm:pb-12">
-        <Reveal>
-          <div className="rounded-[1.6rem] bg-[#edf3fa] p-6 sm:rounded-[2rem] sm:p-9 md:p-11">
-            <div className="grid gap-8 md:grid-cols-[1fr_0.85fr] md:items-end md:gap-14">
-              <div>
-                <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#172437] text-white sm:h-12 sm:w-12">
-                  <Sparkles size={21} strokeWidth={1.6} />
-                </div>
-
-                <p className="text-sm font-semibold text-[#28466d]">
-                  The Result
-                </p>
-
-                <h2 className="mt-2 font-serif text-[2.4rem] font-light leading-[1.02] tracking-[-0.035em] text-[#172437] sm:text-[3.4rem]">
-                  47 products.
-                  <br />
-                  <span className="italic text-[#345b88]/60">
-                    One platform.
-                  </span>
-                </h2>
-              </div>
-
-              <div>
-                <p className="text-[15px] leading-7 text-[#28466d]/60">
-                  Apexx now has one connected platform for its storefront,
-                  customer accounts, rewards, order tracking, affiliates,
-                  inventory, promotions, and automated communication.
-                </p>
-
-                <a
-                  href="https://apexxbiolabs.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#172437] transition-opacity duration-300 hover:opacity-60"
-                >
-                  Explore Apexx Biolabs
-
-                  <ArrowUpRight
-                    size={16}
-                    strokeWidth={1.7}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* =========================================================
-          CTA
-      ========================================================= */}
-      <section className="mx-auto max-w-6xl px-5 pb-24 pt-6 sm:px-6 sm:pt-8 md:pb-28">
-        <Reveal>
-          <div className="rounded-[1.6rem] border border-[#1b1713]/10 bg-[#fffdf9] px-5 py-10 text-center sm:rounded-[2rem] sm:px-10 sm:py-14">
-            <div className="mx-auto mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-[#f1ece3] text-[#28466d]">
-              <ArrowUpRight size={19} strokeWidth={1.6} />
-            </div>
-
-            <h2 className="font-serif text-[2.25rem] font-light leading-[1.04] tracking-[-0.03em] sm:text-[3.2rem]">
-              Have a project{" "}
-              <span className="italic text-[#345b88]/60">
-                in mind?
-              </span>
-            </h2>
-
-            <p className="mx-auto mt-4 max-w-md text-[15px] leading-7 text-[#1b1713]/50">
-              Tell us what your business needs. We&apos;ll build around it.
+      {/* Compact project conclusion; the shared footer contains the main CTA. */}
+      <section className="py-8 sm:py-10">
+        <div className={`${container} flex flex-col justify-between gap-4 sm:flex-row sm:items-center`}>
+          <div>
+            <h2 className="text-xl font-semibold tracking-tight">Your business, your website.</h2>
+            <p className="mt-1 max-w-xl text-sm leading-relaxed text-[#515a65]">
+              Need a standard online store or a more advanced custom platform? We’ll help find the right approach for your project.
             </p>
-
-            <Link
-              href="/contact"
-              className="group mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#172437] px-7 py-3.5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#28466d] sm:w-auto"
-            >
-              Start a Project
-
-              <ArrowUpRight
-                size={16}
-                strokeWidth={1.7}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/estimate" className={primary}>Get a Free Estimate <Arrow /></Link>
+            <Link href="/contact" className={`group inline-flex items-center gap-2 text-sm font-semibold text-[#315772] hover:underline ${focus}`}>
+              Contact Us <Arrow />
             </Link>
           </div>
-        </Reveal>
+        </div>
       </section>
     </main>
   );
