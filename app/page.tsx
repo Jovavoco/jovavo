@@ -531,6 +531,212 @@ export default function HomePage() {
   </div>
 </section>
 
+{/* =========================================================
+    CONSULTATION & CONTACT
+========================================================= */}
+
+<section
+  id="consultation"
+  className="scroll-mt-28 bg-white py-12 sm:py-16"
+>
+  <div className={container}>
+    <Reveal>
+      <div className="relative isolate overflow-hidden rounded-[28px] border border-[#d5e3e9] bg-[linear-gradient(115deg,#e2f0fa_0%,#f5f9fb_40%,#e1f1eb_70%,#ece2f6_100%)] px-6 py-9 sm:px-10 sm:py-12 lg:px-14">
+
+        {/* Subtle background grid */}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-30 [background-image:linear-gradient(to_right,#31577215_1px,transparent_1px),linear-gradient(to_bottom,#31577215_1px,transparent_1px)] [background-size:44px_44px] [mask-image:linear-gradient(to_left,black,transparent)]"
+        />
+
+        {/* =====================================================
+            SECTION HEADING
+        ===================================================== */}
+
+        <div className="mx-auto max-w-[720px] text-center">
+
+          <p className="inline-flex items-center gap-2 text-sm font-semibold text-[#315772]">
+            <span className="size-2 rounded-full bg-[#225d52]" />
+            Let&apos;s Connect
+          </p>
+
+          <h2 className="mt-4 text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.055em] sm:text-[3.2rem] lg:text-[3.6rem]">
+            Your next website{" "}
+            <span className="bg-gradient-to-r from-[#315772] via-[#225d52] to-[#65517b] bg-clip-text text-transparent">
+              starts here.
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-5 max-w-[580px] text-[15px] leading-relaxed text-[#515d68] sm:text-base">
+            Whether you&apos;re ready to get started or just
+            exploring your options, we make it easy to take
+            the next step.
+          </p>
+
+        </div>
+
+        {/* =====================================================
+            THREE WAYS TO GET STARTED
+        ===================================================== */}
+
+        <div className="mt-9 grid gap-4 lg:grid-cols-3">
+
+          {/* FREE ESTIMATE */}
+
+          <div className="group flex h-full flex-col rounded-[22px] border border-[#c5dce9] bg-white/80 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:p-7">
+
+            <div className="flex size-12 items-center justify-center rounded-[14px] border border-[#c5dce9] bg-[#e2f0fa] text-[#315772]">
+              <LayoutTemplate
+                size={24}
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+            </div>
+
+            <h3 className="mt-5 text-[21px] font-semibold tracking-[-0.035em]">
+              Get a Free Estimate
+            </h3>
+
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-[#515d68]">
+              Answer a few quick questions about your business
+              and see what kind of website fits your needs
+              and budget.
+            </p>
+
+            <div className="mb-5 mt-5 border-t border-[#dce7eb] pt-4">
+
+              <p className="text-sm font-semibold text-[#315772]">
+                No commitment required
+              </p>
+
+            </div>
+
+            <Link
+              href="/estimate"
+              className="group/button flex min-h-[48px] items-center justify-between gap-3 rounded-xl bg-[#315772] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#24445d]"
+            >
+              Get My Estimate
+
+              <ArrowUpRight
+                size={17}
+                strokeWidth={1.7}
+                className="transition-transform duration-300 group-hover/button:-translate-y-0.5 group-hover/button:translate-x-0.5"
+              />
+
+            </Link>
+          </div>
+
+          {/* SCHEDULE CONSULTATION */}
+
+          <div className="group flex h-full flex-col rounded-[22px] border border-[#b4d8cc] bg-white/80 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:p-7">
+
+            <div className="flex size-12 items-center justify-center rounded-[14px] border border-[#b4d8cc] bg-[#cfece3] text-[#225d52]">
+              <Headphones
+                size={24}
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+            </div>
+
+            <h3 className="mt-5 text-[21px] font-semibold tracking-[-0.035em]">
+              Schedule a Consultation
+            </h3>
+
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-[#515d68]">
+              Let&apos;s talk through your business, website goals,
+              design ideas, and available options before
+              getting started.
+            </p>
+
+            <div className="mb-5 mt-5 border-t border-[#dce7eb] pt-4">
+
+              <p className="text-sm font-semibold text-[#225d52]">
+                Personalized project guidance
+              </p>
+
+            </div>
+
+            <Link
+              href="/consultation"
+              className="group/button flex min-h-[48px] items-center justify-between gap-3 rounded-xl bg-[#225d52] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#194b42]"
+            >
+              Schedule a Consultation
+
+              <ArrowUpRight
+                size={17}
+                strokeWidth={1.7}
+                className="transition-transform duration-300 group-hover/button:-translate-y-0.5 group-hover/button:translate-x-0.5"
+              />
+
+            </Link>
+          </div>
+
+          {/* CONTACT US */}
+
+          <div className="group flex h-full flex-col rounded-[22px] border border-[#d9cce9] bg-white/80 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:bg-white sm:p-7">
+
+            <div className="flex size-12 items-center justify-center rounded-[14px] border border-[#d9cce9] bg-[#ece2f6] text-[#65517b]">
+              <Mail
+                size={24}
+                strokeWidth={1.6}
+                aria-hidden="true"
+              />
+            </div>
+
+            <h3 className="mt-5 text-[21px] font-semibold tracking-[-0.035em]">
+              Contact Us
+            </h3>
+
+            <p className="mt-3 flex-1 text-sm leading-relaxed text-[#515d68]">
+              Have a question or something specific in mind?
+              Send us a message and tell us a little about
+              what you&apos;re looking for.
+            </p>
+
+            <div className="mb-5 mt-5 border-t border-[#dce7eb] pt-4">
+
+              <p className="text-sm font-semibold text-[#65517b]">
+                No appointment needed
+              </p>
+
+            </div>
+
+            <Link
+              href="/contact"
+              className="group/button flex min-h-[48px] items-center justify-between gap-3 rounded-xl bg-[#65517b] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#503d65]"
+            >
+              Send Us a Message
+
+              <ArrowUpRight
+                size={17}
+                strokeWidth={1.7}
+                className="transition-transform duration-300 group-hover/button:-translate-y-0.5 group-hover/button:translate-x-0.5"
+              />
+
+            </Link>
+          </div>
+        </div>
+
+        {/* DIRECT EMAIL */}
+
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-[#515d68]">
+
+          <span>Prefer email?</span>
+
+          <a
+            href="mailto:contact@jovavo.com"
+            className="font-semibold text-[#315772] underline-offset-4 transition-colors hover:text-[#225d52] hover:underline"
+          >
+            contact@jovavo.com
+          </a>
+
+        </div>
+      </div>
+    </Reveal>
+  </div>
+</section>
+
       {/* 5. FAQ + ESTIMATE CTA — footer handles the final brand/contact area */}
       <section id="faq" className="scroll-mt-28 border-t border-[#dce7eb] bg-gradient-to-br from-[#f1f7fb] via-white to-[#f4f0fa] py-12 sm:py-16">
         <div className={container}>
