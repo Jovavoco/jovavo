@@ -13,7 +13,8 @@ const navigation = [
   { name: "Home", href: "/" },
   { name: "Work", href: "/work" },
   { name: "Services", href: "/services" },
-    { name: "Process", href: "/process" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "Process", href: "/process" },
   { name: "FAQ", href: "/faq" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
@@ -24,21 +25,25 @@ const services = [
     name: "Web Design",
     href: "/services#website-design",
     icon: MonitorSmartphone,
+    color: "border-[#c5dce9] bg-[#e2f0fa] text-[#315772]",
   },
   {
     name: "E-Commerce",
     href: "/services#web-development",
     icon: ShoppingBag,
+    color: "border-[#b4d8cc] bg-[#cfece3] text-[#225d52]",
   },
   {
     name: "Custom Development",
     href: "/services#web-development",
     icon: Code2,
+    color: "border-[#d9cce9] bg-[#ece2f6] text-[#65517b]",
   },
   {
     name: "Digital Growth",
     href: "/services#digital-growth",
     icon: Megaphone,
+    color: "border-[#c5dce9] bg-[#e2f0fa] text-[#315772]",
   },
 ];
 
@@ -60,185 +65,184 @@ const socialLinks = [
   },
 ];
 
+const focus =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#315772]";
+
+const footerLink =
+  "text-sm leading-relaxed text-[#535d68] transition-colors hover:text-[#225d52] " +
+  focus;
+
 export default function Footer() {
   return (
-    <footer className="w-full overflow-hidden border-t border-[#1b1713]/10 bg-[#f8f5ef] text-[#1b1713]">
-      <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-6 sm:py-16 md:py-20">
-        {/* =========================================================
-            TOP
-        ========================================================= */}
+    <footer className="relative isolate overflow-hidden border-t border-[#e2e9ed] bg-gradient-to-b from-[#f7fafc] via-white to-white text-[#17191d]">
+      <div className="mx-auto max-w-[1440px] px-5 pb-7 pt-10 sm:px-8 sm:pt-12 lg:px-12 xl:px-16">
+        {/* Estimate CTA */}
+        <div className="relative isolate overflow-hidden rounded-[24px] border border-[#dce7eb] bg-[linear-gradient(115deg,#e2f0fa_0%,#f0f8f5_48%,#ece2f6_100%)] px-6 py-8 sm:px-9 sm:py-10 lg:px-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 opacity-45 [background-image:linear-gradient(to_right,#31577212_1px,transparent_1px),linear-gradient(to_bottom,#31577212_1px,transparent_1px)] [background-size:40px_40px] [mask-image:linear-gradient(to_right,transparent,black)]"
+          />
 
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-          {/* LEFT / BRAND */}
+          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+            <div className="max-w-[650px]">
+              <h2 className="text-[2rem] font-semibold leading-[1.05] tracking-[-0.055em] sm:text-[2.8rem]">
+                Your next website{" "}
+                <span className="bg-gradient-to-r from-[#315772] via-[#225d52] to-[#65517b] bg-clip-text text-transparent">
+                  starts here.
+                </span>
+              </h2>
+              <p className="mt-3 max-w-[530px] text-sm leading-relaxed text-[#485966] sm:text-base">
+                Custom websites starting at $499. Answer a few quick questions
+                and find the right website for your business.
+              </p>
+            </div>
 
+            <div className="flex w-full flex-col items-start gap-2 sm:w-auto">
+              <Link
+                href="/estimate"
+                className={
+                  "group inline-flex min-h-[48px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-[#225d52] px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#194b42] sm:w-auto " +
+                  focus
+                }
+              >
+                Get a Free Estimate
+                <ArrowUpRight
+                  size={16}
+                  strokeWidth={1.8}
+                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </Link>
+              <p className="text-xs text-[#485966]">
+                Free estimate · No commitment
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Main footer navigation */}
+        <div className="grid gap-10 py-11 sm:py-14 lg:grid-cols-[1.05fr_0.65fr_0.95fr_1fr] lg:gap-8 xl:gap-12">
+          {/* Brand */}
           <div>
             <Link
               href="/"
-              className="inline-block font-serif text-[2.2rem] font-light tracking-[0.12em] transition-opacity duration-300 hover:opacity-60 sm:text-[2.6rem]"
+              aria-label="Jovavo home"
+              className={
+                "inline-block font-sans text-[34px] font-semibold leading-none tracking-[-0.065em] text-[#17191d] transition-colors hover:text-[#315772] sm:text-[40px] " +
+                focus
+              }
             >
-              JOVAVO
+              jovavo
             </Link>
-
-            <p className="mt-5 max-w-md text-[15px] leading-7 text-[#1b1713]/55 sm:text-[16px]">
-              Custom websites, e-commerce, digital growth, and business
-              systems built around the way your business works.
+            <p className="mt-5 max-w-[310px] text-sm leading-relaxed text-[#535d68]">
+              Custom websites, e-commerce, digital growth, and business systems
+              built around the way your business works.
             </p>
-
             <Link
               href="/contact"
-              className="group mt-7 inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1b1713] px-7 py-3.5 text-[14px] font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#302a24] sm:w-auto"
+              className={
+                "group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#225d52] transition hover:underline " +
+                focus
+              }
             >
               Start a Project
-
               <ArrowUpRight
-                size={16}
-                strokeWidth={1.6}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                size={14}
+                strokeWidth={1.7}
+                className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </Link>
           </div>
 
-          {/* RIGHT */}
-
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-[0.7fr_1fr_1.35fr] sm:gap-x-8 lg:gap-x-10">
-            {/* EXPLORE */}
-
-            <div>
-              <p className="mb-5 text-[14px] font-semibold text-[#1b1713]/45">
-                Explore
-              </p>
-
-              <div className="flex flex-col gap-3">
-                {navigation.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="group flex w-fit items-center gap-1.5 text-[14px] text-[#1b1713]/60 transition-all duration-300 hover:text-[#1b1713]"
-                  >
+          {/* Explore */}
+          <nav aria-label="Explore Jovavo">
+            <h2 className="mb-4 text-sm font-semibold">Explore</h2>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-1">
+              {navigation.map((item) => (
+                <li key={item.name}>
+                  <Link href={item.href} className={footerLink}>
                     {item.name}
-
-                    <ArrowUpRight
-                      size={12}
-                      strokeWidth={1.5}
-                      className="opacity-0 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"
-                    />
                   </Link>
-                ))}
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            {/* SERVICES */}
-
-            <div>
-              <p className="mb-5 text-[14px] font-semibold text-[#1b1713]/45">
-                Services
-              </p>
-
-              <div className="flex flex-col gap-3">
-                {services.map(({ name, href }) => (
+          {/* Services: each icon uses the same accents as pricing. */}
+          <nav aria-label="Jovavo services">
+            <h2 className="mb-4 text-sm font-semibold">Services</h2>
+            <ul className="space-y-3">
+              {services.map(({ name, href, icon: Icon, color }) => (
+                <li key={name}>
                   <Link
-                    key={name}
                     href={href}
-                    className="text-[14px] leading-5 text-[#1b1713]/60 transition-colors duration-300 hover:text-[#1b1713]"
+                    className={"group flex items-center gap-2.5 " + footerLink}
                   >
-                    {name}
+                    <span
+                      className={
+                        "flex size-8 shrink-0 items-center justify-center rounded-[9px] border transition-transform duration-200 group-hover:-translate-y-0.5 " +
+                        color
+                      }
+                    >
+                      <Icon size={15} strokeWidth={1.7} aria-hidden="true" />
+                    </span>
+                    <span>{name}</span>
                   </Link>
-                ))}
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            {/* CONNECT */}
-
-            <div className="col-span-2 min-w-[190px] sm:col-span-1">
-              <p className="mb-5 text-[14px] font-semibold text-[#1b1713]/45">
-                Connect
-              </p>
-
-              <div className="flex flex-col gap-3">
-                {/* EMAIL */}
-
-                <a
-                  href="mailto:contact@jovavo.com"
-                  className="group flex w-fit items-center gap-2.5 whitespace-nowrap text-[14px] text-[#1b1713]/60 transition-colors duration-300 hover:text-[#1b1713]"
-                >
-                  <Mail
-                    size={15}
-                    strokeWidth={1.6}
-                    className="shrink-0 text-[#1b1713]/45 transition-colors group-hover:text-[#1b1713]"
-                  />
-
-                  <span>contact@jovavo.com</span>
-                </a>
-
-                {/* SOCIALS */}
-
-                {socialLinks.map((social) => (
+          {/* Contact and socials */}
+          <div className="min-w-0">
+            <h2 className="mb-4 text-sm font-semibold">Connect</h2>
+            <a
+              href="mailto:contact@jovavo.com"
+              className={"flex min-w-0 items-start gap-2.5 " + footerLink}
+            >
+              <Mail size={16} strokeWidth={1.7} className="mt-0.5 shrink-0 text-[#315772]" />
+              <span className="break-words">contact@jovavo.com</span>
+            </a>
+            <ul className="mt-5 space-y-3.5">
+              {socialLinks.map((social, index) => (
+                <li key={social.name}>
                   <a
-                    key={social.name}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${social.name} ${social.handle}`}
-                    className="group flex w-fit items-center gap-2.5 whitespace-nowrap text-[14px] text-[#1b1713]/60 transition-colors duration-300 hover:text-[#1b1713]"
+                    aria-label={social.name + " " + social.handle}
+                    className={"group flex min-w-0 items-start gap-2.5 " + footerLink}
                   >
                     <AtSign
-                      size={15}
-                      strokeWidth={1.6}
-                      className="shrink-0 text-[#1b1713]/45 transition-colors group-hover:text-[#1b1713]"
+                      size={16}
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                      className={
+                        "mt-0.5 shrink-0 " +
+                        ["text-[#315772]", "text-[#225d52]", "text-[#65517b]"][index]
+                      }
                     />
-
-                    <span>{social.name}</span>
-
-                    <span className="text-[11px] text-[#1b1713]/30 transition-colors group-hover:text-[#1b1713]/50">
-                      {social.handle}
+                    <span className="min-w-0">
+                      <span className="block font-medium">{social.name}</span>
+                      <span className="block break-words text-xs text-[#647180]">
+                        {social.handle}
+                      </span>
                     </span>
+                    <ArrowUpRight
+                      size={13}
+                      strokeWidth={1.6}
+                      className="ml-auto mt-0.5 shrink-0 text-[#647180] opacity-65 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
                   </a>
-                ))}
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* =========================================================
-            SERVICE STRIP
-        ========================================================= */}
-
-        <div className="mt-12 grid gap-2 border-t border-[#1b1713]/10 pt-8 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map(({ name, href, icon: Icon }) => (
-            <Link
-              key={name}
-              href={href}
-              className="group flex min-w-0 items-center gap-3 rounded-xl bg-[#fffdf9] px-4 py-3.5 transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#f1ece3] text-[#1b1713]/60 transition-all duration-300 group-hover:bg-[#1b1713] group-hover:text-white">
-                <Icon size={15} strokeWidth={1.6} />
-              </div>
-
-              <span className="min-w-0 flex-1 text-[13px] font-medium text-[#1b1713]/60 transition-colors group-hover:text-[#1b1713]">
-                {name}
-              </span>
-
-              <ArrowUpRight
-                size={13}
-                strokeWidth={1.5}
-                className="shrink-0 text-[#1b1713]/25 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-              />
-            </Link>
-          ))}
-        </div>
-
-        {/* =========================================================
-            BOTTOM
-        ========================================================= */}
-
-        <div className="mt-8 flex flex-col gap-3 border-t border-[#1b1713]/10 pt-7 text-[12px] text-[#1b1713]/35 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {new Date().getFullYear()} Jovavo. All Rights Reserved.
-          </p>
-
-          <p>
-            Designed &amp; Developed by Jovavo.
-          </p>
+        {/* Copyright */}
+        <div className="flex flex-col gap-2 border-t border-[#e2e9ed] pt-5 text-xs leading-relaxed text-[#626e7a] sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Jovavo. All Rights Reserved.</p>
+          <p>Designed &amp; Developed by Jovavo.</p>
         </div>
       </div>
     </footer>
