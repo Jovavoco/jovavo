@@ -9,6 +9,7 @@ import {
   Globe2,
   Headphones,
   LayoutTemplate,
+  Mail,
   MonitorSmartphone,
   ShoppingBag,
 } from "lucide-react";
@@ -561,12 +562,12 @@ export default function HomePage() {
             Let&apos;s Connect
           </p>
 
-          <h2 className="mt-4 text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.055em] sm:text-[3.2rem] lg:text-[3.6rem]">
-            Your next website{" "}
-            <span className="bg-gradient-to-r from-[#315772] via-[#225d52] to-[#65517b] bg-clip-text text-transparent">
-              starts here.
-            </span>
-          </h2>
+<h2 className="mt-4 text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.055em] sm:text-[3.2rem] lg:text-[3.6rem]">
+  Let&apos;s find{" "}
+  <span className="bg-gradient-to-r from-[#315772] via-[#225d52] to-[#65517b] bg-clip-text text-transparent">
+    what works for you.
+  </span>
+</h2>
 
           <p className="mx-auto mt-5 max-w-[580px] text-[15px] leading-relaxed text-[#515d68] sm:text-base">
             Whether you&apos;re ready to get started or just
